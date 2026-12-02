@@ -170,6 +170,7 @@ describe('mjmlToDocument', () => {
             <mj-social icon-size="40px" align="center">
               <mj-social-element name="facebook" href="https://facebook.com">Facebook</mj-social-element>
               <mj-social-element name="twitter" href="https://twitter.com">Twitter</mj-social-element>
+              <mj-social-element name="x-noshare" href="https://x.com">X</mj-social-element>
             </mj-social>
           </mj-column>
         </mj-section>
@@ -180,9 +181,10 @@ describe('mjmlToDocument', () => {
     const block = result.document.body.rows[0].columns[0].blocks[0];
     expect(block.type).toBe('social');
     if (block.type === 'social') {
-      expect(block.values.icons).toHaveLength(2);
+      expect(block.values.icons).toHaveLength(3);
       expect(block.values.icons[0].type).toBe('facebook');
       expect(block.values.icons[1].type).toBe('twitter');
+      expect(block.values.icons[2].type).toBe('twitter');
       expect(block.values.iconSize).toBe(40);
     }
   });

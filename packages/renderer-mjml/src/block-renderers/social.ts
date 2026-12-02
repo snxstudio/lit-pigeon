@@ -7,14 +7,15 @@ import { spacingToMjml } from '../utils/spacing.js';
  */
 function socialIconName(icon: SocialIcon): string {
   switch (icon.type) {
+    // Without -noshare, MJML rewrites the href into a share link for these networks.
     case 'facebook':
-      return 'facebook';
+      return 'facebook-noshare';
     case 'twitter':
-      return 'twitter';
+      return 'x-noshare';
     case 'instagram':
       return 'instagram';
     case 'linkedin':
-      return 'linkedin';
+      return 'linkedin-noshare';
     case 'youtube':
       return 'youtube';
     case 'tiktok':

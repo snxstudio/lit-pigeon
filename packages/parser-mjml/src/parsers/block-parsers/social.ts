@@ -7,6 +7,7 @@ const KNOWN_SOCIAL_TYPES = ['facebook', 'twitter', 'instagram', 'linkedin', 'you
 
 function mapSocialName(name: string): SocialIcon['type'] {
   const lower = name.toLowerCase();
+  if (lower === 'x' || lower === 'x-noshare') return 'twitter';
   for (const known of KNOWN_SOCIAL_TYPES) {
     if (lower.includes(known)) return known;
   }
