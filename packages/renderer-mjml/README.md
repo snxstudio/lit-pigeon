@@ -11,8 +11,10 @@ email-client-safe, inlined-CSS, table-based HTML (with optional Outlook
 npm install @lit-pigeon/renderer-mjml
 ```
 
-Depends on [`mjml`](https://mjml.io) 4, which runs in Node.js. In a browser
-bundle, alias `mjml` to `mjml-browser` (for example with
+Depends on [`mjml`](https://mjml.io) 4, which runs in Node.js, and on
+`mjml-browser`, which browser bundles resolve instead through the `browser`
+field in `package.json`. Versions 0.3.0 and earlier need an alias from `mjml` to
+`mjml-browser` (for example with
 `"overrides": { "mjml": "npm:mjml-browser@^4.18.0" }` in `package.json`), or
 the build fails with `Could not resolve "fs"`.
 

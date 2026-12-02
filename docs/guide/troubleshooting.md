@@ -7,7 +7,7 @@ gives a workaround.
 | Symptom | Affected | Fixed in |
 |---|---|---|
 | [Angular AOT or JIT errors](#angular-aot-or-jit-errors-from-lit-pigeonangular-before-020) | `@lit-pigeon/angular` before 0.2.0 | `@lit-pigeon/angular` 0.2.0 |
-| [`Could not resolve "fs"`](#could-not-resolve-fs-when-building-for-the-browser) | Any browser build with `@lit-pigeon/renderer-mjml` | Configuration: alias `mjml` to `mjml-browser` |
+| [`Could not resolve "fs"`](#could-not-resolve-fs-when-building-for-the-browser) | Browser builds with `@lit-pigeon/renderer-mjml` 0.3.0 and earlier | Later versions; before that, alias `mjml` to `mjml-browser` |
 | [Line breaks doubled](#line-breaks-doubled-after-an-mjml-round-trip) | `@lit-pigeon/parser-mjml` 0.1.6 and earlier | `@lit-pigeon/parser-mjml` 0.1.7 (stored MJML needs a one-off repair) |
 | [Two export events per click](#two-events-for-each-export) | `@lit-pigeon/editor` 0.3.2 and earlier | `@lit-pigeon/editor` 0.3.3 |
 | [Shortcuts act on host widgets](#keyboard-shortcuts-act-on-the-host-pages-own-widgets) | `@lit-pigeon/editor` 0.3.2 and earlier | `@lit-pigeon/editor` 0.3.3 |
@@ -53,7 +53,9 @@ against 0.1.x with `TS2339: Property 'exportMjml' does not exist`.
 **Cause.** `@lit-pigeon/renderer-mjml` depends on `mjml`, which is written for
 Node.js.
 
-**Fix.** Alias `mjml` to `mjml-browser` in your application's `package.json`:
+**Fix.** Upgrade `@lit-pigeon/renderer-mjml`: versions after 0.3.0 resolve
+`mjml-browser` in browser bundles on their own. With 0.3.0 and earlier, alias
+`mjml` to `mjml-browser` in your application's `package.json`:
 
 <!-- snippet: src/angular/package-overrides.json -->
 ```json

@@ -6,6 +6,9 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "browser": {
+    "mjml": "mjml-browser"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -27,7 +30,8 @@
   },
   "dependencies": {
     "@lit-pigeon/core": "workspace:^",
-    "mjml": "^4.15.0"
+    "mjml": "^4.15.0",
+    "mjml-browser": "^4.15.0"
   },
   "devDependencies": {
     "@types/mjml": "^4.7.0",

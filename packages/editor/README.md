@@ -38,7 +38,8 @@ The element fills its container, so give the container a height. Object and
 function values (`document`, `config`, `renderer`, `documentToMjml`,
 `themeOverrides`, `templateStorage`, `assetStorage`) are set as **properties**,
 never as attributes; `theme` (`light`, `dark`, `auto`) is also an attribute.
-In a browser bundle, alias `mjml` to `mjml-browser` for the renderer; see
+Browser bundles use `mjml-browser` for the renderer without configuration;
+renderer 0.3.0 and earlier need an alias, see
 [Getting started](../../docs/guide/getting-started.md#bundling-the-renderer-for-the-browser).
 
 ## API summary

@@ -23,9 +23,12 @@ give it a `renderer` for the Preview button and `exportHtml()`, and a
 ## Bundling the renderer for the browser
 
 `@lit-pigeon/renderer-mjml` depends on `mjml`, which only runs in Node.js.
-Every browser bundler (Vite, webpack, esbuild, the Angular CLI) fails with
-errors such as `Could not resolve "fs"` until `mjml` is replaced by its
-browser build, `mjml-browser`. Add an override to your application's
+Versions after 0.3.0 resolve its browser build, `mjml-browser`, in browser
+bundles on their own, so nothing needs configuring and the rest of this section
+does not apply. With 0.3.0 and earlier,
+every browser bundler (Vite, webpack, esbuild, the Angular CLI) fails with
+errors such as `Could not resolve "fs"` until `mjml` is replaced by
+`mjml-browser`. Add an override to your application's
 `package.json`, then reinstall from a clean tree (delete the lockfile and
 `node_modules`):
 
@@ -307,7 +310,7 @@ export class EmailEditorComponent {
 }
 ```
 
-Angular needs a few build settings (the `mjml-browser` override,
+Angular needs a few build settings (the `mjml-browser` override for older renderer versions,
 `allowedCommonJsDependencies`, a lazy route for the bundle budget, and a
 workaround for development builds). They are described in
 [Angular](./angular.md).
