@@ -34,7 +34,6 @@ describe('load and save: MJML round trip', () => {
   it('reports what it could not keep', () => {
     const { document, warnings } = openTemplate({ mjml: LEGACY, html: '' });
     const messages = warnings.map((w) => w.message);
-    expect(messages).toContain('mj-wrapper styling (padding, background-color) was dropped: the document model has no wrapper; its sections were imported unwrapped');
     expect(messages).toContain('Unknown block element: mj-carousel');
     expect(messages).toContain('css-class "rule" on <mj-divider> was dropped');
     expect(warnings.every((w) => w.line === undefined)).toBe(true);
@@ -48,6 +47,9 @@ describe('load and save: MJML round trip', () => {
       { ratios: [12], condition: 'user.vip', blocks: [['divider']] },
     ]);
     expect(document.body.rows[0].attributes.cssClass).toBe('hero');
+    // The wrapper's background and 20px padding land on the row it wraps (the section's own is 20px 0).
+    expect(document.body.rows[0].attributes.backgroundColor).toBe('#eeeeee');
+    expect(document.body.rows[0].attributes.padding).toEqual({ top: 40, right: 20, bottom: 40, left: 20 });
   });
 
   it('keeps line breaks single and saves MJML and HTML', async () => {

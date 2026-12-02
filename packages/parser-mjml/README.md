@@ -27,17 +27,21 @@ const mjml = `
   </mjml>
 `;
 
-const { document, warnings } = mjmlToDocument(mjml);
+const { document, warnings, fonts } = mjmlToDocument(mjml);
 // `document` is a PigeonDocument you can load into the editor.
 // `warnings` lists unsupported tags that were skipped or approximated.
+// `fonts` lists the `mj-font` web fonts; pass them to `documentToMjml`.
 ```
 
 `mjmlToDocument` never throws. Each warning is `{ message, tag? }`, for
-example for `mj-wrapper` styling, unknown elements such as `mj-carousel`, and
-`css-class` on elements that cannot keep it. Some things are dropped without a
-warning: `mj-column` widths (columns open with equal widths), `mj-font`,
-`mj-title`, inline `mj-style`, and attributes the document model has no field
-for. The full list is in
+example for unknown elements such as `mj-carousel` and custom components,
+`css-class` on elements that cannot keep it, and an `mj-wrapper` whose styling
+could only be approximated. The padding and background of an `mj-wrapper` are
+moved onto the rows it wraps; a wrapped section with its own background, or a
+wrapper background image over several sections, is imported with a warning.
+Some things are changed or dropped without a warning: `mj-column` widths are
+rounded to twelfths of the row, and inline `mj-style` and attributes the
+document model has no field for are dropped. The full list is in
 [Load and save](../../docs/guide/load-and-save.md#what-the-parser-does-not-keep).
 
 The exported `ParseOptions`, `ParseResult`, and `ParseWarning` types describe

@@ -1,5 +1,5 @@
 import { Parser } from 'htmlparser2';
-import type { PigeonDocument, DeviceVisibility } from '@lit-pigeon/core';
+import type { PigeonDocument, DeviceVisibility, FontDefinition } from '@lit-pigeon/core';
 import { parseHead, type HeadData } from './parsers/head-parser.js';
 import { parseBody } from './parsers/body-parser.js';
 import { resolveAttributes } from './utils/resolve-attributes.js';
@@ -20,6 +20,8 @@ export interface ParseWarning {
 export interface ParseResult {
   document: PigeonDocument;
   warnings: ParseWarning[];
+  /** Web fonts read from `<mj-font>`; pass them to `documentToMjml` to write them back out. */
+  fonts: FontDefinition[];
 }
 
 /**
@@ -197,6 +199,7 @@ export function mjmlToDocument(mjml: string, _options?: ParseOptions): ParseResu
     return {
       document: createFallbackDocument(),
       warnings,
+      fonts: [],
     };
   }
 
@@ -204,7 +207,7 @@ export function mjmlToDocument(mjml: string, _options?: ParseOptions): ParseResu
   const bodyNode = findNode(mjmlRoot, 'mj-body');
 
   // Parse head
-  let headData: HeadData = { attributeDefaults: { all: {}, tags: {}, classes: {} } };
+  let headData: HeadData = { fonts: [], attributeDefaults: { all: {}, tags: {}, classes: {} } };
   if (headNode) {
     headData = parseHead(
       headNode.children.map(c => ({
@@ -228,6 +231,7 @@ export function mjmlToDocument(mjml: string, _options?: ParseOptions): ParseResu
     return {
       document: createFallbackDocument(),
       warnings,
+      fonts: headData.fonts,
     };
   }
 
@@ -268,7 +272,7 @@ export function mjmlToDocument(mjml: string, _options?: ParseOptions): ParseResu
     },
   };
 
-  return { document, warnings };
+  return { document, warnings, fonts: headData.fonts };
 }
 
 function createFallbackDocument(): PigeonDocument {
