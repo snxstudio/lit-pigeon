@@ -8,6 +8,9 @@ import { uploadUrlConfig } from '../src/images/upload-url.js';
 import { HttpAssetStorage, uploadIntoLibrary } from '../src/images/http-asset-storage.js';
 import { tick } from './helpers.js';
 
+// happy-dom has no Popover API; the asset manager calls it when it opens.
+HTMLElement.prototype.togglePopover = () => false;
+
 type Call = { url: string; init: RequestInit };
 let calls: Call[] = [];
 

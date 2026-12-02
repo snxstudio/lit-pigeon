@@ -255,6 +255,9 @@ export class PigeonEditor extends LitElement {
         position: fixed;
         inset: 0;
         z-index: 9999;
+        margin: 0;
+        border: 0;
+        padding: 0;
       }
 
       .editor-body {
@@ -304,8 +307,11 @@ export class PigeonEditor extends LitElement {
     if (changed.has('_fullscreen')) {
       if (this._fullscreen) {
         this.setAttribute('fullscreen', '');
-      } else {
+        this.setAttribute('popover', 'manual');
+        this.showPopover();
+      } else if (changed.get('_fullscreen')) {
         this.removeAttribute('fullscreen');
+        this.removeAttribute('popover');
       }
     }
     if (changed.has('theme') || changed.has('themeOverrides')) {

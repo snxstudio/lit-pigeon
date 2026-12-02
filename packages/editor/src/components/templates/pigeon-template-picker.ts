@@ -37,7 +37,11 @@ export class PigeonTemplatePicker extends LitElement {
 
   static styles = css`
     :host { display: none; }
-    :host([open]) { display: block; position: fixed; inset: 0; z-index: 10000; }
+    :host([open]) {
+      display: block; position: fixed; inset: 0; z-index: 10000;
+      width: auto; height: auto; margin: 0; border: 0; padding: 0;
+      overflow: visible; color: inherit; background: none;
+    }
     .overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); }
     .modal {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
@@ -148,7 +152,14 @@ export class PigeonTemplatePicker extends LitElement {
     .error { color: var(--pigeon-danger, #ef4444); font-size: 12px; }
   `;
 
+  connectedCallback() {
+    super.connectedCallback();
+    this.setAttribute('popover', 'manual');
+  }
+
   updated(changed: Map<string, unknown>) {
+    // Skip the initial closed state so mounting never needs the Popover API (jsdom, happy-dom).
+    if (changed.has('open') && (this.open || changed.get('open'))) this.togglePopover(this.open);
     if (changed.has('storage') || (changed.has('open') && this.open)) {
       void this.refresh();
     }

@@ -10,6 +10,9 @@ import VueEditorMethods from '../src/events/VueEditorMethods.vue';
 import SvelteEditorMethods from '../src/events/SvelteEditorMethods.svelte';
 import { findEditor, starter, tick } from './helpers.js';
 
+// happy-dom has no Popover API; the preview calls it when it opens.
+HTMLElement.prototype.togglePopover = () => false;
+
 async function mount(setup: (el: PigeonEditor) => void = () => {}): Promise<PigeonEditor> {
   const el = document.createElement('pigeon-editor') as PigeonEditor;
   setup(el);
