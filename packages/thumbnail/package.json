@@ -1,6 +1,6 @@
 {
   "name": "@lit-pigeon/thumbnail",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Rasterise a Lit Pigeon document to a preview image with a headless browser — optional, server-side, never bundled into the editor.",
   "type": "module",
   "main": "./dist/index.js",
