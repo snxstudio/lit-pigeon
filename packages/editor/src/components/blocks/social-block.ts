@@ -61,7 +61,8 @@ export class PigeonSocialBlock extends LitElement {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border-radius: 50%;
+      /* MJML's default for social icons, so the canvas matches the sent email. */
+      border-radius: 3px;
       color: white;
       font-weight: bold;
       text-decoration: none;
