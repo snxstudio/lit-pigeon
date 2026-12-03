@@ -11,7 +11,7 @@ email-client-safe, inlined-CSS, table-based HTML (with optional Outlook
 npm install @lit-pigeon/renderer-mjml
 ```
 
-Depends on [`mjml`](https://mjml.io) 4, which runs in Node.js, and on
+Depends on [`mjml`](https://mjml.io) 5, which runs in Node.js, and on
 `mjml-browser`, which browser bundles resolve instead through the `browser`
 field in `package.json`. Versions 0.3.0 and earlier need an alias from `mjml` to
 `mjml-browser` (for example with

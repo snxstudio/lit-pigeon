@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeAll } from 'vitest';
 import mjml2html from 'mjml';
 import { documentToMjml } from '@lit-pigeon/renderer-mjml';
 import { mjmlToDocument } from '../src/index.js';
@@ -25,19 +25,22 @@ const SOURCE = `<mjml>
 describe('head styling round trip', () => {
   const { document } = mjmlToDocument(SOURCE);
   const mjml = documentToMjml(document);
-  const html = mjml2html(mjml).html;
+  let html = '';
+  beforeAll(async () => {
+    html = (await mjml2html(mjml)).html;
+  });
 
-  it('keeps mj-text colours and font size from mj-attributes, mj-class and the element', () => {
+  it('keeps mj-text colours and font size from mj-attributes, mj-class and the element', async () => {
     expect(html).toMatch(/<span style="color: #333333; font-size: 16px">Hi,<br>track <a href="https:\/\/track.example.com">here<\/a>.<\/span>/);
     expect(html).toContain('<p><span style="color: #6a1b9a; font-size: 13px">Accent</span></p>');
   });
 
-  it('keeps the mj-style CSS and the css-class it targets', () => {
+  it('keeps the mj-style CSS and the css-class it targets', async () => {
     expect(html).toContain('.brand a { color:#0b5fff; }');
     expect(html).toMatch(/class="brand"/);
   });
 
-  it('is stable when the saved MJML is imported again', () => {
+  it('is stable when the saved MJML is imported again', async () => {
     const again = documentToMjml(mjmlToDocument(mjml).document);
     expect(again).toBe(mjml);
   });

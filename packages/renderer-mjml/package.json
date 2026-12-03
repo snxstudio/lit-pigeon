@@ -30,8 +30,8 @@
   },
   "dependencies": {
     "@lit-pigeon/core": "workspace:^",
-    "mjml": "^4.15.0",
-    "mjml-browser": "^4.15.0"
+    "mjml": "^5.4.1",
+    "mjml-browser": "^5.4.1"
   },
   "devDependencies": {
     "@types/mjml": "^4.7.0",

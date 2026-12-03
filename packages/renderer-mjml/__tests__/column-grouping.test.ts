@@ -20,46 +20,46 @@ function twoColumnDoc(noStackOnMobile?: boolean): PigeonDocument {
  * by a `min-width:480px` media query, so below that breakpoint it fills the
  * row; a grouped column carries its real width inline and holds it everywhere.
  */
-function inlineColumnWidths(doc: PigeonDocument): string[] {
-  const html = mjml2html(documentToMjml(doc)).html;
+async function inlineColumnWidths(doc: PigeonDocument): Promise<string[]> {
+  const html = (await mjml2html(documentToMjml(doc))).html;
   return [...html.matchAll(/class="mj-column-per-(?!100\b)\d+[^"]*"[^>]*?width:([\d.]+%)/g)].map((m) => m[1]);
 }
 
 describe('rows that do not stack on mobile', () => {
-  it('wraps the columns in mj-group', () => {
+  it('wraps the columns in mj-group', async () => {
     const mjml = documentToMjml(twoColumnDoc(true));
     expect(mjml).toContain('<mj-group>');
     expect(mjml).toContain('</mj-group>');
     expect(mjml.indexOf('<mj-group>')).toBeLessThan(mjml.indexOf('<mj-column'));
   });
 
-  it('gives each column its real width inline, so it holds below the breakpoint', () => {
-    const widths = inlineColumnWidths(twoColumnDoc(true));
+  it('gives each column its real width inline, so it holds below the breakpoint', async () => {
+    const widths = await inlineColumnWidths(twoColumnDoc(true));
     expect(widths).toHaveLength(2);
     expect(widths.every((w) => w !== '100%')).toBe(true);
   });
 
-  it('still stacks when the flag is not set', () => {
+  it('still stacks when the flag is not set', async () => {
     expect(documentToMjml(twoColumnDoc())).not.toContain('mj-group');
     // Every column is full width inline and only narrowed by the media query.
-    expect(inlineColumnWidths(twoColumnDoc())).toEqual(['100%', '100%']);
+    expect(await inlineColumnWidths(twoColumnDoc())).toEqual(['100%', '100%']);
   });
 
-  it('still stacks when the flag is explicitly false', () => {
+  it('still stacks when the flag is explicitly false', async () => {
     expect(documentToMjml(twoColumnDoc(false))).not.toContain('mj-group');
   });
 
-  it('renders byte-identically to an unflagged row when the flag is off', () => {
+  it('renders byte-identically to an unflagged row when the flag is off', async () => {
     expect(documentToMjml(twoColumnDoc(false))).toBe(documentToMjml(twoColumnDoc()));
   });
 
-  it('keeps the column widths inside the group', () => {
+  it('keeps the column widths inside the group', async () => {
     const mjml = documentToMjml(twoColumnDoc(true));
     expect(mjml).toContain('width="33.33%"');
     expect(mjml).toContain('width="66.67%"');
   });
 
-  it('compiles to valid MJML with no errors', () => {
-    expect(mjml2html(documentToMjml(twoColumnDoc(true))).errors).toEqual([]);
+  it('compiles to valid MJML with no errors', async () => {
+    expect((await mjml2html(documentToMjml(twoColumnDoc(true)))).errors).toEqual([]);
   });
 });

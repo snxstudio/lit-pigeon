@@ -17,25 +17,25 @@ function classedTags(html: string, cls: string): string[] {
 }
 
 describe('row-level device visibility', () => {
-  it('adds the hide class to the section', () => {
+  it('adds the hide class to the section', async () => {
     expect(documentToMjml(rowDoc({ hideOnMobile: true }))).toMatch(
       /<mj-section [^>]*css-class="pigeon-hide-mobile"/,
     );
   });
 
-  it('merges with the row css-class', () => {
+  it('merges with the row css-class', async () => {
     expect(documentToMjml(rowDoc({ cssClass: 'promo', hideOnDesktop: true }))).toMatch(
       /<mj-section [^>]*css-class="promo pigeon-hide-desktop"/,
     );
   });
 
-  it('emits the media query for a row that hides, with no column or block flags', () => {
+  it('emits the media query for a row that hides, with no column or block flags', async () => {
     const mjml = documentToMjml(rowDoc({ hideOnDesktop: true }));
     expect(mjml).toContain('@media only screen and (max-width:479px)');
     expect(documentToMjml(rowDoc({}))).not.toContain('pigeon-hide');
   });
 
-  it('hides a hero row, which renders as mj-hero rather than a section', () => {
+  it('hides a hero row, which renders as mj-hero rather than a section', async () => {
     const doc = createDefaultDocument('Hero row');
     const row = createRow([createColumn([createBlock('hero')])]);
     row.attributes.hideOnMobile = true;
@@ -43,7 +43,7 @@ describe('row-level device visibility', () => {
     expect(documentToMjml(doc)).toMatch(/<mj-hero [^>]*css-class="pigeon-hide-mobile"/);
   });
 
-  it('unions the row and hero flags rather than letting one win', () => {
+  it('unions the row and hero flags rather than letting one win', async () => {
     const doc = createDefaultDocument('Hero row');
     const row = createRow([createColumn([createBlock('hero', { hideOnDesktop: true })])]);
     row.attributes.hideOnMobile = true;
@@ -54,22 +54,22 @@ describe('row-level device visibility', () => {
   // MJML wraps a full-width section in a table and a normal one in a div, so a
   // restore rule naming only td and div leaves a hidden full-width row hidden
   // on mobile too.
-  it('restores a full-width row on mobile, which MJML renders as a table', () => {
-    const { html, errors } = mjml2html(documentToMjml(rowDoc({ fullWidth: true, hideOnDesktop: true })));
+  it('restores a full-width row on mobile, which MJML renders as a table', async () => {
+    const { html, errors } = await mjml2html(documentToMjml(rowDoc({ fullWidth: true, hideOnDesktop: true })));
     expect(errors).toEqual([]);
     expect(classedTags(html, 'pigeon-hide-desktop')).toContain('table');
     expect(html).toContain('table.pigeon-hide-desktop { display: table !important; }');
   });
 
-  it('restores a normal row on mobile, which MJML renders as a div', () => {
-    const { html, errors } = mjml2html(documentToMjml(rowDoc({ hideOnDesktop: true })));
+  it('restores a normal row on mobile, which MJML renders as a div', async () => {
+    const { html, errors } = await mjml2html(documentToMjml(rowDoc({ hideOnDesktop: true })));
     expect(errors).toEqual([]);
     expect(classedTags(html, 'pigeon-hide-desktop')).toContain('div');
     expect(html).toContain('div.pigeon-hide-desktop { display: block !important; }');
   });
 
-  it('keeps a full-width row hidden on mobile when it hides on both', () => {
-    const { html } = mjml2html(documentToMjml(rowDoc({ fullWidth: true, hideOnMobile: true, hideOnDesktop: true })));
+  it('keeps a full-width row hidden on mobile when it hides on both', async () => {
+    const { html } = await mjml2html(documentToMjml(rowDoc({ fullWidth: true, hideOnMobile: true, hideOnDesktop: true })));
     const media = html.slice(html.indexOf('@media only screen and (max-width:479px)'));
     expect(media.indexOf('table.pigeon-hide-mobile')).toBeGreaterThan(media.indexOf('table.pigeon-hide-desktop'));
   });

@@ -3,7 +3,7 @@ import { generateId } from '@lit-pigeon/core';
 import { parseSpacing } from '../../utils/parse-spacing.js';
 import { getAttr } from '../../utils/parse-attributes.js';
 
-// mj-table's defaultAttributes in MJML 4
+// mj-table's defaultAttributes in MJML 5
 const TABLE_DEFAULTS: Record<string, string> = {
   align: 'left',
   border: 'none',

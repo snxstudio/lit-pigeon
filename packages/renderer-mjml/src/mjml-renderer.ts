@@ -45,7 +45,7 @@ export class MjmlRenderer implements Renderer {
     // There is no direct MJML option to disable inlining, but we note it for completeness.
 
     try {
-      const result = mjml2html(mjmlMarkup, mjmlOptions);
+      const result = await mjml2html(mjmlMarkup, mjmlOptions);
 
       const errors: RenderError[] = (result.errors || []).map((err) => ({
         message: err.message,
