@@ -1,5 +1,19 @@
 # @lit-pigeon/editor
 
+## 0.4.1
+
+### Patch Changes
+
+- 7922101: Keep the editor's layout intact whatever `display` the page sets on `<pigeon-editor>`.
+
+  The toolbar-over-body column was laid out by the host element's own `display: flex`, so a page rule such as `pigeon-editor { display: block }`, which the guides themselves used, replaced it and the palette and canvas could no longer scroll. The layout now lives on an inner element and holds with `block`, `flex`, `grid` and their inline forms. The guides and READMEs no longer set `display: block` on the editor.
+
+- b2e95a5: Make social icons on the canvas and in the sent email match.
+
+  Twitter now renders as X in the email, as it already did in the editor, and the canvas draws icons with the same slightly rounded corners the email has. Facebook, X and LinkedIn icons link to the address you gave them; MJML used to rewrite those into share-dialog links. The MJML parser reads the `x` icon back as Twitter.
+
+- bed9ab9: The Preview window, Templates picker, asset manager and fullscreen mode now open in the browser's top layer, so a host page's transforms, stacking contexts or higher z-index can no longer clip or cover them.
+
 ## 0.4.0
 
 ### Minor Changes

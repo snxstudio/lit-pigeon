@@ -1,5 +1,17 @@
 # @lit-pigeon/parser-mjml
 
+## 0.3.0
+
+### Minor Changes
+
+- 003113b: Keep `mj-wrapper` styling and `mj-font` when importing MJML. The padding and background of an `mj-wrapper` (colour, image, sizing and `full-width`) are now moved onto the rows it wraps instead of being dropped: side padding goes on every row, the top on the first and the bottom on the last. A wrapped section that has its own background keeps it and is imported with a warning, as is a wrapper background image spread over several sections. `mjmlToDocument` also returns `fonts`, the web fonts declared with `mj-font`, ready to pass to `documentToMjml(document, { fonts })` so they are written back out. Column widths are still rounded to twelfths, and inline `mj-style` is still dropped.
+
+### Patch Changes
+
+- b2e95a5: Make social icons on the canvas and in the sent email match.
+
+  Twitter now renders as X in the email, as it already did in the editor, and the canvas draws icons with the same slightly rounded corners the email has. Facebook, X and LinkedIn icons link to the address you gave them; MJML used to rewrite those into share-dialog links. The MJML parser reads the `x` icon back as Twitter.
+
 ## 0.2.0
 
 ### Minor Changes
