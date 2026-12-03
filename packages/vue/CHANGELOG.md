@@ -1,5 +1,18 @@
 # @lit-pigeon/vue
 
+## 0.2.1
+
+### Patch Changes
+
+- 7922101: Keep the editor's layout intact whatever `display` the page sets on `<pigeon-editor>`.
+
+  The toolbar-over-body column was laid out by the host element's own `display: flex`, so a page rule such as `pigeon-editor { display: block }`, which the guides themselves used, replaced it and the palette and canvas could no longer scroll. The layout now lives on an inner element and holds with `block`, `flex`, `grid` and their inline forms. The guides and READMEs no longer set `display: block` on the editor.
+
+- Updated dependencies [7922101]
+- Updated dependencies [b2e95a5]
+- Updated dependencies [bed9ab9]
+  - @lit-pigeon/editor@0.4.1
+
 ## 0.2.0
 
 ### Minor Changes

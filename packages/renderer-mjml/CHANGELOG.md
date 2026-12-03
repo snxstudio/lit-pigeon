@@ -1,5 +1,14 @@
 # @lit-pigeon/renderer-mjml
 
+## 0.3.1
+
+### Patch Changes
+
+- ab62001: Browser bundles now resolve `mjml-browser` on their own. The package maps `mjml` to `mjml-browser` through the `browser` field in `package.json` and depends on `mjml-browser` directly, so the `mjml` override or bundler alias is no longer needed and a build contains one copy of MJML. Node.js keeps using `mjml`. An existing override or alias keeps working and can be removed.
+- b2e95a5: Make social icons on the canvas and in the sent email match.
+
+  Twitter now renders as X in the email, as it already did in the editor, and the canvas draws icons with the same slightly rounded corners the email has. Facebook, X and LinkedIn icons link to the address you gave them; MJML used to rewrite those into share-dialog links. The MJML parser reads the `x` icon back as Twitter.
+
 ## 0.3.0
 
 ### Minor Changes
