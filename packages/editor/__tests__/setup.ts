@@ -13,3 +13,7 @@ import '../src/rich-text/ui/format-panel.js';
 
 // happy-dom has no window.prompt, and vi.spyOn only wraps an existing function.
 window.prompt = () => null;
+
+// happy-dom has no Popover API; the overlays and fullscreen call it to enter the top layer.
+HTMLElement.prototype.showPopover = () => {};
+HTMLElement.prototype.togglePopover = () => false;

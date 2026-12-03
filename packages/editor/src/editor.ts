@@ -254,6 +254,9 @@ export class PigeonEditor extends LitElement {
         position: fixed;
         inset: 0;
         z-index: 9999;
+        margin: 0;
+        border: 0;
+        padding: 0;
       }
 
       /* The column layout lives here, so a page that sets the host's display cannot break it. */
@@ -286,6 +289,8 @@ export class PigeonEditor extends LitElement {
     this._applyDir();
     this._resolveBrandKit();
     this._applyTheme();
+    // Moving an open popover in the DOM hides it; put the fullscreen editor back in the top layer.
+    if (this._fullscreen) this.showPopover();
     document.addEventListener('keydown', this._handleKeyDown);
     this.addEventListener('brand-kit-edit', this._handleBrandKitEdit as unknown as EventListener);
     this.addEventListener('brand-color-apply', this._handleBrandColorApply as EventListener);
@@ -312,8 +317,11 @@ export class PigeonEditor extends LitElement {
     if (changed.has('_fullscreen')) {
       if (this._fullscreen) {
         this.setAttribute('fullscreen', '');
-      } else {
+        this.setAttribute('popover', 'manual');
+        this.showPopover();
+      } else if (changed.get('_fullscreen')) {
         this.removeAttribute('fullscreen');
+        this.removeAttribute('popover');
       }
     }
     if (changed.has('theme') || changed.has('themeOverrides')) {

@@ -48,6 +48,14 @@ export class PigeonPreview extends LitElement {
       position: fixed;
       inset: 0;
       z-index: 10000;
+      width: auto;
+      height: auto;
+      margin: 0;
+      border: 0;
+      padding: 0;
+      overflow: visible;
+      color: inherit;
+      background: none;
     }
 
     .overlay {
@@ -218,6 +226,9 @@ export class PigeonPreview extends LitElement {
 
   connectedCallback() {
     super.connectedCallback();
+    this.setAttribute('popover', 'manual');
+    // Moving an open popover in the DOM hides it; put it back in the top layer.
+    if (this.open) this.togglePopover(true);
     document.addEventListener('keydown', this._onKeyDown);
   }
 
@@ -231,6 +242,8 @@ export class PigeonPreview extends LitElement {
 
   async updated(changed: Map<string, unknown>) {
     if (!changed.has('open')) return;
+    // Skip the initial closed state so mounting never needs the Popover API (jsdom, happy-dom).
+    if (this.open || changed.get('open')) this.togglePopover(this.open);
     if (this.open) {
       // Remember where focus was so we can return it on close.
       this._previouslyFocused = this._deepActiveElement();

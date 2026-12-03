@@ -100,6 +100,14 @@ export class PigeonAssetManager extends LitElement {
       position: fixed;
       inset: 0;
       z-index: 10000;
+      width: auto;
+      height: auto;
+      margin: 0;
+      border: 0;
+      padding: 0;
+      overflow: visible;
+      color: inherit;
+      background: none;
     }
 
     .overlay {
@@ -426,7 +434,16 @@ export class PigeonAssetManager extends LitElement {
   /*  Lifecycle                                                        */
   /* ----------------------------------------------------------------- */
 
+  connectedCallback() {
+    super.connectedCallback();
+    this.setAttribute('popover', 'manual');
+    // Moving an open popover in the DOM hides it; put it back in the top layer.
+    if (this.open) this.togglePopover(true);
+  }
+
   updated(changed: Map<string, unknown>) {
+    // Skip the initial closed state so mounting never needs the Popover API (jsdom, happy-dom).
+    if (changed.has('open') && (this.open || changed.get('open'))) this.togglePopover(this.open);
     if ((changed.has('storage') || changed.has('open')) && this.open && this.storage) {
       // Re-fetch on every (re-)open or storage swap so a new save elsewhere
       // shows up. `_loadAssets` schedules its own state writes; the getter
