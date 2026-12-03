@@ -94,6 +94,44 @@ await server.connect(transport);
 
 `buildServer(options)` accepts `store` (a `DocumentStore`), `templateStorage`, `brandKitStorage` and `assetStorage` (any implementation of the `@lit-pigeon/core` storage interfaces; in-memory by default), and `name`/`version` for the MCP handshake. Filesystem implementations are exported: `FsTemplateStorage`, `FsBrandKitStorage`, `FsAssetStorage` and `FsRowLibraryStorage`.
 
+## Editing the email open in a browser
+
+By default the tools work on documents held in the server's memory. The live editor bridge lets the same tools edit the email a person has open in `<pigeon-editor>`, so they watch the agent's changes arrive and can undo them.
+
+1. Start the server with a token of your choosing. The bridge only listens when the token is set.
+
+   ```json
+   {
+     "mcpServers": {
+       "lit-pigeon": {
+         "command": "npx",
+         "args": ["-y", "@lit-pigeon/mcp-server"],
+         "env": { "LIT_PIGEON_BRIDGE_TOKEN": "a-long-random-string" }
+       }
+     }
+   }
+   ```
+
+2. Connect the editor from your page:
+
+   ```ts
+   import { connectMcpBridge } from '@lit-pigeon/mcp-server/browser';
+
+   const editor = document.querySelector('pigeon-editor');
+   const disconnect = connectMcpBridge(editor, 'ws://127.0.0.1:7331/?token=a-long-random-string');
+   ```
+
+3. The open email now appears in `list_documents` with the id `live`. Pass `documentId: "live"` to any document tool.
+
+How it behaves:
+
+- The bridge listens on `127.0.0.1` only, on port 7331 or `LIT_PIGEON_BRIDGE_PORT`, and refuses a connection without the token. It is meant for a developer's own machine, not for a deployed server.
+- Each agent edit reaches the editor as one undoable step. Edits the person makes reach the server, so `get_document` and the render tools always see what is on screen.
+- An edit that would make the document invalid is rejected and the tool call returns an error. A readonly editor ignores agent edits.
+- If the person and the agent edit at the same moment, the agent's version wins; the person can undo to get theirs back.
+- One editor is connected at a time; a second one takes over from the first. When the editor disconnects, `live` is removed.
+- The editor needs `@lit-pigeon/editor` 0.5.0 or later, which adds `applyDocument()`.
+
 ## Persistence
 
 The `lit-pigeon-mcp` command persists saved templates, brand kits and asset records to `~/.lit-pigeon/templates`, `~/.lit-pigeon/brand-kits` and `~/.lit-pigeon/assets`. Override the directories with `LIT_PIGEON_TEMPLATES_DIR`, `LIT_PIGEON_BRAND_KITS_DIR` and `LIT_PIGEON_ASSETS_DIR`. Documents created with `create_document` live in memory for the session.

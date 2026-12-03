@@ -127,6 +127,7 @@ undo, so compare the body only).
 |---|---|---|
 | `getDocument()` | `PigeonDocument` | The current document. The same object the last `pigeon:change` carried. |
 | `loadDocument(doc)` | `void` | Replaces the document, clears undo history and fires `pigeon:change`. Plugins from `config.plugins` are re-initialised. |
+| `applyDocument(doc)` | `void` | Replaces the document as one undoable step and fires `pigeon:change`. Use it for edits made outside the editor, such as by an AI agent. |
 | `undo()` | `boolean` | Undoes the last change; `false` if there was nothing to undo. |
 | `redo()` | `boolean` | Redoes the last undone change; `false` if there was nothing to redo. |
 | `canUndo()` | `boolean` | Whether `undo()` would change anything. Always `false` under `readonly`. Use it to enable your own Undo button — the built-in toolbar disables on the same value. |
