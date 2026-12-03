@@ -1,5 +1,12 @@
 # @lit-pigeon/angular
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies [4f4744f]
+  - @lit-pigeon/editor@0.5.0
+
 ## 0.3.0
 
 ### Minor Changes
