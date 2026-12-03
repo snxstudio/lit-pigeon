@@ -155,6 +155,8 @@ export class PigeonTemplatePicker extends LitElement {
   connectedCallback() {
     super.connectedCallback();
     this.setAttribute('popover', 'manual');
+    // Moving an open popover in the DOM hides it; put it back in the top layer.
+    if (this.open) this.togglePopover(true);
   }
 
   updated(changed: Map<string, unknown>) {

@@ -281,6 +281,8 @@ export class PigeonEditor extends LitElement {
     this._applyDir();
     this._resolveBrandKit();
     this._applyTheme();
+    // Moving an open popover in the DOM hides it; put the fullscreen editor back in the top layer.
+    if (this._fullscreen) this.showPopover();
     document.addEventListener('keydown', this._handleKeyDown);
     this.addEventListener('brand-kit-edit', this._handleBrandKitEdit as unknown as EventListener);
     this.addEventListener('brand-color-apply', this._handleBrandColorApply as EventListener);
