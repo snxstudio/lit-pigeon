@@ -91,6 +91,10 @@ Column widths survive it — a 4:8 layout set in the editor is written out as
 - `mj-text` colour, font size and font family, kept as an inline `<span style>`
   inside the content.
 - Non-inline `<mj-style>` CSS, kept on `body.attributes.css`.
+- `mj-wrapper` padding and background, moved onto the rows it wraps: side
+  padding on every row, the top on the first and the bottom on the last.
+- `mj-font` web fonts, returned as `fonts` beside the document; pass them to
+  `documentToMjml` and `render` to write them back out.
 - `css-class` on sections, columns, text, buttons and images.
 - HTML comments (including Outlook `<!--[if mso]>` blocks), void elements such
   as `<br>`, and escaped entities inside `mj-text`, `mj-button` and `mj-raw`.
@@ -106,7 +110,8 @@ With a warning:
 
 | Input | What happens |
 |---|---|
-| `<mj-wrapper>` | Its sections are imported; its padding and background are dropped. |
+| `<mj-wrapper>` around a section that has its own background | The section's background now also covers the wrapper's padding. |
+| `<mj-wrapper>` background image over several sections | Repeated on each section. |
 | Unknown block elements (`mj-carousel`, `mj-accordion`, `mj-include`, custom components) | Dropped. |
 | Unknown `mj-body` children | Dropped. |
 | `mj-hero` children other than `mj-text` and `mj-button` | Dropped. |
@@ -119,7 +124,6 @@ Silently:
 | Input | What happens |
 |---|---|
 | `mj-column` `width` | Rounded to the nearest twelfth of the 12-column grid, so a 30%/70% layout opens as 4:8 and saves back as 33.33%/66.67%. Widths that overflow the body warn and are scaled to fit. |
-| `mj-font` | Dropped. Register fonts with `config.fontConfig` and pass them to `documentToMjml` and `render`. |
 | `mj-breakpoint`, `mj-html-attributes` | Dropped. |
 | `<mj-style inline="inline">` | Dropped, so its rules are no longer inlined into the HTML. Move them to a non-inline `mj-style` or into the content. |
 | Attributes the document model has no field for (for example section borders, image height, button width) | Dropped. The fields each block keeps are listed in [`packages/core/src/types/document.ts`](../../packages/core/src/types/document.ts). |
