@@ -1,5 +1,13 @@
 # @lit-pigeon/mcp-server
 
+## 0.4.1
+
+### Patch Changes
+
+- 777c392: Update dependencies with open security advisories. The editor now requires Tiptap 2.27.3 or later, and the MCP server uses Zod 4.6.6 or later.
+- Updated dependencies [8290394]
+  - @lit-pigeon/renderer-mjml@0.4.0
+
 ## 0.4.0
 
 ### Minor Changes
