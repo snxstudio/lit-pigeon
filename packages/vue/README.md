@@ -25,7 +25,7 @@ function onChange(payload: { document: PigeonDocument }) {
 </script>
 
 <template>
-  <PigeonEditor :document="props.initialDoc" style="display: block; height: 80vh" @change="onChange" />
+  <PigeonEditor :document="props.initialDoc" style="height: 80vh" @change="onChange" />
 </template>
 ```
 

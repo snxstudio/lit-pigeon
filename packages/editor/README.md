@@ -18,7 +18,7 @@ Import the package once to define the custom element, then drop it into your
 markup:
 
 ```html
-<pigeon-editor style="display: block; height: 100vh"></pigeon-editor>
+<pigeon-editor style="height: 100vh"></pigeon-editor>
 
 <script type="module">
   import '@lit-pigeon/editor';

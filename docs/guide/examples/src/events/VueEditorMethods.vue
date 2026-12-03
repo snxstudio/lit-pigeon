@@ -16,5 +16,5 @@ defineExpose({ exportHtml });
 </script>
 
 <template>
-  <PigeonEditor ref="wrapper" :renderer="renderer" theme="dark" style="display: block; height: 80vh" />
+  <PigeonEditor ref="wrapper" :renderer="renderer" theme="dark" style="height: 80vh" />
 </template>

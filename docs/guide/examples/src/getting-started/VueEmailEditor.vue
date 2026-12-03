@@ -27,7 +27,7 @@ async function save() {
     :document="props.initial"
     :renderer="renderer"
     :document-to-mjml="documentToMjml"
-    style="display: block; height: 80vh"
+    style="height: 80vh"
     @change="onChange"
   />
   <button type="button" @click="save">Save</button>

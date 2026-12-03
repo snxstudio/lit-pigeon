@@ -240,8 +240,7 @@ export class PigeonEditor extends LitElement {
     themeStyles,
     css`
       :host {
-        display: flex;
-        flex-direction: column;
+        display: block;
         width: 100%;
         height: 100%;
         font-family: var(--pigeon-font);
@@ -255,6 +254,15 @@ export class PigeonEditor extends LitElement {
         position: fixed;
         inset: 0;
         z-index: 9999;
+      }
+
+      /* The column layout lives here, so a page that sets the host's display cannot break it. */
+      .layout {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
       }
 
       .editor-body {
@@ -452,6 +460,7 @@ export class PigeonEditor extends LitElement {
       this._device === 'mobile' ? 375 : this._device === 'tablet' ? 768 : 0;
 
     return html`
+      <div class="layout">
       <pigeon-toolbar
         part="toolbar"
         exportparts="toolbar-button, toolbar-button-undo, toolbar-button-redo, toolbar-button-fullscreen, toolbar-button-templates, toolbar-button-preview, toolbar-button-export"
@@ -538,6 +547,7 @@ export class PigeonEditor extends LitElement {
           @row-select=${this._handleRowSelect}
           @column-select=${this._handleColumnSelect}
         ></pigeon-properties>`}
+      </div>
       </div>
 
       <pigeon-preview
