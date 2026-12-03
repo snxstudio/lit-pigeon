@@ -28,6 +28,9 @@
 
 <p align="center">
   <a href="https://lit-pigeon.wearesnx.studio/"><strong>▶ Try the live demo</strong></a>
+  &middot;
+  <a href="https://lit-pigeon.wearesnx.studio/lit-pigeon-intro-40s.mp4">Watch the 40-second intro</a> &middot;
+  <a href="https://lit-pigeon.wearesnx.studio/lit-pigeon-demo-45s.mp4">Watch the 45-second product demo</a>
 </p>
 
 ---
