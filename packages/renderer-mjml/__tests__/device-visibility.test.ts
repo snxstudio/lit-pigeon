@@ -36,23 +36,23 @@ describe('device visibility in MJML', () => {
     expect(documentToMjml(docWith(type as BlockType, { hideOnMobile: true }))).toMatch(pattern);
   });
 
-  it('merges with an existing css-class and supports hide on desktop', () => {
+  it('merges with an existing css-class and supports hide on desktop', async () => {
     const mjml = documentToMjml(docWith('text', { cssClass: 'brand', hideOnDesktop: true }));
     expect(mjml).toMatch(/<mj-text [^>]*css-class="brand pigeon-hide-desktop"/);
   });
 
-  it('adds the hide class to a column', () => {
+  it('adds the hide class to a column', async () => {
     const mjml = documentToMjml(docWith('text', {}, { cssClass: 'col', hideOnMobile: true }));
     expect(mjml).toMatch(/<mj-column [^>]*css-class="col pigeon-hide-mobile"/);
   });
 
-  it('adds the hide class to a hero rendered as mj-hero', () => {
+  it('adds the hide class to a hero rendered as mj-hero', async () => {
     const doc = createDefaultDocument('Hero');
     doc.body.rows = [createRow([createColumn([createBlock('hero', { hideOnDesktop: true })])])];
     expect(documentToMjml(doc)).toMatch(/<mj-hero [^>]*css-class="pigeon-hide-desktop"/);
   });
 
-  it('emits the visibility media query once, only when an element uses it', () => {
+  it('emits the visibility media query once, only when an element uses it', async () => {
     const plain = docWith('text', {});
     expect(documentToMjml(plain)).not.toContain('pigeon-hide');
 
@@ -61,7 +61,7 @@ describe('device visibility in MJML', () => {
     expect(mjml).toContain('@media only screen and (max-width:479px)');
   });
 
-  it('keeps an element hidden on mobile when it is also hidden on desktop', () => {
+  it('keeps an element hidden on mobile when it is also hidden on desktop', async () => {
     const mjml = documentToMjml(docWith('text', { hideOnMobile: true, hideOnDesktop: true }));
     const media = mjml.slice(mjml.indexOf('@media only screen and (max-width:479px)'));
     const hide = media.indexOf('td.pigeon-hide-mobile, div.pigeon-hide-mobile, table.pigeon-hide-mobile { display: none !important; }');
@@ -70,8 +70,8 @@ describe('device visibility in MJML', () => {
     expect(hide).toBeGreaterThan(media.indexOf('table.pigeon-hide-desktop { display: table'));
   });
 
-  it('compiles to HTML that carries the classes and the media query', () => {
-    const { html, errors } = mjml2html(documentToMjml(docWith('text', { hideOnMobile: true }, { hideOnDesktop: true })));
+  it('compiles to HTML that carries the classes and the media query', async () => {
+    const { html, errors } = await mjml2html(documentToMjml(docWith('text', { hideOnMobile: true }, { hideOnDesktop: true })));
     expect(errors).toEqual([]);
     expect(html).toMatch(/class="[^"]*pigeon-hide-mobile/);
     expect(html).toMatch(/class="[^"]*pigeon-hide-desktop/);
@@ -79,7 +79,7 @@ describe('device visibility in MJML', () => {
     expect(html).toContain('@media only screen and (max-width:479px)');
   });
 
-  it('adds the class in linear time on markup built from repeated dashes', () => {
+  it('adds the class in linear time on markup built from repeated dashes', async () => {
     const markup = `<mj-${'-'.repeat(50_000)}`;
     const start = performance.now();
     expect(withCssClass(markup, 'pigeon-hide-mobile')).toBe(markup);
@@ -87,7 +87,7 @@ describe('device visibility in MJML', () => {
     expect(performance.now() - start).toBeLessThan(100);
   });
 
-  it('keeps self-closing tags well formed', () => {
+  it('keeps self-closing tags well formed', async () => {
     expect(withCssClass('<mj-image src="a.png" />', 'x')).toBe('<mj-image src="a.png" css-class="x" />');
     expect(withCssClass('<mj-raw><div>x</div></mj-raw>', 'x')).toBe('<mj-raw><div>x</div></mj-raw>');
   });

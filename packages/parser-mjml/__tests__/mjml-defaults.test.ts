@@ -59,9 +59,9 @@ function mjmlEntry(): string {
   return createRequire(import.meta.url).resolve('mjml');
 }
 
-function roundTrip(source: string): string {
+async function roundTrip(source: string): Promise<string> {
   const { document } = mjmlToDocument(source);
-  return mjml2html(documentToMjml(document)).html;
+  return (await mjml2html(documentToMjml(document))).html;
 }
 
 const hasText = (text: string) => (n: AnyNode) =>
@@ -91,7 +91,7 @@ const CASES: Array<[string, string, (n: AnyNode) => boolean]> = [
 ];
 
 describe('MJML defaults on import', () => {
-  it('matches the defaultAttributes of the installed mjml packages', () => {
+  it('matches the defaultAttributes of the installed mjml packages', async () => {
     const require = createRequire(mjmlEntry());
     const component = (pkg: string, name?: string) => {
       const mod = require(pkg);
@@ -120,11 +120,11 @@ describe('MJML defaults on import', () => {
     }
   });
 
-  it.each(CASES)('%s with no attributes keeps its computed key styles through a round trip', (_name, source, find) => {
-    expect(keyStyles(roundTrip(source), find)).toEqual(keyStyles(mjml2html(source).html, find));
+  it.each(CASES)('%s with no attributes keeps its computed key styles through a round trip', async (_name, source, find) => {
+    expect(keyStyles(await roundTrip(source), find)).toEqual(keyStyles((await mjml2html(source)).html, find));
   });
 
-  it('keeps the navbar without a hamburger menu when none was asked for', () => {
+  it('keeps the navbar without a hamburger menu when none was asked for', async () => {
     const source = wrap('<mj-navbar><mj-navbar-link href="https://example.com/a">A</mj-navbar-link></mj-navbar>');
     expect(mjmlToDocument(source).document.body.rows[0].columns[0].blocks[0].values).toMatchObject({ hamburger: 'none' });
   });
@@ -147,8 +147,8 @@ describe('MJML defaults on import', () => {
       createRow([createColumn([createBlock('hero', { content: '<p>Editor hero</p>' })])]),
     ];
     const mjml = documentToMjml(doc);
-    const original = mjml2html(mjml).html;
-    const reparsed = mjml2html(documentToMjml(mjmlToDocument(mjml).document)).html;
+    const original = (await mjml2html(mjml)).html;
+    const reparsed = (await mjml2html(documentToMjml(mjmlToDocument(mjml).document))).html;
 
     for (const find of [
       hasText('Editor text'),

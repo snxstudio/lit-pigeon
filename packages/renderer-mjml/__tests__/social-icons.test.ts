@@ -14,14 +14,14 @@ describe('social icons', () => {
   doc.body.rows = [createRow([createColumn([social])], [12])];
   const mjml = documentToMjml(doc);
 
-  it('show X for twitter, as the canvas does', () => {
-    const { html, errors } = mjml2html(mjml);
+  it('show X for twitter, as the canvas does', async () => {
+    const { html, errors } = await mjml2html(mjml);
     expect(errors).toEqual([]);
     expect(html).toContain('twitter-x.png');
   });
 
-  it('link to the address given, not to a share dialog', () => {
-    const { html } = mjml2html(mjml);
+  it('link to the address given, not to a share dialog', async () => {
+    const { html } = await mjml2html(mjml);
     expect(html).toContain('href="https://x.com/acme"');
     expect(html).toContain('href="https://facebook.com/acme"');
   });

@@ -3,8 +3,8 @@ type Attrs = Record<string, string>;
 const FONT_FAMILY = 'Ubuntu, Helvetica, Arial, sans-serif';
 
 /**
- * Each element's `defaultAttributes` in MJML 4 (copied from the mjml-*
- * packages, v4.18.0; attributes MJML defaults to `null` are left out). MJML
+ * Each element's `defaultAttributes` in MJML 5 (copied from the mjml-*
+ * packages, v5.4.1; attributes MJML defaults to `null` are left out). MJML
  * applies them beneath `<mj-attributes>`, so an attribute nobody set still
  * means what MJML would render.
  */
@@ -89,6 +89,7 @@ export const MJML_DEFAULTS: Record<string, Attrs> = {
     align: 'left',
     'icon-position': 'left',
     color: '#000',
+    border: '0',
     'border-radius': '3px',
     'font-family': FONT_FAMILY,
     'font-size': '13px',

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeAll } from 'vitest';
 import mjml2html from 'mjml';
 import { documentToMjml } from '@lit-pigeon/renderer-mjml';
 import { mjmlToDocument } from '../src/index.js';
@@ -16,15 +16,18 @@ const SOURCE = `<mjml>
 
 describe('mj-hero round trip', () => {
   const saved = documentToMjml(mjmlToDocument(SOURCE).document);
-  const html = mjml2html(saved).html;
+  let html = '';
+  beforeAll(async () => {
+    html = (await mjml2html(saved)).html;
+  });
 
-  it('keeps the hero text, its styling and the button link', () => {
+  it('keeps the hero text, its styling and the button link', async () => {
     expect(html).toContain('<span style="color: #ffffff; font-size: 30px">Peak season is here</span>');
     expect(html).toContain('<span style="color: #e0e7ff; font-size: 13px">Book before {{ cutoff_date }}.</span>');
     expect(html).toMatch(/<td align="center" bgcolor="#ffd166"[^>]*><a href="https:\/\/app.example.com\/quote"/);
   });
 
-  it('is stable when the saved MJML is imported again', () => {
+  it('is stable when the saved MJML is imported again', async () => {
     expect(documentToMjml(mjmlToDocument(saved).document)).toBe(saved);
   });
 });
