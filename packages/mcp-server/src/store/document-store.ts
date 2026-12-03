@@ -31,6 +31,8 @@ export interface NewRowOptions {
  */
 export class DocumentStore {
   private _docs = new Map<string, PigeonDocument>();
+  /** Called after an edit method changes a document; throwing makes the tool call fail. */
+  onChange?: (id: string, doc: PigeonDocument) => void;
 
   list(): Array<{ id: string; name: string; updatedAt: string }> {
     return Array.from(this._docs.entries()).map(([id, doc]) => ({
@@ -57,25 +59,23 @@ export class DocumentStore {
     return { id, document: doc };
   }
 
-  load(doc: PigeonDocument): { id: string; document: PigeonDocument } {
+  load(doc: PigeonDocument, id = generateId()): { id: string; document: PigeonDocument } {
     const errors = validateDocument(doc);
     if (errors.length > 0) {
       throw new Error(`Invalid document: ${JSON.stringify(errors, null, 2)}`);
     }
-    const id = generateId();
     this._docs.set(id, doc);
     return { id, document: doc };
   }
 
+  delete(id: string): void {
+    this._docs.delete(id);
+  }
+
   /** Replaces the entire document under `id`. Validates first. */
   replace(id: string, doc: PigeonDocument): PigeonDocument {
-    const errors = validateDocument(doc);
-    if (errors.length > 0) {
-      throw new Error(`Invalid document: ${JSON.stringify(errors, null, 2)}`);
-    }
     if (!this._docs.has(id)) throw new Error(`Document not found: ${id}`);
-    this._docs.set(id, doc);
-    return doc;
+    return this.load(doc, id).document;
   }
 
   validate(id: string): ValidationError[] {
@@ -92,7 +92,7 @@ export class DocumentStore {
     // takes columns only — patch the ratios + columnRatios manually.
     row.columnRatios = ratios;
     doc.body.rows.push(row);
-    bumpTimestamp(doc);
+    this.bumpTimestamp(documentId, doc);
     return { row, columnIds: columns.map((c) => c.id) };
   }
 
@@ -113,7 +113,7 @@ export class DocumentStore {
     const { column } = locateColumn(doc, rowId, columnId);
     const block = createBlock(blockType, overrides as Partial<ContentBlock['values']>);
     column.blocks.push(block);
-    bumpTimestamp(doc);
+    this.bumpTimestamp(documentId, doc);
     return block;
   }
 
@@ -133,7 +133,7 @@ export class DocumentStore {
       // Re-run validation to expose the offending field in the error message.
       throw new Error(`Updated block produced an invalid document: ${JSON.stringify(validateDocument(doc), null, 2)}`);
     }
-    bumpTimestamp(doc);
+    this.bumpTimestamp(documentId, doc);
     return block;
   }
 
@@ -148,19 +148,24 @@ export class DocumentStore {
     const idx = column.blocks.findIndex((b) => b.id === blockId);
     if (idx < 0) throw new Error(`Block not found: ${blockId} in column ${columnId}`);
     column.blocks.splice(idx, 1);
-    bumpTimestamp(doc);
+    this.bumpTimestamp(documentId, doc);
   }
 
   setBodyAttribute(documentId: string, attribute: string, value: unknown): void {
     const doc = this.get(documentId);
     (doc.body.attributes as Record<string, unknown>)[attribute] = value;
-    bumpTimestamp(doc);
+    this.bumpTimestamp(documentId, doc);
   }
 
   setMetadata(documentId: string, patch: Partial<PigeonDocument['metadata']>): void {
     const doc = this.get(documentId);
     Object.assign(doc.metadata, patch);
-    bumpTimestamp(doc);
+    this.bumpTimestamp(documentId, doc);
+  }
+
+  private bumpTimestamp(documentId: string, doc: PigeonDocument): void {
+    doc.metadata.updatedAt = new Date().toISOString();
+    this.onChange?.(documentId, doc);
   }
 }
 
@@ -189,6 +194,3 @@ function locateColumn(doc: PigeonDocument, rowId: string, columnId: string): { r
   return { row, column };
 }
 
-function bumpTimestamp(doc: PigeonDocument): void {
-  doc.metadata.updatedAt = new Date().toISOString();
-}

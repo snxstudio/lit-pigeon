@@ -385,6 +385,14 @@ export class PigeonEditor extends LitElement {
     this._fireChange();
   }
 
+  /** Replaces the document as one undoable step, for edits made outside the editor. */
+  applyDocument(doc: PigeonDocument) {
+    const previous = this._state.doc;
+    const tr = this._state.createTransaction();
+    tr.addStep(createDocStep('replaceDocument', '', () => doc, () => previous));
+    this._dispatch(tr);
+  }
+
   /** Undo the last change. */
   undo(): boolean {
     return !this.readonly && coreUndo(this._state, this._dispatch);
