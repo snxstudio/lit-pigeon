@@ -60,7 +60,7 @@ Give the element a height. It fills its container and does not size itself.
     <title>Email editor</title>
     <style>
       html, body { height: 100%; margin: 0; }
-      pigeon-editor { display: block; height: 100vh; }
+      pigeon-editor { height: 100vh; }
     </style>
   </head>
   <body>
@@ -207,7 +207,7 @@ async function save() {
     :document="props.initial"
     :renderer="renderer"
     :document-to-mjml="documentToMjml"
-    style="display: block; height: 80vh"
+    style="height: 80vh"
     @change="onChange"
   />
   <button type="button" @click="save">Save</button>

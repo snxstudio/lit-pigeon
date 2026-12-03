@@ -262,6 +262,7 @@ export class PigeonEditor extends LitElement {
         flex-direction: column;
         width: 100%;
         height: 100%;
+        min-height: 0;
       }
 
       .editor-body {
