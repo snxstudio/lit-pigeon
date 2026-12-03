@@ -1,5 +1,12 @@
 # @lit-pigeon/vue
 
+## 0.2.2
+
+### Patch Changes
+
+- Updated dependencies [4f4744f]
+  - @lit-pigeon/editor@0.5.0
+
 ## 0.2.1
 
 ### Patch Changes
