@@ -109,7 +109,8 @@ export class TemplateEditorComponent {
 
 `@lit-pigeon/renderer-mjml` imports `mjml`, which is Node-only; an Angular
 build fails with `Could not resolve "fs"` (and `path`, `url`, `os`, `http`,
-`https`). Alias it to the browser build in your app's `package.json`:
+`https`). Renderer versions after 0.3.0 resolve the browser build on their own.
+With 0.3.0 and earlier, alias it in your app's `package.json`:
 
 ```json
 {

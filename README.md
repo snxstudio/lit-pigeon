@@ -270,7 +270,8 @@ const { html } = await renderer.render(doc);
 // html is email-client-safe with inline CSS
 ```
 
-In a browser bundle, alias `mjml` to `mjml-browser`; see
+Browser bundles use `mjml-browser` without configuration; renderer 0.3.0 and
+earlier need an alias, see
 [Getting started](./docs/guide/getting-started.md#bundling-the-renderer-for-the-browser).
 
 ---

@@ -31,6 +31,10 @@ The Angular CLI 22 itself needs Node.js 22.22.3 or later, or 24.15 or later.
 
 ### Replace `mjml` with `mjml-browser`
 
+Versions of `@lit-pigeon/renderer-mjml` after 0.3.0 resolve `mjml-browser` in
+browser builds on their own, so skip this step. An override that is already in
+place keeps working. The rest of this step applies to 0.3.0 and earlier.
+
 `@lit-pigeon/renderer-mjml` imports `mjml`, which only runs in Node.js. An
 Angular build that includes the renderer fails with
 `Could not resolve "fs"` (and `path`, `url`) until `mjml` is aliased to its

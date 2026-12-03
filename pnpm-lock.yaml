@@ -88,9 +88,6 @@ importers:
       '@lit-pigeon/renderer-mjml':
         specifier: workspace:*
         version: link:../../packages/renderer-mjml
-      mjml-browser:
-        specifier: ^4.15.0
-        version: 4.18.0
     devDependencies:
       typescript:
         specifier: ^5.5.0
@@ -494,6 +491,9 @@ importers:
         specifier: workspace:^
         version: link:../core
       mjml:
+        specifier: ^4.15.0
+        version: 4.18.0
+      mjml-browser:
         specifier: ^4.15.0
         version: 4.18.0
     devDependencies:
