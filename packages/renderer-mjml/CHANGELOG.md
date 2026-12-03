@@ -1,5 +1,11 @@
 # @lit-pigeon/renderer-mjml
 
+## 0.4.0
+
+### Minor Changes
+
+- 8290394: Move to MJML 5. MJML 4 depends on html-minifier, which has an unfixed regular-expression denial of service, and allows `mj-include` directory traversal; MJML 5 fixes both. `MjmlRenderer.render()` was already asynchronous, so its API does not change. If your app overrides `mjml` to `mjml-browser@^4`, remove the override: it holds the renderer on MJML 4.
+
 ## 0.3.1
 
 ### Patch Changes

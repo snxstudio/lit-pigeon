@@ -1,5 +1,13 @@
 # @lit-pigeon/ssr
 
+## 0.2.2
+
+### Patch Changes
+
+- Updated dependencies [8290394]
+  - @lit-pigeon/renderer-mjml@0.4.0
+  - @lit-pigeon/parser-mjml@0.4.0
+
 ## 0.2.1
 
 ### Patch Changes
