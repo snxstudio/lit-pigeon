@@ -1,4 +1,4 @@
-import type { LinkStyle } from '@lit-pigeon/core';
+import type { FontDefinition, LinkStyle } from '@lit-pigeon/core';
 import { LINK_STYLE_NAME, cssToLinkStyle, generatedStyleName } from '@lit-pigeon/core';
 import type { ParseWarning } from '../mjml-to-document.js';
 import type { AttributeDefaults } from '../utils/resolve-attributes.js';
@@ -9,6 +9,7 @@ export interface HeadData {
   fontFamily?: string;
   linkStyle?: LinkStyle;
   css?: string;
+  fonts: FontDefinition[];
   attributeDefaults: AttributeDefaults;
 }
 
@@ -23,7 +24,7 @@ interface HeadNode {
  * Extracts head data from parsed mj-head children.
  */
 export function parseHead(headChildren: HeadNode[], _warnings: ParseWarning[]): HeadData {
-  const result: HeadData = { attributeDefaults: { all: {}, tags: {}, classes: {} } };
+  const result: HeadData = { fonts: [], attributeDefaults: { all: {}, tags: {}, classes: {} } };
   const styles: string[] = [];
 
   for (const child of headChildren) {
@@ -33,6 +34,11 @@ export function parseHead(headChildren: HeadNode[], _warnings: ParseWarning[]): 
         break;
       case 'mj-title':
         result.title = child.text;
+        break;
+      case 'mj-font':
+        if (child.attrs.name && child.attrs.href) {
+          result.fonts.push({ name: child.attrs.name, family: child.attrs.name, url: child.attrs.href });
+        }
         break;
       case 'mj-attributes':
         for (const attrChild of child.children) {

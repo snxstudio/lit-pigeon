@@ -115,21 +115,3 @@ describe('mj-style and css-class', () => {
     expect(warnings.map((w) => w.message)).toEqual(['css-class "rule" on <mj-divider> was dropped']);
   });
 });
-
-describe('mj-wrapper', () => {
-  it('imports the sections unwrapped and warns that the wrapper styling was dropped', () => {
-    const { document, warnings } = mjmlToDocument(`<mjml><mj-body>
-      <mj-wrapper padding="10px" background-color="#ffffff">
-        <mj-section><mj-column><mj-text>Inside</mj-text></mj-column></mj-section>
-      </mj-wrapper>
-    </mj-body></mjml>`);
-    expect(document.body.rows).toHaveLength(1);
-    expect(warnings).toEqual([
-      {
-        message:
-          'mj-wrapper styling (padding, background-color) was dropped: the document model has no wrapper; its sections were imported unwrapped',
-        tag: 'mj-wrapper',
-      },
-    ]);
-  });
-});

@@ -86,19 +86,48 @@ export function parseBody(bodyNode: MjmlNode, warnings: ParseWarning[]): BodyDat
         rows.push(applyCondition(row));
         break;
       }
-      case 'mj-wrapper':
-        warnings.push({
-          message:
-            'mj-wrapper styling (padding, background-color) was dropped: the document model has no wrapper; its sections were imported unwrapped',
-          tag: 'mj-wrapper',
-        });
-        // Treat wrapper children as normal sections
-        for (const wrapperChild of child.children) {
-          if (wrapperChild.tag === 'mj-section') {
-            rows.push(applyCondition(parseSection(wrapperChild, warnings, width)));
+      case 'mj-wrapper': {
+        // The document has no wrapper, so its padding and background go onto the rows it wraps
+        const sections = child.children.filter((c) => c.tag === 'mj-section');
+        const wrapperPadding = parseSpacing(child.attrs.padding);
+        const background: Record<string, string> = {};
+        for (const name of [
+          'background-color', 'background-url', 'background-repeat',
+          'background-size', 'background-position', 'full-width',
+        ]) {
+          if (child.attrs[name]) background[name] = child.attrs[name];
+        }
+        const styled = background['background-color'] || background['background-url']
+          || Object.values(wrapperPadding).some((side) => side > 0);
+        let covered = false;
+        for (let i = 0; i < sections.length; i++) {
+          const section = sections[i];
+          if (section.attrs['background-color'] || section.attrs['background-url']) {
+            if (styled) covered = true;
+          } else {
+            section.attrs = { ...section.attrs, ...background };
           }
+          const row = applyCondition(parseSection(section, warnings, width));
+          row.attributes.padding.left += wrapperPadding.left;
+          row.attributes.padding.right += wrapperPadding.right;
+          if (i === 0) row.attributes.padding.top += wrapperPadding.top;
+          if (i === sections.length - 1) row.attributes.padding.bottom += wrapperPadding.bottom;
+          rows.push(row);
+        }
+        if (covered) {
+          warnings.push({
+            message: 'A section with its own background covers the padding of its mj-wrapper',
+            tag: 'mj-wrapper',
+          });
+        }
+        if (background['background-url'] && sections.length > 1) {
+          warnings.push({
+            message: 'An mj-wrapper background image was repeated on each of its sections',
+            tag: 'mj-wrapper',
+          });
         }
         break;
+      }
       default:
         warnings.push({
           message: `Unknown body child element: ${child.tag}`,
