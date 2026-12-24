@@ -220,7 +220,13 @@ Releases are automated via [`changesets/action`](https://github.com/changesets/a
 2. When PRs land on `main`, the action opens (or updates) a single `chore(release): version packages` PR that consumes every pending changeset, bumps versions, and updates each `CHANGELOG.md`.
 3. Merging that PR triggers the action again, which now publishes the bumped packages to npm.
 
-**One-time setup required before the first release:** an `NPM_TOKEN` repository secret with publish access to the `@lit-pigeon/*` scope. The workflow uses npm provenance (`NPM_CONFIG_PROVENANCE=true`) so a token with `id-token: write` is sufficient.
+Publishing uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers), so there is no npm token to store or renew. Each package needs a one-time setup by an npm owner. Before merging a version PR, run this for every package in it that has not been published this way yet:
+
+```bash
+npm trust github @lit-pigeon/<package> --file release.yml --repo snxstudio/lit-pigeon --allow-publish
+```
+
+Do it on the day of the release: npm drops the setting if the package is not published within 2 days.
 
 ## Reporting Bugs
 
