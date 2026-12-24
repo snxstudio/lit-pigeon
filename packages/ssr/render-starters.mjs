@@ -11,9 +11,11 @@ const SAMPLE_TAGS = {
   company: 'Lit Pigeon',
   orderNumber: '10482',
   orderId: '10482',
+  itemCount: '2',
   total: '$84.00',
   amount: '$84.00',
   date: 'June 24, 2026',
+  deliveryDate: 'June 28, 2026',
   unsubscribeUrl: 'https://example.com/unsubscribe',
 };
 

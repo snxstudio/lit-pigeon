@@ -33,7 +33,7 @@ const welcome: Template = {
             blocks: [{
               id: 'b-hero', type: 'hero',
               values: {
-                backgroundUrl: 'https://placehold.co/600x280/0f172a/ffffff?text=Welcome',
+                backgroundUrl: 'https://placehold.co/600x280/1e3a8a/1e3a8a/png',
                 backgroundPosition: 'center center', mode: 'fixed-height',
                 width: 600, height: 280, verticalAlign: 'middle',
                 padding: { top: 0, right: 0, bottom: 0, left: 0 },
@@ -250,7 +250,7 @@ const promo: Template = {
             blocks: [{
               id: 'b-hero', type: 'hero',
               values: {
-                backgroundUrl: 'https://placehold.co/600x240/e76f51/ffffff?text=30%25+off',
+                backgroundUrl: 'https://placehold.co/600x240/c2410c/c2410c/png',
                 backgroundPosition: 'center center', mode: 'fluid-height',
                 width: 600, height: 240, verticalAlign: 'middle',
                 padding: { top: 0, right: 0, bottom: 0, left: 0 },
@@ -273,7 +273,7 @@ const promo: Template = {
                 {
                   id: 'b-l-img', type: 'image',
                   values: {
-                    src: 'https://placehold.co/280x200', alt: 'Linen shirt',
+                    src: 'https://placehold.co/280x200/png', alt: 'Linen shirt',
                     width: 'auto', href: 'https://example.com/p/shirt',
                     padding: { top: 0, right: 0, bottom: 8, left: 0 },
                     alignment: 'center', borderRadius: 6,
@@ -295,7 +295,7 @@ const promo: Template = {
                 {
                   id: 'b-r-img', type: 'image',
                   values: {
-                    src: 'https://placehold.co/280x200', alt: 'Wool jumper',
+                    src: 'https://placehold.co/280x200/png', alt: 'Wool jumper',
                     width: 'auto', href: 'https://example.com/p/jumper',
                     padding: { top: 0, right: 0, bottom: 8, left: 0 },
                     alignment: 'center', borderRadius: 6,
