@@ -35,11 +35,11 @@ How to read the table:
 
 ## Features
 
-✓ = yes, ✗ = no, ? = not verified from a public source. Each cell cites where it came from. Lit Pigeon's column refers to this repository.
+✓ = yes, ✗ = no, ? = not verified from a public source. Each cell cites where it came from. Lit Pigeon's column refers to this repository. The Templatical column was rechecked on 2026-12-24.
 
 | | Lit Pigeon | Unlayer | GrapesJS + grapesjs-mjml | Easy Email | EmailBuilder.js | Templatical |
 | --- | --- | --- | --- | --- | --- | --- |
-| Licence | MIT | Wrapper MIT [1]; the editor itself is not in that repository and is served from Unlayer's CDN [8]; paid plans [2] | BSD-3-Clause [3][4] | MIT; separate Pro version [5] | MIT [6] | Editor packages FSL-1.1-MIT (MIT after 2 years); renderer and importers MIT [7] |
+| Licence | MIT | Wrapper MIT [1]; the editor itself is not in that repository and is served from Unlayer's CDN [8]; paid plans [2] | BSD-3-Clause [3][4] | MIT; separate Pro version [5] | MIT [6] | MIT, all packages (editor relicensed from FSL-1.1-MIT in November 2026) [7] |
 | Visual editor on npm | ✓ | ✓ wrapper; editor loads from Unlayer's CDN [1][8] | ✓ [3][4] | ✓ [5] | ✗ fork-and-host sample app [6] | ✓ [7] |
 | UI framework | Lit web components; React, Vue, Svelte and Angular wrappers | React wrapper [1] (other wrappers: ?) | Plain JavaScript; official React wrapper `@grapesjs/react` [3] | React [5] | React [6] | Vue inside; examples for React, Vue, Svelte, Angular and vanilla [7] |
 | MJML export | ✓ | ? | ✓ [4] | ✓ `JsonToMjml` [9] | ✗ outputs JSON or HTML [6] | ✓ [7] |
@@ -47,8 +47,8 @@ How to read the table:
 | HTML export | ✓ | ✓ `exportHtml` [1] | ✓ in-browser MJML compiler [4] | ? | ✓ [6] | ✓ via MJML [7] |
 | Custom blocks | ✓ plugin registry | ✓ custom tools, limited by plan [2] | ✓ `customComponents` [4] | ✓ `createCustomBlock` [9]; premium blocks in Pro [5] | ✓ blocks are npm packages [6] | ✓ [7] |
 | Unlayer design import | ✓ `@lit-pigeon/import-unlayer` | n/a | ? | ? | ? | ✓ `@templatical/import-unlayer` [7] |
-| MCP server | ✓ `@lit-pigeon/mcp-server`, self-hosted | ? | ? | ? | ? | Hosted MCP server, Cloud tier only [7] |
-| Paid hosted tier | ✗ | ✓ Launch $250, Scale $750, Optimize $2,000 per month; Enterprise on request [2] | ? | ? commercial Pro edition exists [5]; not verified whether it is hosted | ? | ✓ optional Cloud tier [7] |
+| MCP server | ✓ `@lit-pigeon/mcp-server`, self-hosted | ? | ? | ? | ? | Example server to copy into your backend; none in the SDK [12] |
+| Paid hosted tier | ✗ | ✓ Launch $250, Scale $750, Optimize $2,000 per month; Enterprise on request [2] | ? | ? commercial Pro edition exists [5]; not verified whether it is hosted | ? | ✗ none listed [7] |
 
 Unlayer's plan features, from search-engine summaries of [2] (the page itself could not be loaded from the benchmark environment): custom CSS from the Optimize plan, and custom JS at Enterprise. Unlayer has also stated that custom JS is a premium feature [11]. Check [2] before relying on any Unlayer price or plan detail.
 
@@ -65,6 +65,7 @@ Unlayer's plan features, from search-engine summaries of [2] (the page itself co
 9. `easy-email-core` utilities (`JsonToMjml.tsx`, `createCustomBlock.ts`): <https://github.com/zalify/easy-email/tree/master/packages/easy-email-core/src/utils>
 10. `easy-email-extensions` utilities (`MjmlToJson.ts`): <https://github.com/zalify/easy-email/tree/master/packages/easy-email-extensions/src/utils>
 11. Unlayer maintainer reply, 14 February 2019: <https://github.com/unlayer/react-email-editor/issues/57>
+12. Templatical MCP guide: <https://docs.templatical.com/backend/mcp>
 
 Found an error or a stale number? Open an issue or a PR with the source.
 

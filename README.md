@@ -57,12 +57,13 @@ tested against the packages in this repository.
 
 ## Why Lit Pigeon?
 
-There is no truly open-source, self-hosted, framework-agnostic drag-and-drop email editor. The current landscape:
+Few drag-and-drop email editors are open source, self-hosted and framework-agnostic. The current landscape:
 
 | Tool | Problem |
 |---|---|
 | **Unlayer** | "Open source" wrapper loads a proprietary editor from a CDN; advanced features (custom JS/tools) are on paid plans |
 | **GrapesJS** | General web builder, not email-specific; email output needs the MJML plugin, which adds ~1.3 MB |
+| **Templatical** | The closest alternative: MIT and framework-agnostic, with a larger bundle to load |
 | **MJML / React Email / Maizzle** | Code-only. Not visual editors |
 | **Mosaico** | Legacy Knockout.js, GPL, essentially abandoned |
 | **Stripo, Chamaileon, Beefree** | Proprietary, vendor lock-in |
@@ -551,19 +552,19 @@ A separate track that any AI tool — Cursor, Windsurf, custom agents, raw LLM p
 
 Ranked by adoption impact for a team choosing an embeddable email editor, against Unlayer, Beefree, Stripo, Topol, Chamaileon, GrapesJS, Easy Email, EmailBuilder.js, Maily, React Email and Templatical.
 
-- [ ] Canvas sanitisation for text, hero and button blocks ([#95](https://github.com/snxstudio/lit-pigeon/issues/95)) (security; preview and html blocks are already sandboxed)
+- [x] Canvas sanitisation for text, hero and button blocks ([#95](https://github.com/snxstudio/lit-pigeon/issues/95)) (security; preview and html blocks are already sandboxed)
 - [ ] Proof of inbox rendering: fill the compatibility matrix with real screenshots ([#100](https://github.com/snxstudio/lit-pigeon/issues/100), [#9](https://github.com/snxstudio/lit-pigeon/issues/9), [#17](https://github.com/snxstudio/lit-pigeon/issues/17))
-- [ ] Block-level display conditions ([#26](https://github.com/snxstudio/lit-pigeon/issues/26)), then loops / repeat blocks with ESP syntax adapters ([#99](https://github.com/snxstudio/lit-pigeon/issues/99))
-- [ ] Hide on mobile / desktop per block and column ([#69](https://github.com/snxstudio/lit-pigeon/issues/69), [#25](https://github.com/snxstudio/lit-pigeon/issues/25))
-- [ ] Read-only mode and enforced row locking ([#66](https://github.com/snxstudio/lit-pigeon/issues/66), [#65](https://github.com/snxstudio/lit-pigeon/issues/65), [#31](https://github.com/snxstudio/lit-pigeon/issues/31))
-- [ ] Plain-text export ([#67](https://github.com/snxstudio/lit-pigeon/issues/67))
-- [ ] Faithful MJML defaults on import ([#96](https://github.com/snxstudio/lit-pigeon/issues/96)); keep comments and wrappers through inline edits ([#97](https://github.com/snxstudio/lit-pigeon/issues/97))
-- [ ] `/migrate-from-unlayer` playground page ([#70](https://github.com/snxstudio/lit-pigeon/issues/70))
+- [x] Block-level display conditions ([#26](https://github.com/snxstudio/lit-pigeon/issues/26)), then loops / repeat blocks with ESP syntax adapters ([#99](https://github.com/snxstudio/lit-pigeon/issues/99))
+- [x] Hide on mobile / desktop per block and column ([#69](https://github.com/snxstudio/lit-pigeon/issues/69), [#25](https://github.com/snxstudio/lit-pigeon/issues/25))
+- [x] Read-only mode and enforced row locking ([#66](https://github.com/snxstudio/lit-pigeon/issues/66), [#65](https://github.com/snxstudio/lit-pigeon/issues/65), [#31](https://github.com/snxstudio/lit-pigeon/issues/31))
+- [x] Plain-text export ([#67](https://github.com/snxstudio/lit-pigeon/issues/67))
+- [x] Faithful MJML defaults on import ([#96](https://github.com/snxstudio/lit-pigeon/issues/96)); keep comments and wrappers through inline edits ([#97](https://github.com/snxstudio/lit-pigeon/issues/97))
+- [x] `/migrate-from-unlayer` playground page ([#70](https://github.com/snxstudio/lit-pigeon/issues/70))
 - [ ] Version history / autosave through a storage provider ([#30](https://github.com/snxstudio/lit-pigeon/issues/30))
-- [ ] UI locale files beyond English (i18n/RTL infrastructure shipped in ([#21](https://github.com/snxstudio/lit-pigeon/issues/21))) ([#98](https://github.com/snxstudio/lit-pigeon/issues/98))
-- [ ] Template gallery depth ([#29](https://github.com/snxstudio/lit-pigeon/issues/29))
+- [x] UI locale files beyond English (i18n/RTL infrastructure shipped in ([#21](https://github.com/snxstudio/lit-pigeon/issues/21))) ([#98](https://github.com/snxstudio/lit-pigeon/issues/98))
+- [x] Template gallery depth ([#29](https://github.com/snxstudio/lit-pigeon/issues/29))
 - [ ] In-editor AI assistant with a bring-your-own endpoint ([#27](https://github.com/snxstudio/lit-pigeon/issues/27))
-- [ ] Size and feature benchmark page ([#101](https://github.com/snxstudio/lit-pigeon/issues/101))
+- [x] Size and feature benchmark page ([#101](https://github.com/snxstudio/lit-pigeon/issues/101))
 - [ ] Thumbnail export ([#68](https://github.com/snxstudio/lit-pigeon/issues/68), [#32](https://github.com/snxstudio/lit-pigeon/issues/32))
 - [ ] Comments, then real-time collaboration ([#18](https://github.com/snxstudio/lit-pigeon/issues/18))
 
