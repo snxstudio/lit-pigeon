@@ -23,7 +23,7 @@ const TARGETS = [
   {
     id: 'lit-pigeon',
     label: 'Lit Pigeon (`@lit-pigeon/editor`)',
-    deps: { '@lit-pigeon/editor': '0.3.3', '@lit-pigeon/core': '0.3.3' },
+    deps: { '@lit-pigeon/editor': '0.5.1', '@lit-pigeon/core': '0.4.0' },
     entry: `
       import '@lit-pigeon/editor';
       import { createDefaultDocument } from '@lit-pigeon/core';
@@ -165,7 +165,7 @@ async function measure(target) {
 
   const outputs = metafile.outputs;
   const size = (path) => gz(readFileSync(join(dir, path)));
-  const entryPath = Object.keys(outputs).find((p) => outputs[p].entryPoint);
+  const entryPath = Object.keys(outputs).find((p) => outputs[p].entryPoint === 'entry.js');
 
   // Initial JS = the entry chunk plus every chunk it imports statically.
   // Chunks reached only through dynamic import() are lazy and excluded.
