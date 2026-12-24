@@ -69,6 +69,15 @@ describe('gallery templates', () => {
   });
 });
 
+describe('template placeholder images', () => {
+  // placehold.co serves SVG unless the path ends in /png, and Gmail and Outlook do not show SVG.
+  it('are all requested as PNG', async () => {
+    const json = JSON.stringify([...getStarterTemplates(), ...(await loadGalleryTemplates())]);
+    const urls = json.match(/https:\/\/placehold\.co\/[^"]+/g)!;
+    expect(urls.filter((url) => !new URL(url).pathname.endsWith('/png'))).toEqual([]);
+  });
+});
+
 describe('InMemoryTemplateStorage', () => {
   it('lists the four starters and the eight gallery templates by default', async () => {
     const storage = new InMemoryTemplateStorage();

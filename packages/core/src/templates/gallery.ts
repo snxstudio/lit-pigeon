@@ -316,7 +316,7 @@ const eventInvite = template(
     background: '#faf5ff',
   },
   ({ row, text, button, image, divider, marketingFooter }) => [
-    row([[image('https://placehold.co/600x260/6d28d9/ffffff?text=You%27re+invited', "You're invited")]], { padding: NONE, fullWidth: true }),
+    row([[image('https://placehold.co/600x260/6d28d9/ffffff/png?text=You%27re+invited', "You're invited")]], { padding: NONE, fullWidth: true }),
     row(
       [[
         text(`<h1 style="margin:0 0 12px;font-size:28px;color:${INK};">{{eventName}}</h1><p style="margin:0;">Hi {{firstName}}, join us for an evening of short talks, demos and conversation with the people building {{company}}.</p>`),
@@ -361,7 +361,7 @@ const productLaunch = template(
       ]],
       { padding: pad(48, 32, 24) },
     ),
-    row([[image('https://placehold.co/560x320/1e293b/94a3b8?text=Product+screenshot', 'Product screenshot', { radius: 8 })]], { padding: pad(0, 20, 32) }),
+    row([[image('https://placehold.co/560x320/1e293b/94a3b8/png?text=Product+screenshot', 'Product screenshot', { radius: 8 })]], { padding: pad(0, 20, 32) }),
     row(
       [
         [text('<p style="margin:0 0 6px;font-size:16px;"><strong>Faster</strong></p><p style="margin:0;color:#475569;font-size:14px;">Starts in under a second, even on large projects.</p>')],
@@ -400,7 +400,7 @@ const abandonedCart = template(
     ),
     row(
       [
-        [image('https://placehold.co/200x200/fed7aa/9a3412?text=Item', '{{cartItemName}}', { width: 160, radius: 6, href: '{{cartUrl}}' })],
+        [image('https://placehold.co/200x200/fed7aa/9a3412/png?text=Item', '{{cartItemName}}', { width: 160, radius: 6, href: '{{cartUrl}}' })],
         [text('<p style="margin:0 0 4px;font-size:18px;"><strong>{{cartItemName}}</strong></p><p style="margin:0 0 4px;color:#64748b;">Qty {{cartItemQuantity}}</p><p style="margin:0;font-size:18px;">{{cartItemPrice}}</p>')],
       ],
       { ratios: [5, 7], background: '#ffffff', padding: pad(8, 32), align: 'middle' },
@@ -434,7 +434,7 @@ const monthlyDigest = template(
     ),
     row(
       [[
-        image('https://placehold.co/536x240/cbd5e1/334155?text=Lead+story', 'Lead story', { radius: 6, href: 'https://example.com/lead' }),
+        image('https://placehold.co/536x240/cbd5e1/334155/png?text=Lead+story', 'Lead story', { radius: 6, href: 'https://example.com/lead' }),
         text(`<h2 style="margin:16px 0 8px;font-size:22px;color:${INK};">What we shipped this month</h2><p style="margin:0;">A faster editor, a cleaner export and a long-requested dark mode. Here is the short version, {{firstName}}.</p>`),
         button('Read the full story', 'https://example.com/lead'),
       ]],
@@ -443,11 +443,11 @@ const monthlyDigest = template(
     row(
       [
         [
-          image('https://placehold.co/260x160/e2e8f0/475569?text=Story+two', 'Story two', { radius: 6, href: 'https://example.com/two' }),
+          image('https://placehold.co/260x160/e2e8f0/475569/png?text=Story+two', 'Story two', { radius: 6, href: 'https://example.com/two' }),
           text('<p style="margin:12px 0 4px;"><strong>How one team halved its send time</strong></p><p style="margin:0;color:#475569;font-size:14px;">A customer story in five charts.</p>'),
         ],
         [
-          image('https://placehold.co/260x160/e2e8f0/475569?text=Story+three', 'Story three', { radius: 6, href: 'https://example.com/three' }),
+          image('https://placehold.co/260x160/e2e8f0/475569/png?text=Story+three', 'Story three', { radius: 6, href: 'https://example.com/three' }),
           text('<p style="margin:12px 0 4px;"><strong>Five layouts that work in every inbox</strong></p><p style="margin:0;color:#475569;font-size:14px;">Tested in Outlook, Gmail and Apple Mail.</p>'),
         ],
       ],
