@@ -29,8 +29,13 @@
 <p align="center">
   <a href="https://lit-pigeon.wearesnx.studio/"><strong>▶ Try the live demo</strong></a>
   &middot;
+  <a href="https://lit-pigeon.wearesnx.studio/lit-pigeon-explainer-30s.mp4">Watch the 30-second explainer</a> &middot;
   <a href="https://lit-pigeon.wearesnx.studio/lit-pigeon-intro-40s.mp4">Watch the 40-second intro</a> &middot;
   <a href="https://lit-pigeon.wearesnx.studio/lit-pigeon-demo-45s.mp4">Watch the 45-second product demo</a>
+</p>
+
+<p align="center">
+  <a href="https://lit-pigeon.wearesnx.studio/lit-pigeon-explainer-30s.mp4"><img src="docs/media/lit-pigeon-explainer-30s.gif" alt="30-second explainer: what Lit Pigeon is, why it exists, how to use it, and how it compares with Templatical, GrapesJS, Easy Email and Unlayer" width="800" /></a>
 </p>
 
 ---
