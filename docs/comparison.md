@@ -1,6 +1,6 @@
 # Comparison: bundle size and features
 
-Measured and sourced on **2026-09-23** with Node v22.22.2 and esbuild 0.28.2, and reproduced byte for byte on 2026-09-24. Top-level packages are pinned; their transitive dependencies are whatever npm resolves on the day, so a later run can differ slightly. Re-run the script to check.
+Sizes measured on **2026-12-24** with Node v26.13.0 and esbuild 0.28.2; features sourced on 2026-09-23 unless noted. Top-level packages are pinned; their transitive dependencies are whatever npm resolves on the day, so a later run can differ slightly. Re-run the script to check.
 
 ## Initial JS size
 
@@ -14,23 +14,23 @@ Every page mounts the editor (or, for EmailBuilder.js, the renderer) with an emp
 
 | Target | Versions | Initial JS (gzip) | All JS incl. lazy (gzip) | Initial CSS (gzip) |
 | --- | --- | ---: | ---: | ---: |
-| Lit Pigeon (`@lit-pigeon/editor`) | @lit-pigeon/editor@0.3.3, @lit-pigeon/core@0.3.3 | 168.9 kB | 175.2 kB | 0.0 kB |
+| Lit Pigeon (`@lit-pigeon/editor`) | @lit-pigeon/editor@0.5.1, @lit-pigeon/core@0.4.0 | 66.1 kB | 213.5 kB | 0.0 kB |
 | GrapesJS + `grapesjs-mjml` | grapesjs@0.23.6, grapesjs-mjml@1.0.8 | 662.0 kB | 662.0 kB | 12.1 kB |
 | Easy Email (`easy-email-editor` + `-core` + `-extensions`) | react@18.3.1, react-dom@18.3.1, easy-email-core@4.17.1, easy-email-editor@4.17.1, easy-email-extensions@4.17.1, react-final-form@6.5.9, final-form@4.20.10, mjml-browser@4.15.3 | 847.8 kB | 909.2 kB | 42.4 kB |
 | EmailBuilder.js (`@usewaypoint/email-builder`, renderer only) | react@18.3.1, react-dom@18.3.1, @usewaypoint/email-builder@0.0.9, zod@3.25.76 | 98.6 kB | 98.6 kB | 0.0 kB |
 | Unlayer (`react-email-editor` wrapper) | react@18.3.1, react-dom@18.3.1, react-email-editor@2.1.2 | 45.5 kB | 45.5 kB | 0.0 kB |
-|  ↳ plus `https://editor.unlayer.com/embed.js?2` at runtime | | ? | | |
+|  ↳ plus `https://editor.unlayer.com/embed.js?2` at runtime | | 9.9 kB | | |
 | Reference: React 18 + ReactDOM rendering one `<div>` | react@18.3.1, react-dom@18.3.1 | 44.6 kB | 44.6 kB | 0.0 kB |
 
 1 kB = 1,024 bytes.
 
 How to read the table:
 
-- **Lit Pigeon.** The figure includes Lit, `@lit-pigeon/core`, immer and nanoid. In the published 0.3.3 package, `dist/index.js` imports `dist/rich-text.js` statically, so the TipTap rich-text engine loads up front. The ~69 kB quoted elsewhere in this repo is the initial JS of the [playground](https://lit-pigeon.wearesnx.studio/playground/), which Vite builds from the editor's source, where TipTap stays lazy. A consumer installing from npm gets the figure above.
+- **Lit Pigeon.** The figure includes Lit, `@lit-pigeon/core`, immer and nanoid. The TipTap rich-text engine loads on the first text edit and the UI translations load on demand, so both count only towards All JS. MJML compilation is a separate package, `@lit-pigeon/renderer-mjml`, and is not included. The 168.9 kB published here before was version 0.3.3, which loaded TipTap up front.
 - **React-based targets** include React and ReactDOM (44.6 kB on their own; see the reference row). Subtract that if your app already ships React.
 - **Easy Email** uses the `StandardLayout` setup from the `easy-email-extensions` README, because `easy-email-editor` alone has no block palette or property panels.
 - **EmailBuilder.js** does not publish its visual editor to npm: the README says to fork the repository and self-host the sample app. `@usewaypoint/email-builder` is the renderer (`Reader`, `renderToStaticMarkup`), so its row is not an editor-to-editor comparison.
-- **Unlayer.** `react-email-editor` is a thin wrapper. Its default `scriptUrl` is `https://editor.unlayer.com/embed.js?2`, which then loads the editor from Unlayer's servers. That runtime cost is not measured here, because the benchmark environment could not reach `editor.unlayer.com`. The script tries to fetch the loader script and prints its size when it can.
+- **Unlayer.** `react-email-editor` is a thin wrapper. Its default `scriptUrl` is `https://editor.unlayer.com/embed.js?2`, which then loads the editor from Unlayer's servers. The table shows the size of that loader script only; the editor it loads is not measured here.
 - **Not measured yet:** time-to-interactive and MJML re-render time.
 
 ## Features
