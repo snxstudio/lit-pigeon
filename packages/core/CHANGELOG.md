@@ -1,5 +1,11 @@
 # @lit-pigeon/core
 
+## 0.5.0
+
+### Minor Changes
+
+- 6e8c479: Add version history: with `config.snapshotStorage` set, the editor saves versions while the user edits, and a History button previews and restores them. `editor.saveSnapshot()` saves one on demand.
+
 ## 0.4.1
 
 ### Patch Changes

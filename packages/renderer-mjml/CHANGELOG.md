@@ -1,5 +1,12 @@
 # @lit-pigeon/renderer-mjml
 
+## 0.4.1
+
+### Patch Changes
+
+- Updated dependencies [6e8c479]
+  - @lit-pigeon/core@0.5.0
+
 ## 0.4.0
 
 ### Minor Changes

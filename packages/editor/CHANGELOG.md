@@ -1,5 +1,17 @@
 # @lit-pigeon/editor
 
+## 0.6.0
+
+### Minor Changes
+
+- 6e8c479: Add version history: with `config.snapshotStorage` set, the editor saves versions while the user edits, and a History button previews and restores them. `editor.saveSnapshot()` saves one on demand.
+
+### Patch Changes
+
+- 53ca1e8: Keyboard shortcuts no longer change the document behind an open preview, template picker or image library. The template picker and image library open again after being cancelled, and the hero block no longer offers uploads when they are disabled. `loadDocument()` works when `config.doc` is set, and keeps undo when `config.plugins` was replaced.
+- Updated dependencies [6e8c479]
+  - @lit-pigeon/core@0.5.0
+
 ## 0.5.1
 
 ### Patch Changes

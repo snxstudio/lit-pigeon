@@ -1,5 +1,14 @@
 # @lit-pigeon/react
 
+## 0.1.9
+
+### Patch Changes
+
+- Updated dependencies [53ca1e8]
+- Updated dependencies [6e8c479]
+  - @lit-pigeon/editor@0.6.0
+  - @lit-pigeon/core@0.5.0
+
 ## 0.1.8
 
 ### Patch Changes
