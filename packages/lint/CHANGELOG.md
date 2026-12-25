@@ -1,5 +1,12 @@
 # @lit-pigeon/lint
 
+## 0.1.7
+
+### Patch Changes
+
+- Updated dependencies [6e8c479]
+  - @lit-pigeon/core@0.5.0
+
 ## 0.1.6
 
 ### Patch Changes

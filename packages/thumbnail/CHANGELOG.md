@@ -1,5 +1,13 @@
 # @lit-pigeon/thumbnail
 
+## 0.1.1
+
+### Patch Changes
+
+- Updated dependencies [6e8c479]
+  - @lit-pigeon/core@0.5.0
+  - @lit-pigeon/ssr@0.2.3
+
 ## 0.1.0
 
 ### Minor Changes

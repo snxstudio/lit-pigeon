@@ -1,5 +1,14 @@
 # @lit-pigeon/svelte
 
+## 0.2.2
+
+### Patch Changes
+
+- Updated dependencies [53ca1e8]
+- Updated dependencies [6e8c479]
+  - @lit-pigeon/editor@0.6.0
+  - @lit-pigeon/core@0.5.0
+
 ## 0.2.1
 
 ### Patch Changes

@@ -1,5 +1,14 @@
 # @lit-pigeon/mcp-server
 
+## 0.4.2
+
+### Patch Changes
+
+- Updated dependencies [6e8c479]
+  - @lit-pigeon/core@0.5.0
+  - @lit-pigeon/figma-import@0.1.7
+  - @lit-pigeon/renderer-mjml@0.4.1
+
 ## 0.4.1
 
 ### Patch Changes

@@ -1,5 +1,14 @@
 # @lit-pigeon/rest
 
+## 0.2.1
+
+### Patch Changes
+
+- Updated dependencies [6e8c479]
+  - @lit-pigeon/core@0.5.0
+  - @lit-pigeon/lint@0.1.7
+  - @lit-pigeon/ssr@0.2.3
+
 ## 0.2.0
 
 ### Minor Changes
