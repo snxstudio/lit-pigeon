@@ -560,7 +560,7 @@ Ranked by adoption impact for a team choosing an embeddable email editor, agains
 - [x] Plain-text export ([#67](https://github.com/snxstudio/lit-pigeon/issues/67))
 - [x] Faithful MJML defaults on import ([#96](https://github.com/snxstudio/lit-pigeon/issues/96)); keep comments and wrappers through inline edits ([#97](https://github.com/snxstudio/lit-pigeon/issues/97))
 - [x] `/migrate-from-unlayer` playground page ([#70](https://github.com/snxstudio/lit-pigeon/issues/70))
-- [ ] Version history / autosave through a storage provider ([#30](https://github.com/snxstudio/lit-pigeon/issues/30))
+- [x] Version history / autosave through a storage provider ([#30](https://github.com/snxstudio/lit-pigeon/issues/30))
 - [x] UI locale files beyond English (i18n/RTL infrastructure shipped in ([#21](https://github.com/snxstudio/lit-pigeon/issues/21))) ([#98](https://github.com/snxstudio/lit-pigeon/issues/98))
 - [x] Template gallery depth ([#29](https://github.com/snxstudio/lit-pigeon/issues/29))
 - [ ] In-editor AI assistant with a bring-your-own endpoint ([#27](https://github.com/snxstudio/lit-pigeon/issues/27))

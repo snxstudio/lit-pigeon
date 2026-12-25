@@ -16,9 +16,13 @@ export class PigeonToolbar extends LitElement {
   @property({ type: Boolean })
   fullscreen = false;
 
-  /** Hides the actions that change the document (undo, redo, templates). */
+  /** Hides the actions that change the document (undo, redo, templates, history). */
   @property({ type: Boolean })
   readonly = false;
+
+  /** Shows the version history button. */
+  @property({ type: Boolean })
+  history = false;
 
   @state()
   private _exportMenuOpen = false;
@@ -284,6 +288,18 @@ export class PigeonToolbar extends LitElement {
         ${t('toolbar.templates')}
       </button>`}
 
+      ${this.history && !this.readonly ? html`<button
+        data-action="history"
+        part="toolbar-button toolbar-button-history"
+        @click=${this._onHistory}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/>
+          <polyline points="12 7 12 12 15 14"/>
+        </svg>
+        ${t('toolbar.history')}
+      </button>` : ''}
+
       <button part="toolbar-button toolbar-button-preview" @click=${this._onPreview}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
@@ -360,6 +376,13 @@ export class PigeonToolbar extends LitElement {
 
   private _onTemplates() {
     this.dispatchEvent(new CustomEvent('toolbar-templates', {
+      bubbles: true,
+      composed: true,
+    }));
+  }
+
+  private _onHistory() {
+    this.dispatchEvent(new CustomEvent('toolbar-history', {
       bubbles: true,
       composed: true,
     }));

@@ -26,6 +26,7 @@ All events are `CustomEvent`s dispatched on the `<pigeon-editor>` element with
 | `brand-kit-change` | `{ brandKit: BrandKit }` | The user edits the active brand kit in the Brand tab. Fires before the storage `save()`. |
 | `brand-kit-error` | `{ error, operation: 'list' \| 'save' }` | A `BrandKitStorage` call from `config.brandKit` rejected. |
 | `row-library-error` | `{ error, operation: 'save' \| 'delete' }` | A `RowLibraryStorage` call from `config.rowLibrary` rejected. |
+| `snapshot-error` | `{ error, operation: 'list' \| 'get' \| 'save' }` | A `SnapshotStorage` call from `config.snapshotStorage` rejected. |
 
 `Selection` is `{ type: 'block' | 'row' | 'column' | 'body'; rowId?; columnId?; blockId? }`.
 
@@ -60,6 +61,7 @@ export interface PigeonEditorEventMap {
   'brand-kit-change': CustomEvent<{ brandKit: BrandKit }>;
   'brand-kit-error': CustomEvent<{ error: unknown; operation: 'list' | 'save' }>;
   'row-library-error': CustomEvent<{ error: unknown; operation: 'save' | 'delete' }>;
+  'snapshot-error': CustomEvent<{ error: unknown; operation: 'list' | 'get' | 'save' }>;
 }
 
 /** Adds a typed listener and returns a function that removes it. */
@@ -128,6 +130,7 @@ undo, so compare the body only).
 | `getDocument()` | `PigeonDocument` | The current document. The same object the last `pigeon:change` carried. |
 | `loadDocument(doc)` | `void` | Replaces the document, clears undo history and fires `pigeon:change`. Plugins from `config.plugins` are re-initialised. |
 | `applyDocument(doc)` | `void` | Replaces the document as one undoable step and fires `pigeon:change`. Use it for edits made outside the editor, such as by an AI agent. |
+| `saveSnapshot()` | `Promise<void>` | Saves the current document as a version now. Does nothing without `config.snapshotStorage`. See [Version history](./load-and-save.md#version-history). |
 | `undo()` | `boolean` | Undoes the last change; `false` if there was nothing to undo. |
 | `redo()` | `boolean` | Redoes the last undone change; `false` if there was nothing to redo. |
 | `canUndo()` | `boolean` | Whether `undo()` would change anything. Always `false` under `readonly`. Use it to enable your own Undo button — the built-in toolbar disables on the same value. |

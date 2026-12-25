@@ -16,6 +16,7 @@ const messages: Record<string, string> = {
   'toolbar.exit-fullscreen': '退出全屏',
   'toolbar.enter-fullscreen': '进入全屏',
   'toolbar.templates': '模板',
+  'toolbar.history': '历史记录',
   'toolbar.preview': '预览',
   'toolbar.export': '导出',
   'toolbar.export-format': '导出格式',
@@ -81,6 +82,13 @@ const messages: Record<string, string> = {
   'template.cancel': '取消',
   'template.save': '保存模板',
   'template.error.name-required': '名称为必填项',
+
+  // version history
+  'history.heading': '版本历史',
+  'history.close': '关闭',
+  'history.empty': '暂无版本。编辑时会自动保存。',
+  'history.error': '无法加载版本。',
+  'history.restore': '恢复',
 
   // asset manager
   'asset.title': '选择素材',

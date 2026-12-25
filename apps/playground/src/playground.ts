@@ -6,6 +6,7 @@ import {
   createBlock,
   registerBlock,
   InMemoryAssetStorage,
+  InMemorySnapshotStorage,
   type Asset,
   type PigeonDocument,
 } from '@lit-pigeon/core';
@@ -280,6 +281,7 @@ editor.assetStorage = new InMemoryAssetStorage({
 
 // Demo merge tags so the text-panel and body-panel show their "{ } Tag" picker.
 editor.config = {
+  snapshotStorage: new InMemorySnapshotStorage(),
   mergeTags: {
     trigger: '{{',
     tags: [
@@ -341,6 +343,7 @@ const saveBtn = document.getElementById('btn-save')!;
 saveBtn.addEventListener('click', () => {
   const doc = editor.getDocument();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(doc));
+  void editor.saveSnapshot();
   saveBtn.textContent = 'Saved!';
   saveBtn.classList.add('save-feedback');
   setTimeout(() => {

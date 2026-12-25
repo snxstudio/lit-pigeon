@@ -157,6 +157,10 @@ export { InMemoryRowLibraryStorage } from './row-library/in-memory-storage.js';
 export type { InMemoryRowLibraryStorageOptions } from './row-library/in-memory-storage.js';
 export { cloneRowWithNewIds } from './row-library/clone.js';
 
+// Version history
+export type { Snapshot, SnapshotStorage } from './types/snapshot.js';
+export { InMemorySnapshotStorage } from './snapshots/in-memory-storage.js';
+
 // Link Types
 export type { LinkType } from './types/link-type.js';
 export { SYSTEM_LINK_TYPES } from './link-types/system-link-types.js';

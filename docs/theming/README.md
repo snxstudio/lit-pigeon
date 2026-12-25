@@ -133,7 +133,7 @@ pigeon-editor::part(panel) {
 | `palette-tab` | A palette tab button (Content / Layers) |
 | `palette-item` | A draggable block/layout chip |
 | `toolbar-button` | Any toolbar button |
-| `toolbar-button-{undo,redo,fullscreen,templates,preview,export}` | Per-action toolbar buttons |
+| `toolbar-button-{undo,redo,fullscreen,templates,history,preview,export}` | Per-action toolbar buttons |
 
 ---
 

@@ -16,6 +16,7 @@ const messages: Record<string, string> = {
   'toolbar.exit-fullscreen': 'Quitter le plein écran',
   'toolbar.enter-fullscreen': 'Passer en plein écran',
   'toolbar.templates': 'Modèles',
+  'toolbar.history': 'Historique',
   'toolbar.preview': 'Aperçu',
   'toolbar.export': 'Exporter',
   'toolbar.export-format': 'Format d’export',
@@ -81,6 +82,13 @@ const messages: Record<string, string> = {
   'template.cancel': 'Annuler',
   'template.save': 'Enregistrer le modèle',
   'template.error.name-required': 'Le nom est obligatoire',
+
+  // version history
+  'history.heading': 'Historique des versions',
+  'history.close': 'Fermer',
+  'history.empty': 'Aucune version pour l’instant. Elles sont enregistrées au fil des modifications.',
+  'history.error': 'Impossible de charger les versions.',
+  'history.restore': 'Restaurer',
 
   // asset manager
   'asset.title': 'Sélectionner une ressource',

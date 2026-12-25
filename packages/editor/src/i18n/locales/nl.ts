@@ -16,6 +16,7 @@ const messages: Record<string, string> = {
   'toolbar.exit-fullscreen': 'Volledig scherm afsluiten',
   'toolbar.enter-fullscreen': 'Volledig scherm openen',
   'toolbar.templates': 'Sjablonen',
+  'toolbar.history': 'Geschiedenis',
   'toolbar.preview': 'Voorbeeld',
   'toolbar.export': 'Exporteren',
   'toolbar.export-format': 'Exportformaat',
@@ -81,6 +82,13 @@ const messages: Record<string, string> = {
   'template.cancel': 'Annuleren',
   'template.save': 'Sjabloon opslaan',
   'template.error.name-required': 'Naam is verplicht',
+
+  // version history
+  'history.heading': 'Versiegeschiedenis',
+  'history.close': 'Sluiten',
+  'history.empty': 'Nog geen versies. Ze worden opgeslagen terwijl je bewerkt.',
+  'history.error': 'Versies konden niet worden geladen.',
+  'history.restore': 'Herstellen',
 
   // asset manager
   'asset.title': 'Bestand selecteren',
