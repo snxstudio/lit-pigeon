@@ -16,6 +16,7 @@ const messages: Record<string, string> = {
   'toolbar.exit-fullscreen': 'Vollbild beenden',
   'toolbar.enter-fullscreen': 'Vollbild aktivieren',
   'toolbar.templates': 'Vorlagen',
+  'toolbar.history': 'Verlauf',
   'toolbar.preview': 'Vorschau',
   'toolbar.export': 'Exportieren',
   'toolbar.export-format': 'Exportformat',
@@ -81,6 +82,13 @@ const messages: Record<string, string> = {
   'template.cancel': 'Abbrechen',
   'template.save': 'Vorlage speichern',
   'template.error.name-required': 'Name ist erforderlich',
+
+  // version history
+  'history.heading': 'Versionsverlauf',
+  'history.close': 'Schließen',
+  'history.empty': 'Noch keine Versionen. Sie werden beim Bearbeiten gespeichert.',
+  'history.error': 'Versionen konnten nicht geladen werden.',
+  'history.restore': 'Wiederherstellen',
 
   // asset manager
   'asset.title': 'Asset auswählen',

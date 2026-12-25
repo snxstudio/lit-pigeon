@@ -16,6 +16,7 @@ import {
   type AssetStorage,
   type RowLibraryStorage,
   type LibraryEntry,
+  type SnapshotStorage,
   type RowNode,
   createHistoryPlugin,
   createDefaultDocument,
@@ -80,6 +81,9 @@ function loadTemplatePicker(): Promise<unknown> {
   return _templatePickerPromise;
 }
 
+/** Longest time an edit waits before it is saved as a version. */
+const SNAPSHOT_DELAY_MS = 60_000;
+
 /**
  * Kebab-case slug from arbitrary user-supplied text. Used to derive a stable
  * `Template.id` from the user's chosen name. Falls back to a generated id if
@@ -120,7 +124,7 @@ function slugify(input: string): string {
  * @csspart palette-tab - A palette tab button (Content / Layers)
  * @csspart palette-item - A draggable block/layout chip in the palette
  * @csspart toolbar-button - Any toolbar button; also has a per-action part:
- *   toolbar-button-{undo,redo,fullscreen,templates,preview,export}
+ *   toolbar-button-{undo,redo,fullscreen,templates,history,preview,export}
  *
  * @cssprop [--pigeon-primary] - Brand / primary action colour
  * @cssprop [--pigeon-bg] - Editor surface background
@@ -217,6 +221,7 @@ export class PigeonEditor extends LitElement {
   @state() private _previewOpen = false;
   @state() private _templatePickerOpen = false;
   @state() private _templatePickerLoaded = false;
+  @state() private _historyOpen = false;
   /** Block currently in inline rich-text editing mode, or null when none. */
   @state() private _editingBlockId: string | null = null;
 
@@ -225,6 +230,12 @@ export class PigeonEditor extends LitElement {
 
   /** Lazily-initialised default row library storage. */
   private _defaultRowLibrary?: RowLibraryStorage;
+
+  /** Pending autosave; set only while there are edits no version holds yet. */
+  private _snapshotTimer?: ReturnType<typeof setTimeout>;
+
+  /** Where those edits belong: the host may switch `config` before the document. */
+  private _pendingStorage?: SnapshotStorage;
 
   /** In-memory clipboard for Cmd/Ctrl+C / Cmd/Ctrl+V on blocks. */
   private _clipboard: ContentBlock | null = null;
@@ -300,6 +311,9 @@ export class PigeonEditor extends LitElement {
 
   disconnectedCallback() {
     super.disconnectedCallback();
+    if (this._snapshotTimer) void this.saveSnapshot();
+    // A dialog that is moved in the DOM stops being modal.
+    this._historyOpen = false;
     document.removeEventListener('keydown', this._handleKeyDown);
     this.removeEventListener('brand-kit-edit', this._handleBrandKitEdit as unknown as EventListener);
     this.removeEventListener('brand-color-apply', this._handleBrandColorApply as EventListener);
@@ -375,6 +389,8 @@ export class PigeonEditor extends LitElement {
 
   /** Replaces the document entirely (resets history). */
   loadDocument(doc: PigeonDocument) {
+    // Loading clears undo, so a version is the only way back to unsaved edits.
+    if (this._snapshotTimer) void this.saveSnapshot();
     this._state = EditorState.create({
       doc,
       plugins: [createHistoryPlugin()],
@@ -391,6 +407,28 @@ export class PigeonEditor extends LitElement {
     const tr = this._state.createTransaction();
     tr.addStep(createDocStep('replaceDocument', '', () => doc, () => previous));
     this._dispatch(tr);
+  }
+
+  /**
+   * Save the current document as a version now, for example from the host's own
+   * Save button. Does nothing without `config.snapshotStorage`.
+   */
+  async saveSnapshot(): Promise<void> {
+    const storage = this._pendingStorage ?? this.config.snapshotStorage;
+    clearTimeout(this._snapshotTimer);
+    this._snapshotTimer = undefined;
+    this._pendingStorage = undefined;
+    try {
+      await storage?.save({
+        id: generateId(),
+        document: this._state.doc,
+        createdAt: new Date().toISOString(),
+      });
+    } catch (error) {
+      this.dispatchEvent(new CustomEvent('snapshot-error', {
+        detail: { error, operation: 'save' }, bubbles: true, composed: true,
+      }));
+    }
   }
 
   /** Undo the last change. */
@@ -479,17 +517,19 @@ export class PigeonEditor extends LitElement {
       <div class="layout">
       <pigeon-toolbar
         part="toolbar"
-        exportparts="toolbar-button, toolbar-button-undo, toolbar-button-redo, toolbar-button-fullscreen, toolbar-button-templates, toolbar-button-preview, toolbar-button-export"
+        exportparts="toolbar-button, toolbar-button-undo, toolbar-button-redo, toolbar-button-fullscreen, toolbar-button-templates, toolbar-button-history, toolbar-button-preview, toolbar-button-export"
         ?readonly=${this.readonly}
         ?can-undo=${this._canUndo}
         ?can-redo=${this._canRedo}
         .device=${this._device}
         .fullscreen=${this._fullscreen}
+        .history=${!!this.config.snapshotStorage}
         @toolbar-undo=${this._handleUndo}
         @toolbar-redo=${this._handleRedo}
         @toolbar-device=${this._handleDevice}
         @toolbar-fullscreen=${this._handleFullscreen}
         @toolbar-templates=${this._handleTemplatesOpen}
+        @toolbar-history=${this._handleHistoryOpen}
         @toolbar-export=${this._handleExport}
         @pigeon:preview=${this._handlePreview}
         @pigeon:export-html=${this._handleExportHtml}
@@ -587,6 +627,18 @@ export class PigeonEditor extends LitElement {
             @template-load=${this._handleTemplateLoad}
             @template-save=${this._handleTemplateSave}
           ></pigeon-template-picker>`
+        : ''}
+
+      ${this._historyOpen
+        ? html`<pigeon-version-history
+            .storage=${this.config.snapshotStorage}
+            .renderer=${this.renderer}
+            .documentToMjml=${this.documentToMjml}
+            .fonts=${this._renderFonts()}
+            @history-restore=${(e: CustomEvent<{ document: PigeonDocument }>) =>
+              this.applyDocument(e.detail.document)}
+            @history-close=${() => (this._historyOpen = false)}
+          ></pigeon-version-history>`
         : ''}
 
       <pigeon-rich-text-bubble .linkTypes=${this._linkTypes()}></pigeon-rich-text-bubble>
@@ -749,6 +801,14 @@ export class PigeonEditor extends LitElement {
     this._templatePickerOpen = true;
   }
 
+  private async _handleHistoryOpen() {
+    await Promise.all([
+      import('./components/history/pigeon-version-history.js'),
+      this._snapshotTimer && this.saveSnapshot(),
+    ]);
+    this._historyOpen = true;
+  }
+
   private _handleTemplateLoad(
     e: CustomEvent<{ template: Template }>,
   ) {
@@ -810,6 +870,10 @@ export class PigeonEditor extends LitElement {
   private _dispatch = (tr: TransactionSnapshot) => {
     if (this.readonly && tr.steps.length) return;
     this._state = this._state.apply(tr);
+    if (tr.steps.length && this.config.snapshotStorage && !this._snapshotTimer) {
+      this._pendingStorage = this.config.snapshotStorage;
+      this._snapshotTimer = setTimeout(() => void this.saveSnapshot(), SNAPSHOT_DELAY_MS);
+    }
     this._syncHistoryFlags();
     this.requestUpdate();
     this._fireChange();
@@ -1124,6 +1188,7 @@ export class PigeonEditor extends LitElement {
     if (this._isInTextInput(e)) return;
     // TipTap owns key input while a block is in inline edit mode.
     if (this._editingBlockId !== null) return;
+    if (this._historyOpen) return;
 
     const mod = e.metaKey || e.ctrlKey;
     const sel = this._state.selection;

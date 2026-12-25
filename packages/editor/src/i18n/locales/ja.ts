@@ -16,6 +16,7 @@ const messages: Record<string, string> = {
   'toolbar.exit-fullscreen': '全画面表示を終了',
   'toolbar.enter-fullscreen': '全画面表示にする',
   'toolbar.templates': 'テンプレート',
+  'toolbar.history': '履歴',
   'toolbar.preview': 'プレビュー',
   'toolbar.export': 'エクスポート',
   'toolbar.export-format': 'エクスポート形式',
@@ -81,6 +82,13 @@ const messages: Record<string, string> = {
   'template.cancel': 'キャンセル',
   'template.save': 'テンプレートを保存',
   'template.error.name-required': '名前は必須です',
+
+  // version history
+  'history.heading': 'バージョン履歴',
+  'history.close': '閉じる',
+  'history.empty': 'バージョンはまだありません。編集中に保存されます。',
+  'history.error': 'バージョンを読み込めませんでした。',
+  'history.restore': '復元',
 
   // asset manager
   'asset.title': 'アセットを選択',

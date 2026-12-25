@@ -261,6 +261,8 @@ export class PigeonPreview extends LitElement {
   private _onKeyDown = (e: KeyboardEvent) => {
     if (!this.open) return;
     if (e.key === 'Escape') {
+      // Keeps a dialog around the preview open: Escape closes only the preview.
+      e.preventDefault();
       e.stopPropagation();
       this._close();
     } else if (e.key === 'Tab') {

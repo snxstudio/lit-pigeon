@@ -177,6 +177,23 @@ not match the schema (`version` must be `'1.0'`). It only accepts the nine
 built-in block types, so documents containing custom blocks fail validation;
 see [Custom blocks](./custom-blocks.md#validation-and-custom-blocks).
 
+## Version history
+
+Set `config.snapshotStorage` to keep earlier versions of the document. While the
+user edits, the editor saves a version at most once a minute. It also saves
+unsaved edits before another document replaces them, when the History dialog
+opens and when the element is removed. Up to a minute of edits is not in the history if
+the browser tab closes, so keep saving the document yourself.
+
+The toolbar's History button lists the versions, newest first. A version can be
+previewed (with a `renderer`) and restored, and undo reverses a restore. Call
+`editor.saveSnapshot()` from your own Save button to add a version at that point.
+
+One storage holds the versions of one document, so set a new one in `config`
+when you switch `document`. Your storage decides how many versions to keep, and
+`list()` can leave the documents out: the editor calls `get(id)` for the one the
+user previews or restores.
+
 ## Choosing between them
 
 | | MJML plus HTML | JSON document plus HTML |

@@ -15,6 +15,7 @@ export interface PigeonEditorEventMap {
   'brand-kit-change': CustomEvent<{ brandKit: BrandKit }>;
   'brand-kit-error': CustomEvent<{ error: unknown; operation: 'list' | 'save' }>;
   'row-library-error': CustomEvent<{ error: unknown; operation: 'save' | 'delete' }>;
+  'snapshot-error': CustomEvent<{ error: unknown; operation: 'list' | 'get' | 'save' }>;
 }
 
 /** Adds a typed listener and returns a function that removes it. */

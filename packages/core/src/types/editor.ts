@@ -3,6 +3,7 @@ import type { AssetStorage } from './asset.js';
 import type { BrandKit, BrandKitStorage } from './brand-kit.js';
 import type { FontDefinition } from './font.js';
 import type { RowLibraryStorage } from './row-library.js';
+import type { SnapshotStorage } from './snapshot.js';
 import type { LinkType } from './link-type.js';
 
 export interface Selection {
@@ -91,6 +92,12 @@ export interface EditorConfig {
    * in-session. A filesystem implementation ships in `@lit-pigeon/mcp-server`.
    */
   rowLibrary?: RowLibraryStorage;
+  /**
+   * Optional version history for this document. When set, the editor saves a
+   * version at most once a minute while the user edits, and the toolbar shows a
+   * "History" button to preview and restore them. Unset means no history.
+   */
+  snapshotStorage?: SnapshotStorage;
   /**
    * Optional host-registered link types (label + href template) shown in the
    * link editor and button panel alongside the built-in system links

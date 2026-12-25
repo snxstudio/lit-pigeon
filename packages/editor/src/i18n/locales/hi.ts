@@ -16,6 +16,7 @@ const messages: Record<string, string> = {
   'toolbar.exit-fullscreen': 'फ़ुलस्क्रीन से बाहर निकलें',
   'toolbar.enter-fullscreen': 'फ़ुलस्क्रीन में देखें',
   'toolbar.templates': 'टेम्पलेट',
+  'toolbar.history': 'इतिहास',
   'toolbar.preview': 'प्रीव्यू',
   'toolbar.export': 'एक्सपोर्ट',
   'toolbar.export-format': 'एक्सपोर्ट फ़ॉर्मैट',
@@ -81,6 +82,13 @@ const messages: Record<string, string> = {
   'template.cancel': 'रद्द करें',
   'template.save': 'टेम्पलेट सहेजें',
   'template.error.name-required': 'नाम आवश्यक है',
+
+  // version history
+  'history.heading': 'संस्करण इतिहास',
+  'history.close': 'बंद करें',
+  'history.empty': 'अभी कोई संस्करण नहीं है। संपादन के दौरान ये सहेजे जाते हैं।',
+  'history.error': 'संस्करण लोड नहीं हो सके।',
+  'history.restore': 'पुनर्स्थापित करें',
 
   // asset manager
   'asset.title': 'एसेट चुनें',

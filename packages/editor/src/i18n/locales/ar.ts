@@ -16,6 +16,7 @@ const messages: Record<string, string> = {
   'toolbar.exit-fullscreen': 'الخروج من ملء الشاشة',
   'toolbar.enter-fullscreen': 'الدخول إلى ملء الشاشة',
   'toolbar.templates': 'القوالب',
+  'toolbar.history': 'السجل',
   'toolbar.preview': 'معاينة',
   'toolbar.export': 'تصدير',
   'toolbar.export-format': 'صيغة التصدير',
@@ -81,6 +82,13 @@ const messages: Record<string, string> = {
   'template.cancel': 'إلغاء',
   'template.save': 'حفظ القالب',
   'template.error.name-required': 'الاسم مطلوب',
+
+  // version history
+  'history.heading': 'سجل الإصدارات',
+  'history.close': 'إغلاق',
+  'history.empty': 'لا توجد إصدارات بعد. تُحفظ أثناء التحرير.',
+  'history.error': 'تعذّر تحميل الإصدارات.',
+  'history.restore': 'استعادة',
 
   // asset manager
   'asset.title': 'اختيار ملف وسائط',

@@ -70,6 +70,7 @@ object takes effect on the next render.
 | `brandKit` | `BrandKit \| BrandKitStorage` | None: no Brand tab | When `config` changes | A kit is used directly. A storage is detected by its `list()` method; the first kit it returns becomes active, and edits made in the Brand tab are written back with `save()`. |
 | `fontConfig` | `FontDefinition[]` (`{ name, family, url? }`) | `[]` | Live | Fonts added to the font pickers. Fonts with a `url` are emitted as `<mj-font>` by `exportMjml()`, `exportHtml()` and the preview. |
 | `rowLibrary` | `RowLibraryStorage` | An in-memory store, per element | Live | Persistence for the palette's Saved tab (rows saved with a row's save action). |
+| `snapshotStorage` | `SnapshotStorage` | None: no version history | Live | Version history for this document. See [Version history](./load-and-save.md#version-history). |
 | `blocks` | `string[]` | Unset: every registered block | When the element connects and when `config` changes | Block types offered by the palette, in the order given; a type nobody registered is skipped. Enforced in the `insertBlock` command, so the keyboard and paste paths honour it too, and it gates insertion only — a document that already contains an omitted type still renders. As with `locale`, the setting is global to the page: the last editor to apply it wins for every editor instance. |
 | `linkTypes` | `LinkType[]` (`{ id, label, href?, prompt? }`) | `[]` | Live | Extra entries for the link picker and the button panel, after the built-in Unsubscribe (`{{unsubscribe_url}}`), View in browser (`{{view_in_browser_url}}`), Email address and Phone number. |
 | `locale` | `string` | `'en'` | When the element connects and when `config` changes | Active UI locale. The setting is global to the page: the last editor to apply it wins for every editor instance. |
@@ -112,10 +113,11 @@ demos (filesystem implementations for Node.js are in
 | `AssetStorage` | `list(filter?)`, `get(id)`, `save(asset)`, `delete(id)`, `listFolders()` | `InMemoryAssetStorage` |
 | `BrandKitStorage` | `list()`, `get(id)`, `save(kit)`, `delete(id)` | `InMemoryBrandKitStorage` |
 | `RowLibraryStorage` | `list()`, `get(id)`, `save(entry)`, `delete(id)` | `InMemoryRowLibraryStorage` |
+| `SnapshotStorage` | `list()`, `get(id)`, `save(snapshot)` | `InMemorySnapshotStorage` (keeps the 50 newest) |
 
 All methods return promises. Errors from `brandKit` storage are reported with a
-`brand-kit-error` event and errors from `rowLibrary` with `row-library-error`;
-see [Events and API](./events-and-api.md). Errors from `templateStorage` and
+`brand-kit-error` event, errors from `rowLibrary` with `row-library-error` and
+errors from `snapshotStorage` with `snapshot-error`; see [Events and API](./events-and-api.md). Errors from `templateStorage` and
 `assetStorage` are not reported as events.
 
 Saving a template or a row asks the user for a name (templates in the dialog,

@@ -16,6 +16,7 @@ const messages: Record<string, string> = {
   'toolbar.exit-fullscreen': 'Salir de pantalla completa',
   'toolbar.enter-fullscreen': 'Pantalla completa',
   'toolbar.templates': 'Plantillas',
+  'toolbar.history': 'Historial',
   'toolbar.preview': 'Vista previa',
   'toolbar.export': 'Exportar',
   'toolbar.export-format': 'Formato de exportación',
@@ -81,6 +82,13 @@ const messages: Record<string, string> = {
   'template.cancel': 'Cancelar',
   'template.save': 'Guardar plantilla',
   'template.error.name-required': 'El nombre es obligatorio',
+
+  // version history
+  'history.heading': 'Historial de versiones',
+  'history.close': 'Cerrar',
+  'history.empty': 'Aún no hay versiones. Se guardan mientras editas.',
+  'history.error': 'No se pudieron cargar las versiones.',
+  'history.restore': 'Restaurar',
 
   // asset manager
   'asset.title': 'Seleccionar recurso',

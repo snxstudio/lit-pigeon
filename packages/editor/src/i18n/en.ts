@@ -18,6 +18,7 @@ export const EN_MESSAGES: Record<string, string> = {
   'toolbar.exit-fullscreen': 'Exit fullscreen',
   'toolbar.enter-fullscreen': 'Enter fullscreen',
   'toolbar.templates': 'Templates',
+  'toolbar.history': 'History',
   'toolbar.preview': 'Preview',
   'toolbar.export': 'Export',
   'toolbar.export-format': 'Export format',
@@ -83,6 +84,13 @@ export const EN_MESSAGES: Record<string, string> = {
   'template.cancel': 'Cancel',
   'template.save': 'Save template',
   'template.error.name-required': 'Name is required',
+
+  // version history
+  'history.heading': 'Version history',
+  'history.close': 'Close',
+  'history.empty': 'No versions yet. They are saved as you edit.',
+  'history.error': 'Versions could not be loaded.',
+  'history.restore': 'Restore',
 
   // asset manager
   'asset.title': 'Select asset',
