@@ -56,6 +56,7 @@ import {
 } from '@lit-pigeon/core';
 import type { HistoryState, TransactionSnapshot, BrandKit, BrandKitStorage, BrandLogo, ImageBlock, FontDefinition, LinkType } from '@lit-pigeon/core';
 
+import { openAssetManagers } from './components/asset-manager/pigeon-asset-manager.js';
 import './components/toolbar/pigeon-toolbar.js';
 import './components/palette/pigeon-palette.js';
 import './components/canvas/pigeon-canvas.js';
@@ -391,12 +392,7 @@ export class PigeonEditor extends LitElement {
   loadDocument(doc: PigeonDocument) {
     // Loading clears undo, so a version is the only way back to unsaved edits.
     if (this._snapshotTimer) void this.saveSnapshot();
-    this._state = EditorState.create({
-      doc,
-      plugins: [createHistoryPlugin()],
-      ...this.config,
-    });
-    this._syncHistoryFlags();
+    this._initState(doc);
     this.requestUpdate();
     this._fireChange();
   }
@@ -626,6 +622,7 @@ export class PigeonEditor extends LitElement {
             .storage=${this._resolveTemplateStorage()}
             @template-load=${this._handleTemplateLoad}
             @template-save=${this._handleTemplateSave}
+            @template-close=${() => (this._templatePickerOpen = false)}
           ></pigeon-template-picker>`
         : ''}
 
@@ -854,8 +851,7 @@ export class PigeonEditor extends LitElement {
   /*  Internal: state init & dispatch                                    */
   /* ------------------------------------------------------------------ */
 
-  private _initState() {
-    const doc = this.document ?? this.config.doc ?? createDefaultDocument();
+  private _initState(doc = this.document ?? this.config.doc ?? createDefaultDocument()) {
     const plugins = this.config.plugins ?? [];
     // Ensure history plugin is always present
     const hasHistory = plugins.some(p => p.name === HISTORY_PLUGIN_NAME);
@@ -1188,7 +1184,7 @@ export class PigeonEditor extends LitElement {
     if (this._isInTextInput(e)) return;
     // TipTap owns key input while a block is in inline edit mode.
     if (this._editingBlockId !== null) return;
-    if (this._historyOpen) return;
+    if (this._previewOpen || this._templatePickerOpen || this._historyOpen || openAssetManagers.size) return;
 
     const mod = e.metaKey || e.ctrlKey;
     const sel = this._state.selection;

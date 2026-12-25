@@ -194,6 +194,15 @@ describe('pigeon-editor templates integration', () => {
     ) as PigeonTemplatePicker;
   }
 
+  it('opens again after being cancelled', async () => {
+    const editor = await mountEditor();
+    const picker = await openPickerVia(editor);
+    picker.shadowRoot!.querySelector<HTMLElement>('.close-btn')!.click();
+    await editor.updateComplete;
+    await openPickerVia(editor);
+    expect(picker.open).toBe(true);
+  });
+
   it('opens the picker when the toolbar Templates button is clicked', async () => {
     const editor = await mountEditor();
 

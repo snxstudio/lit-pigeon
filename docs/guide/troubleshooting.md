@@ -230,7 +230,6 @@ With both settings the verification application passes the same checks under
 | "Unexpected global target 'pigeon' defined for 'merge-tag-request' event" | Angular templates cannot bind `(pigeon:…)` events. Add the listener in code; see [Angular](./angular.md#inputs-outputs-and-methods). |
 | Undo history resets, or edits disappear, after a change | The document was bound back as a copy or after a delay. See [Events and API](./events-and-api.md#echoing-the-document-back). |
 | Save button enabled as soon as a template opens | `pigeon:change` also fires for loads and selection changes. Compare document objects; see [Events and API](./events-and-api.md#detecting-unsaved-changes). |
-| Undo stops working after changing `config.plugins` | Include `createHistoryPlugin()` when you replace `plugins`; see [Configuration](./configuration.md). |
 | Custom block missing from the palette | Register it with `registerBlock()` before the editor connects; `config.plugins[].blocks` is not registered. See [Custom blocks](./custom-blocks.md#registering-blocks). |
 | `/render` returns 400 "Invalid document" for documents with custom blocks | `validateDocument` accepts only built-in block types. See [Custom blocks](./custom-blocks.md#validation-and-custom-blocks). |
 | Images show in the editor but not in Gmail | No upload adapter was configured, so images were stored as `data:` URLs. Configure `uploadHandler`; see [Images and uploads](./images-and-uploads.md). |

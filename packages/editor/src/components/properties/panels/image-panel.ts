@@ -71,6 +71,7 @@ export class PigeonImagePanel extends LitElement {
             .config=${this.assetManagerConfig ?? {}}
             .storage=${this.assetStorage}
             @asset-selected=${this._onAssetSelected}
+            @asset-close=${() => (this._assetManagerOpen = false)}
           ></pigeon-asset-manager>`
         : ''}
 
@@ -174,7 +175,6 @@ export class PigeonImagePanel extends LitElement {
 
   private _onAssetSelected(e: CustomEvent<{ url: string }>) {
     this._emit({ src: e.detail.url });
-    this._assetManagerOpen = false;
   }
 }
 

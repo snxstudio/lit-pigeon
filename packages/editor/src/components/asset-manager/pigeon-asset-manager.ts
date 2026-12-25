@@ -15,6 +15,9 @@ function loadStockTab(): Promise<unknown> {
   return _stockTabPromise;
 }
 
+/** Open libraries. Each covers the whole page, so editors pause their shortcuts. */
+export const openAssetManagers = new Set<PigeonAssetManager>();
+
 const SEARCH_DEBOUNCE_MS = 250;
 const ALL_FOLDERS = '__all__';
 
@@ -438,12 +441,22 @@ export class PigeonAssetManager extends LitElement {
     super.connectedCallback();
     this.setAttribute('popover', 'manual');
     // Moving an open popover in the DOM hides it; put it back in the top layer.
-    if (this.open) this.togglePopover(true);
+    if (this.open) {
+      this.togglePopover(true);
+      openAssetManagers.add(this);
+    }
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    openAssetManagers.delete(this);
   }
 
   updated(changed: Map<string, unknown>) {
     // Skip the initial closed state so mounting never needs the Popover API (jsdom, happy-dom).
     if (changed.has('open') && (this.open || changed.get('open'))) this.togglePopover(this.open);
+    if (this.open) openAssetManagers.add(this);
+    else openAssetManagers.delete(this);
     if ((changed.has('storage') || changed.has('open')) && this.open && this.storage) {
       // Re-fetch on every (re-)open or storage swap so a new save elsewhere
       // shows up. `_loadAssets` schedules its own state writes; the getter
@@ -735,6 +748,7 @@ export class PigeonAssetManager extends LitElement {
     this.open = false;
     this._error = '';
     this._urlInput = '';
+    this.dispatchEvent(new CustomEvent('asset-close'));
   }
 
   private _openFilePicker() {

@@ -43,6 +43,7 @@ export class PigeonHeroPanel extends LitElement {
   render() {
     if (!this.block) return html``;
     const v = this.block.values;
+    const uploadEnabled = this.assetManagerConfig?.enabled !== false;
 
     return html`
       <h3>${t('panel.hero.title')}</h3>
@@ -55,18 +56,23 @@ export class PigeonHeroPanel extends LitElement {
           placeholder=${t('panel.hero.backgroundUrlPlaceholder')}
           @change=${this._onBackgroundUrlChange}
         />
-        <button
-          style="margin-top:4px;height:28px;padding:0 12px;border:1px solid var(--pigeon-border,#e2e8f0);border-radius:4px;background:var(--pigeon-surface,#f8fafc);cursor:pointer;font-family:var(--pigeon-font);font-size:12px;font-weight:500;"
-          @click=${() => this._assetManagerOpen = true}
-        >${t('panel.common.uploadImage')}</button>
+        ${uploadEnabled
+          ? html`<button
+              style="margin-top:4px;height:28px;padding:0 12px;border:1px solid var(--pigeon-border,#e2e8f0);border-radius:4px;background:var(--pigeon-surface,#f8fafc);cursor:pointer;font-family:var(--pigeon-font);font-size:12px;font-weight:500;"
+              @click=${() => this._assetManagerOpen = true}
+            >${t('panel.common.uploadImage')}</button>`
+          : ''}
       </div>
 
-      <pigeon-asset-manager
-        ?open=${this._assetManagerOpen}
-        .config=${this.assetManagerConfig ?? {}}
-        .storage=${this.assetStorage}
-        @asset-selected=${this._onBgAssetSelected}
-      ></pigeon-asset-manager>
+      ${uploadEnabled
+        ? html`<pigeon-asset-manager
+            ?open=${this._assetManagerOpen}
+            .config=${this.assetManagerConfig ?? {}}
+            .storage=${this.assetStorage}
+            @asset-selected=${this._onBgAssetSelected}
+            @asset-close=${() => (this._assetManagerOpen = false)}
+          ></pigeon-asset-manager>`
+        : ''}
 
       <div class="field">
         <label>${t('panel.hero.backgroundPosition')}</label>
@@ -200,7 +206,6 @@ export class PigeonHeroPanel extends LitElement {
 
   private _onBgAssetSelected(e: CustomEvent<{ url: string }>) {
     this._emit({ backgroundUrl: e.detail.url });
-    this._assetManagerOpen = false;
   }
 }
 

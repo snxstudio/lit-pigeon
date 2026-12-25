@@ -18,6 +18,7 @@ const CATEGORIES: { v: TemplateCategory; l: string }[] = [
  * @element pigeon-template-picker
  * @fires template-load - `{ template: Template }` when a card is clicked.
  * @fires template-save - `{ name, description, category }` on save form submit.
+ * @fires template-close - when the user closes the picker.
  */
 @customElement('pigeon-template-picker')
 export class PigeonTemplatePicker extends LitElement {
@@ -262,6 +263,7 @@ export class PigeonTemplatePicker extends LitElement {
   private _close = () => {
     this.open = false;
     this._formError = '';
+    this.dispatchEvent(new CustomEvent('template-close'));
   };
 
   private _onPick(template: Template) {
