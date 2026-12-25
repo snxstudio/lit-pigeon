@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { html, render } from 'lit';
 import {
   createDefaultDocument,
@@ -89,6 +89,37 @@ describe('pigeon-editor keyboard shortcuts', () => {
       await editor.updateComplete;
 
       expect(editor.getDocument().body.rows[0].columns[0].blocks).toHaveLength(0);
+    });
+
+    it('leaves the document alone while a pop-up covers it', async () => {
+      const { doc, rowId, blockId } = makeDoc();
+      const editor = await mountEditor(doc);
+      const root = editor.shadowRoot!;
+      const blocks = () => editor.getDocument().body.rows[0].columns[0].blocks;
+      selectBlockOnEditor(editor, rowId, blockId);
+      editor.renderer = { render: async () => ({ html: '', errors: [] }) };
+
+      editor.showPreview();
+      pressKey({ key: 'Delete' });
+      expect(blocks()).toHaveLength(1);
+      editor.hidePreview();
+
+      root.querySelector('pigeon-toolbar')!.dispatchEvent(new CustomEvent('toolbar-templates'));
+      await vi.waitFor(() => expect(root.querySelector('pigeon-template-picker')?.open).toBe(true));
+      pressKey({ key: 'Delete' });
+      expect(blocks()).toHaveLength(1);
+      root.querySelector('pigeon-template-picker')!.dispatchEvent(new CustomEvent('template-close'));
+
+      const library = document.createElement('pigeon-asset-manager');
+      library.open = true;
+      document.body.appendChild(library);
+      await library.updateComplete;
+      pressKey({ key: 'Delete' });
+      expect(blocks()).toHaveLength(1);
+      library.remove();
+
+      pressKey({ key: 'Delete' });
+      expect(blocks()).toHaveLength(0);
     });
 
     it('removes the selected row', async () => {

@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { html, render } from 'lit';
 import { createBlock } from '@lit-pigeon/core';
-import type { ImageBlock, AssetManagerConfig } from '@lit-pigeon/core';
+import type { HeroBlock, ImageBlock, AssetManagerConfig } from '@lit-pigeon/core';
+import '../src/components/properties/panels/hero-panel.js';
 import '../src/components/properties/panels/image-panel.js';
 import type { PigeonImagePanel } from '../src/components/properties/panels/image-panel.js';
 
@@ -61,5 +62,34 @@ describe('pigeon-image-panel', () => {
 
     expect(detail).not.toBeNull();
     expect(detail!.values!.src).toBe('https://new/img.png');
+  });
+
+  it.each(['image', 'hero'] as const)('reopens the image library after it was cancelled (%s)', async (type) => {
+    const panel = document.createElement(`pigeon-${type}-panel`) as PigeonImagePanel;
+    panel.block = createBlock(type) as ImageBlock;
+    document.body.appendChild(panel);
+    await panel.updateComplete;
+    const library = panel.shadowRoot!.querySelector('pigeon-asset-manager')!;
+    const buttons = [...panel.shadowRoot!.querySelectorAll('button')];
+    const upload = buttons.find((button) => button.textContent === 'Upload Image')!;
+    upload.click();
+    await panel.updateComplete;
+    await library.updateComplete;
+    library.shadowRoot!.querySelector<HTMLElement>('.close-btn')!.click();
+    await panel.updateComplete;
+    upload.click();
+    await panel.updateComplete;
+    expect(library.open).toBe(true);
+  });
+
+  it('offers no uploads for a hero background when they are disabled', async () => {
+    const panel = document.createElement('pigeon-hero-panel');
+    panel.block = createBlock('hero') as HeroBlock;
+    panel.assetManagerConfig = { enabled: false };
+    document.body.appendChild(panel);
+    await panel.updateComplete;
+    const buttons = [...panel.shadowRoot!.querySelectorAll('button')];
+    expect(buttons.some((button) => button.textContent === 'Upload Image')).toBe(false);
+    expect(panel.shadowRoot!.querySelector('pigeon-asset-manager')).toBeNull();
   });
 });
