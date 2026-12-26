@@ -275,7 +275,9 @@ export class PigeonCanvas extends LitElement {
    * to that row, so it stays visible. Over empty canvas it resolves to null,
    * falling back to the selected row.
    */
-  private _onPointerOverRow = (e: Event) => {
+  private _onPointerOverRow = (e: MouseEvent) => {
+    // Hiding the bar while its drag handle is held would stop the drag from starting.
+    if (e.buttons) return;
     const rowEl = e.composedPath().find(
       (el) => el instanceof HTMLElement && el.tagName.toLowerCase() === 'pigeon-row'
     ) as (HTMLElement & { row?: RowNode }) | undefined;
