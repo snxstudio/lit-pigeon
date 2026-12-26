@@ -1,5 +1,11 @@
 # @lit-pigeon/editor
 
+## 0.6.1
+
+### Patch Changes
+
+- 80452a0: Dragging a row by its handle now works when the pointer moves quickly onto another row.
+
 ## 0.6.0
 
 ### Minor Changes
