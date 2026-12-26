@@ -630,7 +630,7 @@ Look for issues labeled [`good first issue`](../../issues?q=is%3Aissue+is%3Aopen
 ### Areas where help is needed
 
 - Email-client testing and rendering fixes (screenshot verification across Gmail / Outlook / Apple Mail — [#9](../../issues/9))
-- Playwright E2E coverage and Storybook for the editor ([#12](../../issues/12))
+- Storybook for the editor ([#12](../../issues/12))
 - Dockerfiles for self-hosting the REST server and MCP server ([#13](../../issues/13))
 - REST persistence endpoints for templates and documents ([#14](../../issues/14))
 - Growing the stock template gallery ([#29](../../issues/29))

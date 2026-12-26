@@ -54,6 +54,7 @@ This project follows our [Code of Conduct](CODE_OF_CONDUCT.md). By participating
 | `pnpm build` | Build all packages |
 | `pnpm test` | Run all tests |
 | `pnpm test:watch` | Run tests in watch mode |
+| `pnpm test:e2e` | Run the browser tests in `apps/playground/e2e` (first run `pnpm --filter @lit-pigeon/playground exec playwright install chromium` once) |
 | `pnpm lint` | Lint all packages |
 | `pnpm format` | Format code with Prettier |
 | `pnpm --filter @lit-pigeon/playground dev` | Start the playground app |

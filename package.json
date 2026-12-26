@@ -8,6 +8,7 @@
     "dev": "turbo run dev",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "pnpm --filter @lit-pigeon/playground test:e2e",
     "lint": "eslint packages apps",
     "typecheck": "pnpm -r --filter \"./packages/*\" exec tsc --noEmit && pnpm --filter @lit-pigeon/docs-examples typecheck",
     "format": "prettier --write \"packages/*/src/**/*.ts\" \"apps/*/src/**/*.ts\"",

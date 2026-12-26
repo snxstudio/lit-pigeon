@@ -9,6 +9,7 @@ export default defineConfig({
   base: '/',
   resolve: {
     alias: {
+      '@lit-pigeon/blocks': resolve(__dirname, '../../packages/blocks/src/index.ts'),
       '@lit-pigeon/core': resolve(__dirname, '../../packages/core/src/index.ts'),
       '@lit-pigeon/editor': resolve(__dirname, '../../packages/editor/src/index.ts'),
       '@lit-pigeon/renderer-mjml': resolve(__dirname, '../../packages/renderer-mjml/src/index.ts'),
