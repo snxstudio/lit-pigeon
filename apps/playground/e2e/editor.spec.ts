@@ -23,7 +23,7 @@ test('drags a block from the palette into a column', async ({ page }) => {
 test('reorders rows by dragging the handle', async ({ page }) => {
   const rows = page.locator('pigeon-canvas pigeon-row');
   await rows.nth(2).hover();
-  await rows.nth(2).locator('.drag-handle').dragTo(rows.first(), { targetPosition: { x: 200, y: 5 }, steps: 40 });
+  await rows.nth(2).locator('.drag-handle').dragTo(rows.first(), { targetPosition: { x: 200, y: 5 } });
   await expect(rows.first().locator('pigeon-button-block')).toBeVisible();
   await expect(rows).toHaveCount(5);
 });
