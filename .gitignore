@@ -39,6 +39,7 @@ pnpm-debug.log*
 
 # Coverage
 coverage/
+test-results/
 
 # Lock files (keep pnpm-lock.yaml, ignore npm)
 package-lock.json
