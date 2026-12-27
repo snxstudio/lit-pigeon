@@ -124,3 +124,8 @@ test('opens Templates in fullscreen', async ({ page }) => {
   await page.getByRole('button', { name: 'Exit fullscreen' }).click();
   await expect(editor).not.toHaveAttribute('fullscreen');
 });
+
+test('keeps email text readable in the dark theme', async ({ page }) => {
+  await page.locator('#theme-select').selectOption('dark');
+  await expect(page.getByRole('heading', { name: 'Welcome aboard!' })).toHaveCSS('color', 'rgb(0, 0, 0)');
+});

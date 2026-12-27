@@ -57,7 +57,7 @@ export class PigeonHeroBlock extends LitElement {
       align-items: center;
       justify-content: center;
       min-height: 200px;
-      color: var(--pigeon-text-secondary, #64748b);
+      opacity: 0.6;
       font-family: var(--pigeon-font);
       font-size: 13px;
       flex-direction: column;

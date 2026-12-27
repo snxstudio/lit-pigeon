@@ -79,7 +79,7 @@ export class PigeonColumn extends LitElement {
       min-height: 60px;
       border: 2px dashed var(--pigeon-border, #e2e8f0);
       border-radius: var(--pigeon-radius, 6px);
-      color: var(--pigeon-text-secondary, #64748b);
+      opacity: 0.6;
       font-family: var(--pigeon-font);
       font-size: 12px;
       margin: 4px;

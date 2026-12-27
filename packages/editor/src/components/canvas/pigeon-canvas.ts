@@ -122,6 +122,8 @@ export class PigeonCanvas extends LitElement {
       width: 100%;
       max-width: var(--canvas-width, 600px);
       background: white;
+      /* The sheet stays white in the dark theme, so its text must not follow the theme. */
+      color: #000000;
       box-shadow: var(--pigeon-shadow-md);
       border-radius: var(--pigeon-radius, 6px);
       min-height: 200px;
@@ -138,7 +140,6 @@ export class PigeonCanvas extends LitElement {
       align-items: center;
       justify-content: center;
       min-height: 300px;
-      color: var(--pigeon-text-secondary, #64748b);
       font-family: var(--pigeon-font);
       text-align: center;
       padding: 40px;
@@ -155,11 +156,11 @@ export class PigeonCanvas extends LitElement {
       margin: 0 0 8px;
       font-size: 16px;
       font-weight: 600;
-      color: var(--pigeon-text, #1e293b);
     }
 
     .empty-state p {
       margin: 0;
+      opacity: 0.6;
       font-size: 13px;
       line-height: 1.6;
     }
