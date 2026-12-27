@@ -1,6 +1,7 @@
 import { LitElement, html, css } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import type { SpacerBlock } from '@lit-pigeon/core';
+import { blockStyles } from './block-styles.js';
 
 @customElement('pigeon-spacer-block')
 export class PigeonSpacerBlock extends LitElement {
@@ -10,26 +11,10 @@ export class PigeonSpacerBlock extends LitElement {
   @property({ type: Boolean, reflect: true })
   selected = false;
 
-  static styles = css`
-    :host {
-      display: block;
-      cursor: pointer;
-      position: relative;
-    }
-
-    :host([selected]) .wrapper {
-      outline: 2px solid var(--pigeon-selected-outline, #3b82f6);
-      outline-offset: 0px;
-    }
-
-    :host(:hover:not([selected])) .wrapper {
-      outline: 1px dashed var(--pigeon-border, #e2e8f0);
-      outline-offset: 0px;
-    }
-
+  static styles = [
+    blockStyles,
+    css`
     .wrapper {
-      border-radius: var(--pigeon-radius-sm, 4px);
-      transition: outline 0.15s ease;
       position: relative;
     }
 
@@ -50,7 +35,8 @@ export class PigeonSpacerBlock extends LitElement {
     :host([selected]) .label {
       opacity: 1;
     }
-  `;
+  `,
+  ];
 
   render() {
     if (!this.block) return html``;

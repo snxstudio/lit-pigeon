@@ -4,6 +4,7 @@ import type { HeroBlock } from '@lit-pigeon/core';
 import type { Editor } from '@tiptap/core';
 import { loadRichTextEditor } from '../../rich-text/loader.js';
 import { sanitizeCanvasHTML } from './canvas-html.js';
+import { blockStyles } from './block-styles.js';
 
 @customElement('pigeon-hero-block')
 export class PigeonHeroBlock extends LitElement {
@@ -19,26 +20,10 @@ export class PigeonHeroBlock extends LitElement {
   private _editor: Editor | null = null;
   private _editorHost: HTMLDivElement | null = null;
 
-  static styles = css`
-    :host {
-      display: block;
-      cursor: pointer;
-      position: relative;
-    }
-
-    :host([selected]) .wrapper {
-      outline: 2px solid var(--pigeon-selected-outline, #3b82f6);
-      outline-offset: 0px;
-    }
-
-    :host(:hover:not([selected])) .wrapper {
-      outline: 1px dashed var(--pigeon-border, #e2e8f0);
-      outline-offset: 0px;
-    }
-
+  static styles = [
+    blockStyles,
+    css`
     .wrapper {
-      border-radius: var(--pigeon-radius-sm, 4px);
-      transition: outline 0.15s ease;
       background-size: cover;
       background-repeat: no-repeat;
       display: flex;
@@ -78,7 +63,8 @@ export class PigeonHeroBlock extends LitElement {
     .content .pigeon-rich-text {
       outline: none;
     }
-  `;
+  `,
+  ];
 
   render() {
     if (!this.block) return html``;

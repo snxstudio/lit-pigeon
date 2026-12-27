@@ -3,6 +3,8 @@ import { customElement, property, state } from 'lit/decorators.js';
 import { keyed } from 'lit/directives/keyed.js';
 import type { PigeonDocument, Renderer, FontDefinition } from '@lit-pigeon/core';
 import { t } from '../../i18n/index.js';
+import { deviceIcons } from '../../icons.js';
+import { iconStyles, segmentedStyles } from '../../themes/controls.js';
 
 type ViewMode = 'preview' | 'html' | 'mjml' | 'json';
 
@@ -38,7 +40,10 @@ export class PigeonPreview extends LitElement {
   @state()
   private _loading = false;
 
-  static styles = css`
+  static styles = [
+    iconStyles,
+    segmentedStyles,
+    css`
     :host {
       display: none;
     }
@@ -61,8 +66,7 @@ export class PigeonPreview extends LitElement {
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(2px);
+      background: rgb(0 0 0 / 0.45);
     }
 
     .modal {
@@ -98,66 +102,11 @@ export class PigeonPreview extends LitElement {
       color: var(--pigeon-text, #1e293b);
     }
 
-    .tabs {
-      display: flex;
-      gap: 2px;
-      margin-left: 16px;
-      background: var(--pigeon-surface, #f8fafc);
-      border-radius: var(--pigeon-radius-sm, 4px);
-      padding: 2px;
-    }
-
-    .tab {
-      padding: 6px 12px;
-      border: none;
-      background: transparent;
-      color: var(--pigeon-text-secondary, #64748b);
-      font-family: var(--pigeon-font);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      border-radius: 3px;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .tab:focus-visible {
-      outline: none;
-      box-shadow: var(--pigeon-ring-shadow);
-    }
-
-    .tab.active {
-      background: var(--pigeon-bg, #ffffff);
-      color: var(--pigeon-text, #1e293b);
-      box-shadow: var(--pigeon-shadow-sm);
+    .segmented[role='tablist'] {
+      margin-inline-start: 16px;
     }
 
     .spacer { flex: 1; }
-
-    .device-toggle {
-      display: flex;
-      border: 1px solid var(--pigeon-border, #e2e8f0);
-      border-radius: var(--pigeon-radius-sm, 4px);
-      overflow: hidden;
-    }
-
-    .device-toggle button {
-      padding: 4px 8px;
-      border: none;
-      background: transparent;
-      color: var(--pigeon-text-secondary, #64748b);
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    .device-toggle button:focus-visible {
-      outline: none;
-      box-shadow: inset var(--pigeon-ring-shadow);
-    }
-
-    .device-toggle button.active {
-      background: var(--pigeon-accent, #eef2ff);
-      color: var(--pigeon-accent-foreground, #4338ca);
-    }
 
     .close-btn {
       background: none;
@@ -194,6 +143,7 @@ export class PigeonPreview extends LitElement {
 
     iframe {
       border: none;
+      border-radius: var(--pigeon-radius-sm, 8px);
       background: white;
       box-shadow: var(--pigeon-shadow);
       transition: width 0.3s ease;
@@ -202,8 +152,9 @@ export class PigeonPreview extends LitElement {
     .source-view {
       width: 100%;
       height: 100%;
-      background: #1e293b;
-      color: #e2e8f0;
+      background: #17181c;
+      color: #e7e7ec;
+      border-radius: var(--pigeon-radius-sm, 8px);
       font-family: var(--pigeon-font-mono, monospace);
       font-size: 13px;
       line-height: 1.6;
@@ -222,7 +173,8 @@ export class PigeonPreview extends LitElement {
       color: var(--pigeon-text-secondary, #64748b);
       font-size: 14px;
     }
-  `;
+  `,
+  ];
 
   connectedCallback() {
     super.connectedCallback();
@@ -321,17 +273,17 @@ export class PigeonPreview extends LitElement {
       >
         <div class="header">
           <h3 id="pigeon-preview-title">${t('preview.heading')}</h3>
-          <div class="tabs" role="tablist" aria-label=${t('preview.tab-group-label')}>
-            <button role="tab" aria-selected=${this._viewMode === 'preview'} class="tab ${this._viewMode === 'preview' ? 'active' : ''}" @click=${() => this._setView('preview')}>${t('preview.tab.preview')}</button>
-            <button role="tab" aria-selected=${this._viewMode === 'html'} class="tab ${this._viewMode === 'html' ? 'active' : ''}" @click=${() => this._setView('html')}>${t('preview.tab.html')}</button>
-            <button role="tab" aria-selected=${this._viewMode === 'mjml'} class="tab ${this._viewMode === 'mjml' ? 'active' : ''}" @click=${() => this._setView('mjml')}>${t('preview.tab.mjml')}</button>
-            <button role="tab" aria-selected=${this._viewMode === 'json'} class="tab ${this._viewMode === 'json' ? 'active' : ''}" @click=${() => this._setView('json')}>${t('preview.tab.json')}</button>
+          <div class="segmented" role="tablist" aria-label=${t('preview.tab-group-label')}>
+            <button role="tab" aria-selected=${this._viewMode === 'preview'} class="${this._viewMode === 'preview' ? 'active' : ''}" @click=${() => this._setView('preview')}>${t('preview.tab.preview')}</button>
+            <button role="tab" aria-selected=${this._viewMode === 'html'} class="${this._viewMode === 'html' ? 'active' : ''}" @click=${() => this._setView('html')}>${t('preview.tab.html')}</button>
+            <button role="tab" aria-selected=${this._viewMode === 'mjml'} class="${this._viewMode === 'mjml' ? 'active' : ''}" @click=${() => this._setView('mjml')}>${t('preview.tab.mjml')}</button>
+            <button role="tab" aria-selected=${this._viewMode === 'json'} class="${this._viewMode === 'json' ? 'active' : ''}" @click=${() => this._setView('json')}>${t('preview.tab.json')}</button>
           </div>
           <div class="spacer"></div>
           ${this._viewMode === 'preview' ? html`
-            <div class="device-toggle" role="group" aria-label=${t('toolbar.preview-device')}>
-              <button class="${this._device === 'desktop' ? 'active' : ''}" aria-label=${t('preview.device.desktop')} aria-pressed=${this._device === 'desktop'} @click=${() => this._device = 'desktop'} title="Desktop">&#128187;</button>
-              <button class="${this._device === 'mobile' ? 'active' : ''}" aria-label=${t('preview.device.mobile')} aria-pressed=${this._device === 'mobile'} @click=${() => this._device = 'mobile'} title="Mobile">&#128241;</button>
+            <div class="segmented" role="group" aria-label=${t('toolbar.preview-device')}>
+              <button class="${this._device === 'desktop' ? 'active' : ''}" aria-label=${t('preview.device.desktop')} aria-pressed=${this._device === 'desktop'} @click=${() => this._device = 'desktop'} title="Desktop">${deviceIcons.desktop}</button>
+              <button class="${this._device === 'mobile' ? 'active' : ''}" aria-label=${t('preview.device.mobile')} aria-pressed=${this._device === 'mobile'} @click=${() => this._device = 'mobile'} title="Mobile">${deviceIcons.mobile}</button>
             </div>
           ` : ''}
           <button class="close-btn" aria-label=${t('preview.close')} @click=${this._close}>&times;</button>

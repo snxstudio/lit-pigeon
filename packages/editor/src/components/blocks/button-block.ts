@@ -5,6 +5,7 @@ import type { ButtonBlock } from '@lit-pigeon/core';
 import type { Editor } from '@tiptap/core';
 import { loadRichTextEditor } from '../../rich-text/loader.js';
 import { sanitizeCanvasHTML } from './canvas-html.js';
+import { blockStyles } from './block-styles.js';
 
 @customElement('pigeon-button-block')
 export class PigeonButtonBlock extends LitElement {
@@ -20,28 +21,9 @@ export class PigeonButtonBlock extends LitElement {
   private _editor: Editor | null = null;
   private _editorHost: HTMLElement | null = null;
 
-  static styles = css`
-    :host {
-      display: block;
-      cursor: pointer;
-      position: relative;
-    }
-
-    :host([selected]) .wrapper {
-      outline: 2px solid var(--pigeon-selected-outline, #3b82f6);
-      outline-offset: 0px;
-    }
-
-    :host(:hover:not([selected])) .wrapper {
-      outline: 1px dashed var(--pigeon-border, #e2e8f0);
-      outline-offset: 0px;
-    }
-
-    .wrapper {
-      border-radius: var(--pigeon-radius-sm, 4px);
-      transition: outline 0.15s ease;
-    }
-
+  static styles = [
+    blockStyles,
+    css`
     .button {
       display: inline-block;
       text-decoration: none;
@@ -70,7 +52,8 @@ export class PigeonButtonBlock extends LitElement {
       margin: 0;
       display: inline;
     }
-  `;
+  `,
+  ];
 
   render() {
     if (!this.block) return html``;

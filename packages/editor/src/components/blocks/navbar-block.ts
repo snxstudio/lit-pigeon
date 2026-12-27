@@ -1,6 +1,7 @@
 import { LitElement, html, css } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import type { NavBarBlock, NavLink } from '@lit-pigeon/core';
+import { blockStyles } from './block-styles.js';
 
 @customElement('pigeon-navbar-block')
 export class PigeonNavBarBlock extends LitElement {
@@ -10,28 +11,9 @@ export class PigeonNavBarBlock extends LitElement {
   @property({ type: Boolean, reflect: true })
   selected = false;
 
-  static styles = css`
-    :host {
-      display: block;
-      cursor: pointer;
-      position: relative;
-    }
-
-    :host([selected]) .wrapper {
-      outline: 2px solid var(--pigeon-selected-outline, #3b82f6);
-      outline-offset: 0px;
-    }
-
-    :host(:hover:not([selected])) .wrapper {
-      outline: 1px dashed var(--pigeon-border, #e2e8f0);
-      outline-offset: 0px;
-    }
-
-    .wrapper {
-      border-radius: var(--pigeon-radius-sm, 4px);
-      transition: outline 0.15s ease;
-    }
-
+  static styles = [
+    blockStyles,
+    css`
     .nav-links {
       display: flex;
       flex-wrap: wrap;
@@ -57,7 +39,8 @@ export class PigeonNavBarBlock extends LitElement {
       font-family: var(--pigeon-font);
       font-size: 13px;
     }
-  `;
+  `,
+  ];
 
   render() {
     if (!this.block) return html``;

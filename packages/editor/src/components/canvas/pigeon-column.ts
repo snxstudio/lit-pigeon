@@ -143,13 +143,13 @@ export class PigeonColumn extends LitElement {
     .custom-block {
       cursor: pointer;
       border-radius: var(--pigeon-radius-sm, 4px);
-      outline: 1px dashed transparent;
+      outline: 1px solid transparent;
       outline-offset: 0;
       transition: outline 0.15s ease;
     }
 
     .custom-block:hover:not(.selected) {
-      outline-color: var(--pigeon-border, #e2e8f0);
+      outline-color: color-mix(in srgb, var(--pigeon-selected-outline, #4f46e5) 60%, transparent);
     }
 
     .custom-block.selected {
