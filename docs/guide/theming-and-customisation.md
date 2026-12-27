@@ -75,7 +75,7 @@ The full set, from `packages/editor/src/themes/tokens.ts`:
 | Type | `--pigeon-font`, `--pigeon-font-mono` |
 | Layout | `--pigeon-palette-width` (248px), `--pigeon-properties-width` (312px), `--pigeon-toolbar-height` (52px) |
 
-The default look is a neutral slate palette with an indigo primary colour
+The default look is a neutral grey palette with an indigo primary colour
 (`#4f46e5` light, `#6366f1` dark). The email sheet on the canvas stays white
 in every theme, because it represents the rendered email.
 

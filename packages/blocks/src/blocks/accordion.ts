@@ -48,7 +48,7 @@ function read(block: RegisteredBlock): AccordionValues {
 export const accordionBlock: BlockDefinition = {
   type: 'accordion',
   label: 'Accordion',
-  icon: '☰',
+  icon: 'accordion',
   defaultValues: {
     items: 'What time is checkout? :: Checkout is at 11am.\nIs breakfast included? :: Yes, breakfast is served 7–10am.',
     titleColor: '#111827',

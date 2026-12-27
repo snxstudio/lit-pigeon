@@ -31,7 +31,7 @@ function read(block: RegisteredBlock): VideoValues {
 export const videoBlock: BlockDefinition = {
   type: 'video',
   label: 'Video',
-  icon: '▶',
+  icon: 'video',
   defaultValues: {
     posterUrl: '',
     videoUrl: '#',

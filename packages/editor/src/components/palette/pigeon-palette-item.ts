@@ -2,16 +2,8 @@ import { LitElement, html, css } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { writeDragTransfer } from '../../dnd/drag-manager.js';
 import type { DragItemType } from '../../dnd/drag-manager.js';
-
-const BLOCK_ICONS: Record<string, string> = {
-  text: 'T',
-  image: '[]',
-  button: '[B]',
-  divider: '--',
-  spacer: '||',
-  social: '@',
-  html: '</>',
-};
+import { blockIcons } from '../../icons.js';
+import { iconStyles } from '../../themes/controls.js';
 
 @customElement('pigeon-palette-item')
 export class PigeonPaletteItem extends LitElement {
@@ -33,34 +25,42 @@ export class PigeonPaletteItem extends LitElement {
   @property({ type: Number, attribute: 'column-count' })
   columnCount = 1;
 
-  static styles = css`
+  static styles = [
+    iconStyles,
+    css`
     :host {
       display: block;
     }
 
     .item {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
-      padding: 8px 12px;
-      border: 1px solid var(--pigeon-border, #e2e8f0);
-      border-radius: var(--pigeon-radius, 6px);
-      background: var(--pigeon-bg, #ffffff);
+      justify-content: center;
+      gap: 8px;
+      height: 100%;
+      min-height: 72px;
+      padding: 8px 6px;
+      border: 1px solid transparent;
+      border-radius: var(--pigeon-radius, 10px);
+      background: var(--pigeon-surface, #f7f7f9);
+      color: var(--pigeon-text-secondary, #5c606b);
+      box-sizing: border-box;
       cursor: grab;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
       user-select: none;
       font-family: var(--pigeon-font);
     }
 
     .item:hover {
-      border-color: var(--pigeon-primary, #3b82f6);
-      box-shadow: var(--pigeon-shadow-sm);
-      background: var(--pigeon-surface, #f8fafc);
+      border-color: var(--pigeon-input, #d6d6de);
+      background: var(--pigeon-bg, #ffffff);
+      box-shadow: var(--pigeon-shadow);
+      color: var(--pigeon-primary, #4f46e5);
     }
 
     .item:active {
       cursor: grabbing;
-      box-shadow: var(--pigeon-shadow);
       transform: scale(0.98);
     }
 
@@ -74,27 +74,46 @@ export class PigeonPaletteItem extends LitElement {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: var(--pigeon-radius-sm, 4px);
-      background: var(--pigeon-accent, #eef2ff);
-      color: var(--pigeon-accent-foreground, #4338ca);
-      font-size: 12px;
-      font-weight: 700;
+      gap: 2px;
+      max-width: 100%;
+      height: 22px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1;
       font-family: var(--pigeon-font-mono);
-      flex-shrink: 0;
+    }
+
+    .icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .column {
+      flex: 1;
+      height: 16px;
+      border: 1.5px solid currentColor;
+      border-radius: 3px;
+      box-sizing: border-box;
+    }
+
+    .icon.columns {
+      width: 34px;
     }
 
     .label {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
-      color: var(--pigeon-text, #1e293b);
+      line-height: 1.25;
+      text-align: center;
+      overflow-wrap: anywhere;
+      color: var(--pigeon-text, #17181c);
     }
-  `;
+  `,
+  ];
 
   render() {
-    const displayIcon = BLOCK_ICONS[this.icon] ?? this.icon ?? '?';
-    const verb = this.dragType === 'palette-row' ? 'Add layout' : 'Add block';
+    const isRow = this.dragType === 'palette-row';
+    const verb = isRow ? 'Add layout' : 'Add block';
     return html`
       <div
         class="item"
@@ -108,7 +127,11 @@ export class PigeonPaletteItem extends LitElement {
         @dragend=${this._onDragEnd}
         @keydown=${this._onKeyDown}
       >
-        <span class="icon" aria-hidden="true">${displayIcon}</span>
+        <span class="icon ${isRow ? 'columns' : ''}" aria-hidden="true">
+          ${isRow
+            ? Array.from({ length: this.columnCount }, () => html`<i class="column"></i>`)
+            : (blockIcons[this.icon] ?? this.icon)}
+        </span>
         <span class="label">${this.label}</span>
       </div>
     `;

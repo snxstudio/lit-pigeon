@@ -16,7 +16,7 @@ From `@lit-pigeon/core` 0.3.3:
 |---|---|---|
 | `type` | `string` | Unique type name stored in `block.type`. Must not clash with a built-in type. |
 | `label` | `string` | Shown in the palette and as the property panel title. |
-| `icon` | `string` | Shown in the palette as text (for example `'(!)'`); it is not an image or SVG. |
+| `icon` | `string` | Either the name of a built-in drawing (`text`, `image`, `button`, `divider`, `spacer`, `social`, `html`, `hero`, `navbar`, `video`, `countdown`, `accordion`, `table`, `carousel`; needs `@lit-pigeon/editor` 0.7.0 or later, older versions print the name) or short text such as `'(!)'`. |
 | `defaultValues` | `Record<string, unknown>` | Values for a new block. Deep-copied for each new block. |
 | `propertySchema?` | `PropertyField[]` | Generates the property panel. Without it, selecting the block shows only its label. |
 | `renderCanvas?` | `(block) => string` | HTML shown on the canvas. Without it, the canvas shows a labelled placeholder. |
