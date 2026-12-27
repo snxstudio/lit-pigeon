@@ -2,6 +2,8 @@ import { LitElement, html, css } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import type { Template, TemplateCategory, TemplateStorage } from '@lit-pigeon/core';
 import { t } from '../../i18n/index.js';
+import { fieldStyles } from '../../themes/controls.js';
+import '../canvas/pigeon-row.js';
 
 const CATEGORIES: { v: TemplateCategory; l: string }[] = [
   { v: 'welcome', l: 'Welcome' },
@@ -36,20 +38,22 @@ export class PigeonTemplatePicker extends LitElement {
   @state() private _category: TemplateCategory = 'other';
   @state() private _formError = '';
 
-  static styles = css`
+  static styles = [
+    fieldStyles,
+    css`
     :host { display: none; }
     :host([open]) {
       display: block; position: fixed; inset: 0; z-index: 10000;
       width: auto; height: auto; margin: 0; border: 0; padding: 0;
       overflow: visible; color: inherit; background: none;
     }
-    .overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); }
+    .overlay { position: absolute; inset: 0; background: rgb(0 0 0 / 0.45); }
     .modal {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
-      width: 720px; max-width: 92vw; max-height: 85vh;
+      width: 760px; max-width: 92vw; max-height: 85vh;
       background: var(--pigeon-bg, #fff);
-      border-radius: var(--pigeon-radius, 6px);
-      box-shadow: var(--pigeon-shadow-md);
+      border-radius: var(--pigeon-radius-lg, 14px);
+      box-shadow: var(--pigeon-shadow-lg);
       display: flex; flex-direction: column;
       font-family: var(--pigeon-font);
       color: var(--pigeon-text, #1e293b);
@@ -67,38 +71,29 @@ export class PigeonTemplatePicker extends LitElement {
     }
     .body { padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
     .section-title {
-      margin: 0 0 8px; font-size: 13px; font-weight: 600;
-      color: var(--pigeon-text-secondary, #64748b);
-      text-transform: uppercase; letter-spacing: 0.04em;
+      margin: 0 0 12px; font-size: 13px; font-weight: 600;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px 16px; }
     .template-card {
-      display: flex; flex-direction: column; gap: 6px;
-      border: 1px solid var(--pigeon-border, #e2e8f0);
-      border-radius: var(--pigeon-radius, 6px);
-      background: var(--pigeon-surface, #f8fafc);
-      padding: 10px; cursor: pointer; text-align: left;
+      display: flex; flex-direction: column; gap: 4px;
+      border: none; background: none; padding: 0;
+      cursor: pointer; text-align: start;
       font-family: var(--pigeon-font); color: inherit;
-      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
     }
-    .template-card:hover {
-      border-color: var(--pigeon-primary, #3b82f6);
-      background: var(--pigeon-bg, #fff);
-      box-shadow: var(--pigeon-shadow-sm);
+    .thumb {
+      position: relative; width: 100%; height: 170px; margin-bottom: 6px;
+      border-radius: var(--pigeon-radius, 10px);
+      box-sizing: border-box; object-fit: cover; overflow: hidden;
+      box-shadow: 0 0 0 1px var(--pigeon-border, #e7e7ec);
+      transition: box-shadow 0.15s;
     }
-    .thumb, .thumb-placeholder {
-      width: 100%; height: 96px;
-      border-radius: var(--pigeon-radius-sm, 4px);
-      background: var(--pigeon-bg, #fff);
-      border: 1px solid var(--pigeon-border, #e2e8f0);
-      display: block;
-    }
-    .thumb { object-fit: cover; }
-    .thumb-placeholder {
-      border-style: dashed;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--pigeon-text-secondary, #64748b);
-      font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+    .template-card:hover .thumb { box-shadow: 0 0 0 2px var(--pigeon-primary, #4f46e5), var(--pigeon-shadow-md); }
+    .template-card:focus-visible { outline: none; }
+    .template-card:focus-visible .thumb { box-shadow: 0 0 0 2px var(--pigeon-ring), var(--pigeon-ring-shadow); }
+    .sheet {
+      position: absolute; top: 0; left: 50%;
+      transform: translateX(-50%) scale(0.38); transform-origin: top;
+      color: #000000; color-scheme: light; text-align: start;
     }
     .name { font-size: 13px; font-weight: 600; color: var(--pigeon-text, #1e293b); }
     .description { font-size: 12px; color: var(--pigeon-text-secondary, #64748b); line-height: 1.4; }
@@ -110,28 +105,9 @@ export class PigeonTemplatePicker extends LitElement {
       border-radius: var(--pigeon-radius, 6px);
     }
     .save-form {
-      display: flex; flex-direction: column; gap: 8px;
+      display: flex; flex-direction: column; gap: 12px;
       padding-top: 16px;
       border-top: 1px solid var(--pigeon-border, #e2e8f0);
-    }
-    .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label {
-      font-size: 12px; font-weight: 500;
-      color: var(--pigeon-text-secondary, #64748b);
-    }
-    .field input, .field textarea, .field select {
-      height: 32px;
-      border: 1px solid var(--pigeon-border, #e2e8f0);
-      border-radius: var(--pigeon-radius-sm, 4px);
-      padding: 0 8px;
-      font-family: var(--pigeon-font); font-size: 13px;
-      color: var(--pigeon-text, #1e293b);
-      background: var(--pigeon-bg, #fff);
-      outline: none; box-sizing: border-box;
-    }
-    .field textarea { height: auto; min-height: 56px; padding: 8px; resize: vertical; }
-    .field input:focus, .field textarea:focus, .field select:focus {
-      border-color: var(--pigeon-border-focus, #3b82f6);
     }
     .save-row { display: grid; grid-template-columns: 1fr 160px; gap: 8px; }
     .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
@@ -151,13 +127,19 @@ export class PigeonTemplatePicker extends LitElement {
     }
     .form-actions button.secondary:hover { background: var(--pigeon-surface-hover, #f1f5f9); }
     .error { color: var(--pigeon-danger, #ef4444); font-size: 12px; }
-  `;
+  `,
+  ];
 
   connectedCallback() {
     super.connectedCallback();
     this.setAttribute('popover', 'manual');
     // Moving an open popover in the DOM hides it; put it back in the top layer.
     if (this.open) this.togglePopover(true);
+  }
+
+  willUpdate(changed: Map<string, unknown>) {
+    // Drops the previews; the next open lists the templates again.
+    if (changed.has('open') && !this.open) this._templates = [];
   }
 
   updated(changed: Map<string, unknown>) {
@@ -187,7 +169,7 @@ export class PigeonTemplatePicker extends LitElement {
       <div class="modal">
         <div class="header">
           <h3>${t('template.heading')}</h3>
-          <button class="close-btn" title=${t('template.close')} @click=${this._close}>&times;</button>
+          <button class="close-btn" title=${t('template.close')} aria-label=${t('template.close')} @click=${this._close}>&times;</button>
         </div>
         <div class="body">
           <div>
@@ -249,11 +231,16 @@ export class PigeonTemplatePicker extends LitElement {
   }
 
   private _renderCard(tmpl: Template) {
+    const { body } = tmpl.document;
     return html`
       <button class="template-card" @click=${() => this._onPick(tmpl)} title="Load ${tmpl.name}">
         ${tmpl.thumbnail
           ? html`<img class="thumb" src=${tmpl.thumbnail} alt="" />`
-          : html`<div class="thumb-placeholder">${tmpl.category ?? 'template'}</div>`}
+          : html`<div class="thumb" style="background: ${body.attributes.backgroundColor}" inert>
+              <div class="sheet" style="width: ${body.attributes.width}px; font-family: ${body.attributes.fontFamily}">
+                ${body.rows.map((row) => html`<pigeon-row .row=${row} readonly></pigeon-row>`)}
+              </div>
+            </div>`}
         <span class="name">${tmpl.name}</span>
         ${tmpl.description ? html`<span class="description">${tmpl.description}</span>` : ''}
       </button>

@@ -128,6 +128,14 @@ test('imports MJML', async ({ page }) => {
   await expect(page.locator('pigeon-canvas pigeon-text-block')).toHaveText(['Imported text']);
 });
 
+test('shows each template as a preview and drops them on close', async ({ page }) => {
+  await page.locator('pigeon-toolbar').getByRole('button', { name: 'Templates' }).click();
+  const picker = page.locator('pigeon-template-picker');
+  await expect(picker.locator('.template-card').first().locator('pigeon-row').first()).toBeVisible();
+  await picker.getByRole('button', { name: 'Close', exact: true }).click();
+  await expect(picker.locator('pigeon-row')).toHaveCount(0);
+});
+
 test('opens Templates in fullscreen', async ({ page }) => {
   const editor = page.locator('pigeon-editor');
   await page.getByRole('button', { name: 'Enter fullscreen' }).click();

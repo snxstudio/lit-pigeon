@@ -84,7 +84,7 @@ export class PigeonRow extends LitElement {
       box-sizing: border-box;
     }
 
-    .column-wrapper:not(:last-child) {
+    :host(:not([readonly])) .column-wrapper:not(:last-child) {
       border-right: 1px dashed
         color-mix(in srgb, var(--pigeon-border, #e2e8f0) 70%, transparent);
     }
