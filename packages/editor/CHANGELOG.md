@@ -1,5 +1,19 @@
 # @lit-pigeon/editor
 
+## 0.7.0
+
+### Minor Changes
+
+- eb33002: Use the same tabs and fields in the image library, stock photos, merge tag list and text formatting panel as in the rest of the editor.
+- 85b19ab: Refresh the editor's look: drawn icons and a two-column grid in the block palette, switch-style tabs, icons in Layers, and neutral greys in the light and dark themes. A custom block can use any built-in icon by name, such as `icon: 'video'`; other values still show as text.
+- 9e8ac76: Give every field in the settings panel the same height and style, show how far a slider is set, and put the colour swatch inside its field. The Content Width slider now starts at the document's width instead of at its lowest value, and checkboxes and scrollbars follow the dark theme.
+- b2e8332: Show a small preview of each email in the Templates window, in place of an empty box, for templates without a `thumbnail`. Screen readers now read the window's close button by name.
+- 3782698: Centre the device switch in the toolbar, group the row buttons into one bar, and use drawn device icons in the preview window instead of emoji.
+
+### Patch Changes
+
+- b3d0da3: Keep email text without its own colour black on the canvas in the dark theme, where it was white on the white sheet.
+
 ## 0.6.1
 
 ### Patch Changes
