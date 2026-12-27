@@ -30,7 +30,7 @@ function read(block: RegisteredBlock): CountdownValues {
 export const countdownBlock: BlockDefinition = {
   type: 'countdown',
   label: 'Countdown',
-  icon: '⏱',
+  icon: 'countdown',
   defaultValues: {
     imageUrl: '',
     alt: 'Sale ends soon',

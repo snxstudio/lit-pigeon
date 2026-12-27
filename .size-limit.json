@@ -16,7 +16,7 @@
     "name": "@lit-pigeon/editor (ESM, excluding lit)",
     "path": "packages/editor/dist/index.js",
     "ignore": ["lit", "lit/decorators.js", "lit/directives/ref.js", "lit/directives/unsafe-html.js", "@lit-pigeon/core", "./rich-text.js", "./pigeon-brand-tab.js", "./pigeon-saved-tab.js", "./pigeon-stock-tab.js", "./pigeon-version-history.js", "./es.js", "./fr.js", "./de.js", "./pt-BR.js", "./it.js", "./nl.js", "./ja.js", "./zh-CN.js", "./ar.js", "./hi.js"],
-    "limit": "50.2 kB",
+    "limit": "51 kB",
     "gzip": true
   },
   {

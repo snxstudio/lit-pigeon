@@ -84,7 +84,7 @@ The most commonly overridden:
 |---|---|
 | `--pigeon-primary` / `--pigeon-primary-hover` | Brand / primary action colour |
 | `--pigeon-primary-foreground` | Text/icon colour on primary surfaces |
-| `--pigeon-accent` / `--pigeon-accent-foreground` | Subtle highlight fills (active toggles, palette chips) |
+| `--pigeon-accent` / `--pigeon-accent-foreground` | Subtle highlight fills (selected layer, active text-format buttons) |
 | `--pigeon-bg` / `--pigeon-surface` / `--pigeon-surface-hover` | Panel and hover backgrounds |
 | `--pigeon-text` / `--pigeon-text-secondary` / `--pigeon-muted-foreground` | Text colours |
 | `--pigeon-border` / `--pigeon-input` | Hairline and input border colours |

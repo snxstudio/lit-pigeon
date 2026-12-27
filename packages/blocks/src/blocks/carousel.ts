@@ -45,7 +45,7 @@ function read(block: RegisteredBlock): CarouselValues {
 export const carouselBlock: BlockDefinition = {
   type: 'carousel',
   label: 'Carousel',
-  icon: '◧',
+  icon: 'carousel',
   defaultValues: {
     images: '',
     borderRadius: 0,

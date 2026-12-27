@@ -64,7 +64,7 @@ function buildTable(values: TableValues): string | null {
 export const tableBlock: BlockDefinition = {
   type: 'table',
   label: 'Table',
-  icon: '⊞',
+  icon: 'table',
   defaultValues: {
     header: 'Item | Qty | Price',
     rows: 'Coffee | 2 | $8.00\nMuffin | 1 | $4.50',

@@ -2,7 +2,7 @@ import { css, type CSSResult } from 'lit';
 
 /**
  * Design tokens for the Pigeon editor — a shadcn-inspired system built on a
- * neutral slate scale with an indigo brand accent, soft radii, layered
+ * neutral grey scale with an indigo brand accent, soft radii, layered
  * shadows and an explicit focus ring.
  *
  * These are the single source of truth for editor chrome. Every internal
@@ -24,21 +24,21 @@ import { css, type CSSResult } from 'lit';
  */
 const darkVars: CSSResult = css`
   /* base palette */
-  --pigeon-bg: #0f172a; /* slate-900 */
-  --pigeon-surface: #1e293b; /* slate-800 */
-  --pigeon-surface-hover: #334155; /* slate-700 */
-  --pigeon-muted: #1e293b;
-  --pigeon-muted-foreground: #94a3b8; /* slate-400 */
-  --pigeon-text: #f8fafc; /* slate-50 */
-  --pigeon-text-secondary: #94a3b8;
-  --pigeon-border: #334155; /* slate-700 */
-  --pigeon-input: #475569; /* slate-600 */
+  --pigeon-bg: #17181c;
+  --pigeon-surface: #1f2025;
+  --pigeon-surface-hover: #2a2c33;
+  --pigeon-muted: #24262c;
+  --pigeon-muted-foreground: #a3a7b3;
+  --pigeon-text: #f3f4f6;
+  --pigeon-text-secondary: #a3a7b3;
+  --pigeon-border: #2c2e36;
+  --pigeon-input: #3d404b;
 
   /* brand */
   --pigeon-primary: #6366f1; /* indigo-500 reads brighter on dark */
   --pigeon-primary-hover: #818cf8; /* indigo-400 */
   --pigeon-primary-foreground: #ffffff;
-  --pigeon-accent: #312e81; /* indigo-900 */
+  --pigeon-accent: #2b2d58;
   --pigeon-accent-foreground: #c7d2fe; /* indigo-200 */
   --pigeon-ring: #818cf8; /* indigo-400 */
 
@@ -49,7 +49,7 @@ const darkVars: CSSResult = css`
   --pigeon-success-foreground: #052e16;
 
   /* canvas */
-  --pigeon-canvas-bg: #020617; /* slate-950 */
+  --pigeon-canvas-bg: #0f1013;
 
   /* shadows */
   --pigeon-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
@@ -68,14 +68,14 @@ export const themeStyles: CSSResult = css`
   :host {
     /* base palette */
     --pigeon-bg: #ffffff;
-    --pigeon-surface: #f8fafc; /* slate-50 */
-    --pigeon-surface-hover: #f1f5f9; /* slate-100 */
-    --pigeon-muted: #f1f5f9; /* slate-100 — subtle fills */
-    --pigeon-muted-foreground: #64748b; /* slate-500 */
-    --pigeon-text: #0f172a; /* slate-900 */
-    --pigeon-text-secondary: #64748b; /* slate-500 */
-    --pigeon-border: #e2e8f0; /* slate-200 */
-    --pigeon-input: #cbd5e1; /* slate-300 — input borders */
+    --pigeon-surface: #f7f7f9;
+    --pigeon-surface-hover: #f0f0f3;
+    --pigeon-muted: #f0f0f3; /* subtle fills */
+    --pigeon-muted-foreground: #5c606b;
+    --pigeon-text: #17181c;
+    --pigeon-text-secondary: #5c606b;
+    --pigeon-border: #e7e7ec;
+    --pigeon-input: #d6d6de; /* input borders */
     --pigeon-border-focus: var(--pigeon-ring);
 
     /* brand */
@@ -96,14 +96,14 @@ export const themeStyles: CSSResult = css`
     --pigeon-success-foreground: #ffffff;
 
     /* canvas */
-    --pigeon-canvas-bg: #f1f5f9; /* slate-100 */
+    --pigeon-canvas-bg: #f0f0f3;
     --pigeon-drop-color: var(--pigeon-primary);
     --pigeon-selected-outline: var(--pigeon-primary);
 
     /* radii — shadcn-ish soft corners */
-    --pigeon-radius: 0.5rem; /* 8px */
-    --pigeon-radius-sm: 0.375rem; /* 6px */
-    --pigeon-radius-lg: 0.75rem; /* 12px */
+    --pigeon-radius: 0.625rem; /* 10px */
+    --pigeon-radius-sm: 0.5rem; /* 8px */
+    --pigeon-radius-lg: 0.875rem; /* 14px */
 
     /* typography */
     --pigeon-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
