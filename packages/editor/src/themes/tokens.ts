@@ -23,6 +23,8 @@ import { css, type CSSResult } from 'lit';
  * into a real rule below, never registered as a stylesheet on its own.
  */
 const darkVars: CSSResult = css`
+  color-scheme: dark;
+
   /* base palette */
   --pigeon-bg: #17181c;
   --pigeon-surface: #1f2025;
@@ -66,6 +68,8 @@ const darkVars: CSSResult = css`
  */
 export const themeStyles: CSSResult = css`
   :host {
+    color-scheme: light;
+
     /* base palette */
     --pigeon-bg: #ffffff;
     --pigeon-surface: #f7f7f9;

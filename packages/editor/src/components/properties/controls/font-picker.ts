@@ -2,6 +2,7 @@ import { LitElement, html, css } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import type { FontDefinition } from '@lit-pigeon/core';
 import { t } from '../../../i18n/index.js';
+import { fieldStyles } from '../../../themes/controls.js';
 
 export interface FontOption {
   label: string;
@@ -36,32 +37,15 @@ export class PigeonFontPicker extends LitElement {
   @property({ attribute: false })
   brandFonts: FontDefinition[] = [];
 
-  static styles = css`
-    :host {
-      display: block;
-      margin-bottom: 12px;
-    }
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--pigeon-text-secondary, #64748b);
-      margin-bottom: 4px;
-      font-family: var(--pigeon-font);
-    }
-    select {
-      width: 100%;
-      height: 32px;
-      border: 1px solid var(--pigeon-input, #cbd5e1);
-      border-radius: var(--pigeon-radius-sm, 4px);
-      padding: 0 8px;
-      font-family: var(--pigeon-font);
-      font-size: 13px;
-      color: var(--pigeon-text, #1e293b);
-      background: var(--pigeon-bg, #ffffff);
-      box-sizing: border-box;
-    }
-  `;
+  static styles = [
+    fieldStyles,
+    css`
+      :host {
+        display: block;
+        margin-bottom: 14px;
+      }
+    `,
+  ];
 
   private get _options(): FontOption[] {
     const seen = new Set(DEFAULT_FONT_OPTIONS.map((o) => o.value));

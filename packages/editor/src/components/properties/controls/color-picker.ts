@@ -3,6 +3,7 @@ import { customElement, property } from 'lit/decorators.js';
 import { styleMap } from 'lit/directives/style-map.js';
 import type { BrandColor } from '@lit-pigeon/core';
 import { t } from '../../../i18n/index.js';
+import { fieldStyles } from '../../../themes/controls.js';
 
 @customElement('pigeon-color-picker')
 export class PigeonColorPicker extends LitElement {
@@ -16,101 +17,84 @@ export class PigeonColorPicker extends LitElement {
   @property({ attribute: false })
   swatches: BrandColor[] = [];
 
-  static styles = css`
-    :host {
-      display: block;
-      margin-bottom: 12px;
-    }
+  static styles = [
+    fieldStyles,
+    css`
+      :host {
+        display: block;
+        margin-bottom: 14px;
+      }
 
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--pigeon-text-secondary, #64748b);
-      margin-bottom: 4px;
-      font-family: var(--pigeon-font);
-    }
+      .color-row {
+        position: relative;
+      }
 
-    .color-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+      input[type='text'] {
+        padding-inline-start: 36px;
+        font-family: var(--pigeon-font-mono);
+        font-size: 12px;
+      }
 
-    input[type='color'] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 32px;
-      height: 32px;
-      border: 1px solid var(--pigeon-input, #cbd5e1);
-      border-radius: var(--pigeon-radius-sm, 4px);
-      cursor: pointer;
-      padding: 0;
-      background: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
+      input[type='color'] {
+        position: absolute;
+        top: 6px;
+        inset-inline-start: 6px;
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        appearance: none;
+        -webkit-appearance: none;
+        border: 1px solid var(--pigeon-input, #d6d6de);
+        border-radius: 5px;
+        background: none;
+        cursor: pointer;
+      }
 
-    input[type='color']:focus-visible {
-      outline: none;
-      border-color: var(--pigeon-ring);
-      box-shadow: var(--pigeon-ring-shadow);
-    }
+      input[type='color']:focus-visible {
+        outline: none;
+      }
 
-    input[type='color']::-webkit-color-swatch-wrapper {
-      padding: 2px;
-    }
+      input[type='color']::-webkit-color-swatch-wrapper {
+        padding: 0;
+      }
 
-    input[type='color']::-webkit-color-swatch {
-      border: none;
-      border-radius: 2px;
-    }
+      input[type='color']::-webkit-color-swatch {
+        border: none;
+        border-radius: 4px;
+      }
 
-    input[type='text'] {
-      flex: 1;
-      height: 32px;
-      border: 1px solid var(--pigeon-input, #cbd5e1);
-      border-radius: var(--pigeon-radius-sm, 4px);
-      padding: 0 8px;
-      font-family: var(--pigeon-font-mono);
-      font-size: 13px;
-      color: var(--pigeon-text, #1e293b);
-      background: var(--pigeon-bg, #ffffff);
-      outline: none;
-      box-sizing: border-box;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
+      input[type='color']::-moz-color-swatch {
+        border: none;
+        border-radius: 4px;
+      }
 
-    input[type='text']:focus-visible {
-      border-color: var(--pigeon-ring);
-      box-shadow: var(--pigeon-ring-shadow);
-    }
+      .swatches {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
 
-    .swatches {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 6px;
-    }
+      .swatch {
+        width: 20px;
+        height: 20px;
+        border-radius: 5px;
+        border: 1px solid var(--pigeon-input, #d6d6de);
+        padding: 0;
+        cursor: pointer;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
 
-    .swatch {
-      width: 18px;
-      height: 18px;
-      border-radius: var(--pigeon-radius-sm, 4px);
-      border: 1px solid var(--pigeon-input, #cbd5e1);
-      padding: 0;
-      cursor: pointer;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
+      .swatch:hover {
+        border-color: var(--pigeon-ring);
+      }
 
-    .swatch:hover {
-      border-color: var(--pigeon-ring);
-    }
-
-    .swatch:focus-visible {
-      outline: none;
-      box-shadow: var(--pigeon-ring-shadow);
-    }
-  `;
+      .swatch:focus-visible {
+        outline: none;
+        box-shadow: var(--pigeon-ring-shadow);
+      }
+    `,
+  ];
 
   render() {
     return html`

@@ -124,6 +124,7 @@ export class PigeonCanvas extends LitElement {
       background: white;
       /* The sheet stays white in the dark theme, so its text must not follow the theme. */
       color: #000000;
+      color-scheme: light;
       box-shadow: var(--pigeon-shadow-md);
       border-radius: var(--pigeon-radius, 6px);
       min-height: 200px;

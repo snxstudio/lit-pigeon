@@ -58,7 +58,8 @@ export class PigeonHeroPanel extends LitElement {
         />
         ${uploadEnabled
           ? html`<button
-              style="margin-top:4px;height:28px;padding:0 12px;border:1px solid var(--pigeon-border,#e2e8f0);border-radius:4px;background:var(--pigeon-surface,#f8fafc);cursor:pointer;font-family:var(--pigeon-font);font-size:12px;font-weight:500;"
+              class="btn-secondary"
+              style="margin-top: 6px"
               @click=${() => this._assetManagerOpen = true}
             >${t('panel.common.uploadImage')}</button>`
           : ''}
