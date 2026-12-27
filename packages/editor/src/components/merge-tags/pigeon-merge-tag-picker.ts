@@ -2,6 +2,7 @@ import { LitElement, html, css } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import type { MergeTag } from '@lit-pigeon/core';
 import { t } from '../../i18n/index.js';
+import { fieldStyles } from '../../themes/controls.js';
 
 @customElement('pigeon-merge-tag-picker')
 export class PigeonMergeTagPicker extends LitElement {
@@ -20,7 +21,9 @@ export class PigeonMergeTagPicker extends LitElement {
   @state()
   private _search = '';
 
-  static styles = css`
+  static styles = [
+    fieldStyles,
+    css`
     :host {
       display: none;
     }
@@ -35,7 +38,7 @@ export class PigeonMergeTagPicker extends LitElement {
       background: var(--pigeon-bg, #ffffff);
       border: 1px solid var(--pigeon-border, #e2e8f0);
       border-radius: var(--pigeon-radius, 6px);
-      box-shadow: var(--pigeon-shadow-md);
+      box-shadow: var(--pigeon-shadow-lg);
       width: 260px;
       max-height: 320px;
       display: flex;
@@ -49,35 +52,16 @@ export class PigeonMergeTagPicker extends LitElement {
       border-bottom: 1px solid var(--pigeon-border, #e2e8f0);
     }
 
-    .search-box input {
-      width: 100%;
-      height: 32px;
-      border: 1px solid var(--pigeon-border, #e2e8f0);
-      border-radius: var(--pigeon-radius-sm, 4px);
-      padding: 0 8px;
-      font-family: var(--pigeon-font);
-      font-size: 13px;
-      outline: none;
-      box-sizing: border-box;
-    }
-
-    .search-box input:focus {
-      border-color: var(--pigeon-border-focus, #3b82f6);
-    }
-
     .tag-list {
       overflow-y: auto;
       flex: 1;
     }
 
     .category-header {
-      padding: 6px 12px;
-      font-size: 11px;
+      padding: 10px 12px 4px;
+      font-size: 12px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--pigeon-text-secondary, #64748b);
-      background: var(--pigeon-surface, #f8fafc);
+      color: var(--pigeon-text-secondary, #5c606b);
     }
 
     .tag-item {
@@ -110,7 +94,8 @@ export class PigeonMergeTagPicker extends LitElement {
       color: var(--pigeon-text-secondary, #64748b);
       font-size: 13px;
     }
-  `;
+  `,
+  ];
 
   render() {
     const filteredTags = this._getFilteredTags();

@@ -2,6 +2,7 @@ import { LitElement, html, css } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import type { Editor } from '@tiptap/core';
 import { richTextController } from '../controller.js';
+import { fieldStyles } from '../../themes/controls.js';
 
 const FONT_FAMILIES = [
   '', // default
@@ -33,7 +34,9 @@ export class PigeonRichTextFormat extends LitElement {
   private _unsubscribe: (() => void) | null = null;
   private _onSelectionUpdate = () => this._syncFromEditor();
 
-  static styles = css`
+  static styles = [
+    fieldStyles,
+    css`
     :host {
       display: block;
     }
@@ -52,35 +55,28 @@ export class PigeonRichTextFormat extends LitElement {
       margin: 0 0 10px;
       font-size: 12px;
       font-weight: 600;
-      color: var(--pigeon-text, #1e293b);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
+      color: var(--pigeon-text, #17181c);
       font-family: var(--pigeon-font);
     }
 
-    .row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .row select,
-    .row input[type='color'] {
-      flex: 1;
+    input[type='color'] {
+      width: 100%;
       height: 32px;
-      border: 1px solid var(--pigeon-border, #e2e8f0);
-      border-radius: var(--pigeon-radius-sm, 4px);
-      padding: 0 8px;
-      font-family: var(--pigeon-font);
-      font-size: 13px;
+      padding: 3px;
+      border: 1px solid var(--pigeon-input, #d6d6de);
+      border-radius: var(--pigeon-radius-sm, 8px);
       background: var(--pigeon-bg, #ffffff);
-      outline: none;
       box-sizing: border-box;
       cursor: pointer;
     }
 
-    .row input[type='color'] {
-      padding: 2px;
+    input[type='color']::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    input[type='color']::-webkit-color-swatch {
+      border: none;
+      border-radius: 5px;
     }
 
     .toggle-row {
@@ -91,9 +87,9 @@ export class PigeonRichTextFormat extends LitElement {
     .toggle-btn {
       flex: 1;
       height: 32px;
-      border: 1px solid var(--pigeon-border, #e2e8f0);
+      border: 1px solid var(--pigeon-input, #d6d6de);
       background: var(--pigeon-bg, #ffffff);
-      color: var(--pigeon-text, #1e293b);
+      color: var(--pigeon-text, #17181c);
       border-radius: var(--pigeon-radius-sm, 4px);
       font-family: var(--pigeon-font);
       font-size: 12px;
@@ -102,24 +98,16 @@ export class PigeonRichTextFormat extends LitElement {
     }
 
     .toggle-btn[data-active] {
-      background: var(--pigeon-primary, #3b82f6);
-      color: var(--pigeon-primary-foreground, #ffffff);
-      border-color: var(--pigeon-primary, #3b82f6);
-    }
-
-    label {
-      display: block;
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--pigeon-text-secondary, #64748b);
-      margin-bottom: 4px;
-      font-family: var(--pigeon-font);
+      background: var(--pigeon-accent, #eef2ff);
+      color: var(--pigeon-accent-foreground, #4338ca);
+      border-color: var(--pigeon-primary, #4f46e5);
     }
 
     .field {
-      margin-bottom: 8px;
+      margin-bottom: 14px;
     }
-  `;
+  `,
+  ];
 
   connectedCallback() {
     super.connectedCallback();
@@ -142,15 +130,13 @@ export class PigeonRichTextFormat extends LitElement {
 
         <div class="field">
           <label>Block</label>
-          <div class="row">
-            <select .value=${this._heading} @change=${this._onHeadingChange}>
-              <option value="">Paragraph</option>
-              <option value="1">Heading 1</option>
-              <option value="2">Heading 2</option>
-              <option value="3">Heading 3</option>
-              <option value="blockquote">Blockquote</option>
-            </select>
-          </div>
+          <select .value=${this._heading} @change=${this._onHeadingChange}>
+            <option value="">Paragraph</option>
+            <option value="1">Heading 1</option>
+            <option value="2">Heading 2</option>
+            <option value="3">Heading 3</option>
+            <option value="blockquote">Blockquote</option>
+          </select>
         </div>
 
         <div class="field">
@@ -163,27 +149,21 @@ export class PigeonRichTextFormat extends LitElement {
 
         <div class="field">
           <label>Text color</label>
-          <div class="row">
-            <input type="color" .value=${this._color} @input=${this._onColorChange} />
-          </div>
+          <input type="color" .value=${this._color} @input=${this._onColorChange} />
         </div>
 
         <div class="field">
           <label>Font family</label>
-          <div class="row">
-            <select .value=${this._fontFamily} @change=${this._onFontFamilyChange}>
-              ${FONT_FAMILIES.map((f) => html`<option value=${f}>${f || 'Default'}</option>`)}
-            </select>
-          </div>
+          <select .value=${this._fontFamily} @change=${this._onFontFamilyChange}>
+            ${FONT_FAMILIES.map((f) => html`<option value=${f}>${f || 'Default'}</option>`)}
+          </select>
         </div>
 
         <div class="field">
           <label>Font size</label>
-          <div class="row">
-            <select .value=${this._fontSize} @change=${this._onFontSizeChange}>
-              ${FONT_SIZES.map((s) => html`<option value=${s}>${s || 'Default'}</option>`)}
-            </select>
-          </div>
+          <select .value=${this._fontSize} @change=${this._onFontSizeChange}>
+            ${FONT_SIZES.map((s) => html`<option value=${s}>${s || 'Default'}</option>`)}
+          </select>
         </div>
       </div>
     `;

@@ -40,12 +40,12 @@ export class PigeonVersionHistory extends LitElement {
       width: 480px; max-width: 92vw; max-height: 85vh;
       padding: 0; border: 0;
       background: var(--pigeon-bg, #fff);
-      border-radius: var(--pigeon-radius, 6px);
-      box-shadow: var(--pigeon-shadow-md);
+      border-radius: var(--pigeon-radius-lg, 14px);
+      box-shadow: var(--pigeon-shadow-lg);
       font-family: var(--pigeon-font);
       color: var(--pigeon-text, #1e293b);
     }
-    dialog::backdrop { background: rgba(0,0,0,0.5); }
+    dialog::backdrop { background: rgb(0 0 0 / 0.45); }
     .header {
       display: flex; align-items: center; justify-content: space-between;
       padding: 16px;

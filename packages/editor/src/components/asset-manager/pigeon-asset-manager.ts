@@ -6,6 +6,8 @@ import type {
   AssetStorage,
 } from '@lit-pigeon/core';
 import { t } from '../../i18n/index.js';
+import { fieldStyles, segmentedStyles } from '../../themes/controls.js';
+import { assetGridStyles } from './asset-grid-styles.js';
 
 type Tab = 'library' | 'upload' | 'stock';
 
@@ -93,7 +95,11 @@ export class PigeonAssetManager extends LitElement {
    */
   private _libraryToken = 0;
 
-  static styles = css`
+  static styles = [
+    fieldStyles,
+    segmentedStyles,
+    assetGridStyles,
+    css`
     :host {
       display: none;
     }
@@ -116,7 +122,7 @@ export class PigeonAssetManager extends LitElement {
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.5);
+      background: rgb(0 0 0 / 0.45);
     }
 
     .modal {
@@ -128,8 +134,8 @@ export class PigeonAssetManager extends LitElement {
       max-width: 92vw;
       max-height: 82vh;
       background: var(--pigeon-bg, #ffffff);
-      border-radius: var(--pigeon-radius, 6px);
-      box-shadow: var(--pigeon-shadow-md);
+      border-radius: var(--pigeon-radius-lg, 14px);
+      box-shadow: var(--pigeon-shadow-lg);
       display: flex;
       flex-direction: column;
       font-family: var(--pigeon-font);
@@ -161,32 +167,12 @@ export class PigeonAssetManager extends LitElement {
     }
 
     .tabs {
-      display: flex;
-      gap: 4px;
-      padding: 0 16px;
-      border-bottom: 1px solid var(--pigeon-border, #e2e8f0);
+      align-self: flex-start;
+      margin: 16px 16px 0;
     }
 
     .tab {
-      background: none;
-      border: none;
-      padding: 10px 12px;
-      cursor: pointer;
-      color: var(--pigeon-text-secondary, #64748b);
-      font-family: var(--pigeon-font);
-      font-size: 13px;
-      font-weight: 500;
-      border-bottom: 2px solid transparent;
-      margin-bottom: -1px;
-    }
-
-    .tab:hover {
-      color: var(--pigeon-text, #1e293b);
-    }
-
-    .tab.active {
-      color: var(--pigeon-primary, #3b82f6);
-      border-bottom-color: var(--pigeon-primary, #3b82f6);
+      min-width: 96px;
     }
 
     .body {
@@ -203,31 +189,12 @@ export class PigeonAssetManager extends LitElement {
       margin-bottom: 12px;
     }
 
-    .library-controls select,
-    .library-controls input[type='search'] {
-      height: 32px;
-      border: 1px solid var(--pigeon-border, #e2e8f0);
-      border-radius: var(--pigeon-radius-sm, 4px);
-      padding: 0 10px;
-      font-family: var(--pigeon-font);
-      font-size: 13px;
-      color: var(--pigeon-text, #1e293b);
-      background: var(--pigeon-bg, #ffffff);
-      outline: none;
-      box-sizing: border-box;
-    }
-
     .library-controls select {
-      min-width: 140px;
+      width: 160px;
     }
 
     .library-controls input[type='search'] {
       flex: 1;
-    }
-
-    .library-controls input[type='search']:focus,
-    .library-controls select:focus {
-      border-color: var(--pigeon-border-focus, #3b82f6);
     }
 
     .tag-row {
@@ -260,41 +227,6 @@ export class PigeonAssetManager extends LitElement {
       border-color: var(--pigeon-primary, #3b82f6);
     }
 
-    .asset-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 10px;
-    }
-
-    .asset-card {
-      cursor: pointer;
-      border: 1px solid var(--pigeon-border, #e2e8f0);
-      border-radius: var(--pigeon-radius-sm, 4px);
-      overflow: hidden;
-      background: var(--pigeon-bg, #ffffff);
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-      text-align: left;
-      padding: 0;
-      font-family: inherit;
-    }
-
-    .asset-card:hover,
-    .asset-card:focus-visible {
-      border-color: var(--pigeon-primary, #3b82f6);
-      box-shadow: var(--pigeon-ring-shadow);
-      outline: none;
-    }
-
-    .asset-thumb {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      background: var(--pigeon-surface, #f1f5f9);
-      display: block;
-    }
-
     .asset-meta {
       padding: 6px 8px;
       font-size: 12px;
@@ -303,20 +235,6 @@ export class PigeonAssetManager extends LitElement {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-    }
-
-    .empty-library {
-      padding: 32px 16px;
-      text-align: center;
-      color: var(--pigeon-text-secondary, #64748b);
-      font-size: 13px;
-    }
-
-    .library-spinner {
-      padding: 32px 16px;
-      text-align: center;
-      color: var(--pigeon-text-secondary, #64748b);
-      font-size: 13px;
     }
 
     /* ---- Upload tab ---- */
@@ -379,24 +297,9 @@ export class PigeonAssetManager extends LitElement {
       gap: 8px;
     }
 
-    .url-input-group input {
-      flex: 1;
-      height: 36px;
-      border: 1px solid var(--pigeon-border, #e2e8f0);
-      border-radius: var(--pigeon-radius-sm, 4px);
-      padding: 0 10px;
-      font-family: var(--pigeon-font);
-      font-size: 13px;
-      outline: none;
-      box-sizing: border-box;
-    }
-
-    .url-input-group input:focus {
-      border-color: var(--pigeon-border-focus, #3b82f6);
-    }
-
     .url-input-group button {
-      height: 36px;
+      flex-shrink: 0;
+      height: 32px;
       padding: 0 16px;
       background: var(--pigeon-primary, #3b82f6);
       color: var(--pigeon-primary-foreground, #ffffff);
@@ -431,7 +334,8 @@ export class PigeonAssetManager extends LitElement {
       font-size: 13px;
       margin-top: 8px;
     }
-  `;
+  `,
+  ];
 
   /* ----------------------------------------------------------------- */
   /*  Lifecycle                                                        */
@@ -505,7 +409,7 @@ export class PigeonAssetManager extends LitElement {
   private _renderTabs(hasLibrary: boolean) {
     const active = this._activeTab;
     return html`
-      <div class="tabs" role="tablist">
+      <div class="tabs segmented" role="tablist">
         ${hasLibrary
           ? html`<button
               class="tab ${active === 'library' ? 'active' : ''}"

@@ -74,6 +74,7 @@ export const fieldStyles = css`
 
   input[type='text'],
   input[type='url'],
+  input[type='search'],
   input[type='number'],
   textarea,
   select {
@@ -94,6 +95,7 @@ export const fieldStyles = css`
 
   input[type='text'],
   input[type='url'],
+  input[type='search'],
   input[type='number'],
   select {
     height: 32px;
@@ -123,6 +125,7 @@ export const fieldStyles = css`
      color-mix lets one rule cover both light and dark themes. */
   input[type='text']:hover:not(:focus-visible):not(:disabled),
   input[type='url']:hover:not(:focus-visible):not(:disabled),
+  input[type='search']:hover:not(:focus-visible):not(:disabled),
   input[type='number']:hover:not(:focus-visible):not(:disabled),
   textarea:hover:not(:focus-visible):not(:disabled),
   select:hover:not(:focus-visible):not(:disabled) {

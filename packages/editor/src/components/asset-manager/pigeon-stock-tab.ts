@@ -5,6 +5,8 @@ import type { StockConfig } from '@lit-pigeon/core';
 import { t } from '../../i18n/index.js';
 import { createProviders, StockError } from './stock/index.js';
 import type { StockPhoto, StockProvider } from './stock/index.js';
+import { fieldStyles, segmentedStyles } from '../../themes/controls.js';
+import { assetGridStyles } from './asset-grid-styles.js';
 
 const SEARCH_DEBOUNCE_MS = 250;
 
@@ -25,52 +27,20 @@ export class PigeonStockTab extends LitElement {
   private _token = 0;
   private _timer: ReturnType<typeof setTimeout> | null = null;
 
-  static styles = css`
+  static styles = [
+    fieldStyles,
+    segmentedStyles,
+    assetGridStyles,
+    css`
     :host { display: block; }
     .controls { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
-    input[type='search'] {
-      flex: 1; height: 32px; box-sizing: border-box;
-      border: 1px solid var(--pigeon-border, #e2e8f0);
-      border-radius: var(--pigeon-radius-sm, 4px);
-      padding: 0 10px; font-family: var(--pigeon-font); font-size: 13px;
-      color: var(--pigeon-text, #1e293b); background: var(--pigeon-bg, #ffffff); outline: none;
-    }
-    input[type='search']:focus { border-color: var(--pigeon-border-focus, #3b82f6); }
-    .provider-switch { display: flex; gap: 4px; }
-    .provider-btn {
-      height: 32px; padding: 0 10px; cursor: pointer; font-size: 12px; font-weight: 500;
-      font-family: var(--pigeon-font); color: var(--pigeon-text-secondary, #64748b);
-      background: var(--pigeon-surface, #f1f5f9);
-      border: 1px solid var(--pigeon-border, #e2e8f0); border-radius: var(--pigeon-radius-sm, 4px);
-    }
-    .provider-btn.active {
-      background: var(--pigeon-primary, #3b82f6); color: var(--pigeon-primary-foreground, #fff);
-      border-color: var(--pigeon-primary, #3b82f6);
-    }
-    .asset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-    .asset-card {
-      cursor: pointer; border: 1px solid var(--pigeon-border, #e2e8f0);
-      border-radius: var(--pigeon-radius-sm, 4px); overflow: hidden; padding: 0;
-      background: var(--pigeon-bg, #ffffff); display: flex; flex-direction: column;
-      text-align: left; font-family: inherit;
-    }
-    .asset-card:hover, .asset-card:focus-visible {
-      border-color: var(--pigeon-primary, #3b82f6); box-shadow: var(--pigeon-ring-shadow); outline: none;
-    }
-    .asset-thumb {
-      width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
-      background: var(--pigeon-surface, #f1f5f9);
-    }
+    .segmented { flex-shrink: 0; }
     .stock-credit {
       padding: 5px 8px; font-size: 11px; line-height: 1.3;
       color: var(--pigeon-text-secondary, #64748b);
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .stock-credit a { color: inherit; text-decoration: underline; }
-    .stock-idle, .empty-library, .library-spinner {
-      padding: 32px 16px; text-align: center; font-size: 13px;
-      color: var(--pigeon-text-secondary, #64748b);
-    }
     .error { color: var(--pigeon-danger, #ef4444); font-size: 13px; margin: 8px 0; }
     .load-more {
       display: block; margin: 14px auto 0; height: 32px; padding: 0 16px; cursor: pointer;
@@ -78,7 +48,8 @@ export class PigeonStockTab extends LitElement {
       color: var(--pigeon-text, #1e293b); background: var(--pigeon-surface, #f1f5f9);
       border: 1px solid var(--pigeon-border, #e2e8f0); border-radius: var(--pigeon-radius-sm, 4px);
     }
-  `;
+  `,
+  ];
 
   willUpdate(changed: Map<string, unknown>) {
     if (changed.has('config')) {
@@ -95,7 +66,7 @@ export class PigeonStockTab extends LitElement {
     return html`
       <div class="controls">
         ${this._providers.length > 1
-          ? html`<div class="provider-switch" role="group">
+          ? html`<div class="provider-switch segmented" role="group">
               ${this._providers.map(
                 (p, i) => html`<button
                   class="provider-btn ${i === this._providerIndex ? 'active' : ''}"
