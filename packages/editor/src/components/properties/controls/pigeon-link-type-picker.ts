@@ -2,6 +2,7 @@ import { LitElement, html, css } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import type { LinkType } from '@lit-pigeon/core';
 import { t } from '../../../i18n/index.js';
+import { fieldStyles } from '../../../themes/controls.js';
 
 /**
  * `<pigeon-link-type-picker>` — a compact dropdown of "special link" types
@@ -14,21 +15,19 @@ export class PigeonLinkTypePicker extends LitElement {
   @property({ attribute: false })
   linkTypes: LinkType[] = [];
 
-  static styles = css`
-    :host { display: inline-block; }
-    select {
-      height: 32px;
-      border: 1px solid var(--pigeon-input, #cbd5e1);
-      border-radius: var(--pigeon-radius-sm, 4px);
-      padding: 0 6px;
-      font-family: var(--pigeon-font);
-      font-size: 12px;
-      color: var(--pigeon-text-secondary, #64748b);
-      background: var(--pigeon-bg, #ffffff);
-      cursor: pointer;
-      max-width: 160px;
-    }
-  `;
+  static styles = [
+    fieldStyles,
+    css`
+      :host {
+        display: inline-block;
+        max-width: 160px;
+      }
+
+      select {
+        color: var(--pigeon-text-secondary, #5c606b);
+      }
+    `,
+  ];
 
   render() {
     if (this.linkTypes.length === 0) return html``;

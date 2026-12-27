@@ -100,6 +100,19 @@ test('previews the rendered email', async ({ page }) => {
   await expect(preview.locator('iframe')).toHaveCSS('width', '375px');
 });
 
+test.describe(() => {
+  // Playwright's default forces a light scheme on every frame, which hides what the preview inherits.
+  test.use({ colorScheme: null });
+
+  test('previews the email in light colours in the dark theme', async ({ page }) => {
+    await page.locator('#theme-select').selectOption('dark');
+    await page.locator('pigeon-toolbar').getByRole('button', { name: 'Preview', exact: true }).click();
+    const email = page.locator('pigeon-preview').frameLocator('iframe');
+    await expect(email.getByRole('heading', { name: 'Welcome aboard!' })).toBeVisible();
+    await expect(email.locator('body')).toHaveCSS('color', 'rgb(0, 0, 0)');
+  });
+});
+
 test('exports HTML from the toolbar', async ({ page }) => {
   await page.locator('pigeon-toolbar').getByRole('button', { name: 'Export' }).click();
   await page.getByRole('menuitem', { name: 'Export HTML' }).click();

@@ -73,16 +73,13 @@ export class PigeonSpacingInput extends LitElement {
     .sides {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     .side {
       text-align: center;
-      font-size: 9px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--pigeon-text-muted, #94a3b8);
+      font-size: 11px;
+      color: var(--pigeon-text-secondary, #5c606b);
       font-family: var(--pigeon-font);
     }
 

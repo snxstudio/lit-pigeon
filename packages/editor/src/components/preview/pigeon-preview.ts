@@ -145,6 +145,7 @@ export class PigeonPreview extends LitElement {
       border: none;
       border-radius: var(--pigeon-radius-sm, 8px);
       background: white;
+      color-scheme: light;
       box-shadow: var(--pigeon-shadow);
       transition: width 0.3s ease;
     }

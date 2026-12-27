@@ -149,7 +149,14 @@ export class PigeonProperties extends LitElement {
     .visibility label {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+    }
+
+    .visibility input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--pigeon-primary, #4f46e5);
     }
 
     .locked-note {

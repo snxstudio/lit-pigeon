@@ -4,6 +4,7 @@ import { createRef, ref, type Ref } from 'lit/directives/ref.js';
 import type { PigeonDocument, MergeTag, BrandColor, FontDefinition, LinkStyle } from '@lit-pigeon/core';
 import { resolveDirection } from '@lit-pigeon/core';
 import { panelStyles } from './panel-styles.js';
+import { segmentedStyles } from '../../../themes/controls.js';
 import '../controls/color-picker.js';
 import '../controls/font-picker.js';
 import '../controls/slider-input.js';
@@ -36,43 +37,8 @@ export class PigeonBodyPanel extends LitElement {
 
   static styles = [
     panelStyles,
+    segmentedStyles,
     css`
-      .alignment-buttons {
-        display: flex;
-        gap: 0;
-        border: 1px solid var(--pigeon-border, #e2e8f0);
-        border-radius: var(--pigeon-radius-sm, 6px);
-        overflow: hidden;
-        width: fit-content;
-      }
-
-      .alignment-buttons button {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 6px 16px;
-        border: none;
-        background: var(--pigeon-bg, #ffffff);
-        cursor: pointer;
-        color: var(--pigeon-text-secondary, #64748b);
-        font-family: var(--pigeon-font);
-        font-size: 12px;
-        transition: background 0.15s ease, color 0.15s ease;
-      }
-
-      .alignment-buttons button:not(:last-child) {
-        border-right: 1px solid var(--pigeon-border, #e2e8f0);
-      }
-
-      .alignment-buttons button:hover {
-        background: var(--pigeon-surface-hover, #f1f5f9);
-      }
-
-      .alignment-buttons button.active {
-        background: var(--pigeon-primary, #4f46e5);
-        color: var(--pigeon-primary-foreground, #ffffff);
-      }
-
       .label-row {
         display: flex;
         align-items: center;
@@ -141,7 +107,7 @@ export class PigeonBodyPanel extends LitElement {
 
       <div class="field">
         <label>${t('panel.body.contentAlignment')}</label>
-        <div class="alignment-buttons">
+        <div class="segmented">
           <button
             class="${a.contentAlignment === 'left' ? 'active' : ''}"
             @click=${() => this._onAlignChange('left')}
@@ -184,7 +150,7 @@ export class PigeonBodyPanel extends LitElement {
 
       <div class="field">
         <label>${t('panel.body.textDirection')}</label>
-        <div class="alignment-buttons">
+        <div class="segmented">
           <button
             class="${a.direction === undefined ? 'active' : ''}"
             title=${t(`panel.body.direction${resolveDirection(a.language) === 'rtl' ? 'Rtl' : 'Ltr'}`)}

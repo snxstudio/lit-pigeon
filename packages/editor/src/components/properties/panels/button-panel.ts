@@ -1,4 +1,4 @@
-import { LitElement, html } from 'lit';
+import { LitElement, html, css } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import type { Border, BrandColor, ButtonBlock, LinkType, Spacing } from '@lit-pigeon/core';
 import { panelStyles } from './panel-styles.js';
@@ -26,7 +26,15 @@ export class PigeonButtonPanel extends LitElement {
   @property({ attribute: false })
   linkTypes: LinkType[] = [];
 
-  static styles = panelStyles;
+  static styles = [
+    panelStyles,
+    css`
+      pigeon-link-type-picker {
+        display: block;
+        max-width: none;
+      }
+    `,
+  ];
 
   render() {
     if (!this.block) return html``;
@@ -54,10 +62,12 @@ export class PigeonButtonPanel extends LitElement {
         />
       </div>
 
-      <pigeon-link-type-picker
-        .linkTypes=${this.linkTypes}
-        @link-type-select=${this._onLinkTypeSelect}
-      ></pigeon-link-type-picker>
+      ${this.linkTypes.length ? html`<div class="field">
+        <pigeon-link-type-picker
+          .linkTypes=${this.linkTypes}
+          @link-type-select=${this._onLinkTypeSelect}
+        ></pigeon-link-type-picker>
+      </div>` : ''}
 
       <pigeon-color-picker
         label=${t('panel.common.backgroundColor')}
