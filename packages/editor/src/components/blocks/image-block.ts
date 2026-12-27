@@ -1,6 +1,7 @@
 import { LitElement, html, css } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import type { ImageBlock } from '@lit-pigeon/core';
+import { blockStyles } from './block-styles.js';
 
 @customElement('pigeon-image-block')
 export class PigeonImageBlock extends LitElement {
@@ -10,28 +11,9 @@ export class PigeonImageBlock extends LitElement {
   @property({ type: Boolean, reflect: true })
   selected = false;
 
-  static styles = css`
-    :host {
-      display: block;
-      cursor: pointer;
-      position: relative;
-    }
-
-    :host([selected]) .wrapper {
-      outline: 2px solid var(--pigeon-selected-outline, #3b82f6);
-      outline-offset: 0px;
-    }
-
-    :host(:hover:not([selected])) .wrapper {
-      outline: 1px dashed var(--pigeon-border, #e2e8f0);
-      outline-offset: 0px;
-    }
-
-    .wrapper {
-      border-radius: var(--pigeon-radius-sm, 4px);
-      transition: outline 0.15s ease;
-    }
-
+  static styles = [
+    blockStyles,
+    css`
     img {
       display: block;
       max-width: 100%;
@@ -57,7 +39,8 @@ export class PigeonImageBlock extends LitElement {
       margin-right: 8px;
       opacity: 0.5;
     }
-  `;
+  `,
+  ];
 
   render() {
     if (!this.block) return html``;

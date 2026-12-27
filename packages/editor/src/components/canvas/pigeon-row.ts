@@ -3,6 +3,7 @@ import { customElement, property, state } from 'lit/decorators.js';
 import type { RowNode, Selection } from '@lit-pigeon/core';
 import { resolveRowBackground } from '@lit-pigeon/core';
 import { writeDragTransfer, clearDragData } from '../../dnd/drag-manager.js';
+import { iconStyles } from '../../themes/controls.js';
 import './pigeon-column.js';
 import { hiddenOnDevice, visibilityBadge, visibilityStyles } from './visibility.js';
 
@@ -37,7 +38,9 @@ export class PigeonRow extends LitElement {
   @state()
   private _dragging = false;
 
-  static styles = css`
+  static styles = [
+    iconStyles,
+    css`
     :host {
       display: block;
       position: relative;
@@ -67,7 +70,8 @@ export class PigeonRow extends LitElement {
     }
 
     .row-wrapper:hover:not(.selected) {
-      outline: 1px dashed var(--pigeon-border, #e2e8f0);
+      outline: 1px solid color-mix(in srgb, var(--pigeon-selected-outline, #4f46e5) 35%, transparent);
+      outline-offset: -1px;
     }
 
     .columns {
@@ -89,15 +93,12 @@ export class PigeonRow extends LitElement {
     .actions {
       position: absolute;
       top: -1px;
-      right: -40px;
+      right: -46px;
       /* Transparent left padding bridges the gap between the row's right edge
          and the buttons so the hover region stays contiguous — otherwise the
          cursor crosses dead space, :host(:hover) drops, and the bar fades out
          before it can be reached. The buttons stay put (anchored by right). */
       padding-left: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.15s ease;
@@ -109,26 +110,34 @@ export class PigeonRow extends LitElement {
       pointer-events: auto;
     }
 
+    .action-bar {
+      display: flex;
+      flex-direction: column;
+      padding: 2px;
+      border: 1px solid var(--pigeon-border, #e7e7ec);
+      border-radius: var(--pigeon-radius, 10px);
+      background: var(--pigeon-bg, #ffffff);
+      box-shadow: var(--pigeon-shadow-md);
+    }
+
     .action-btn {
       display: flex;
       align-items: center;
       justify-content: center;
       width: 28px;
       height: 28px;
-      border: 1px solid var(--pigeon-border, #e2e8f0);
-      border-radius: var(--pigeon-radius-sm, 4px);
-      background: var(--pigeon-bg, #ffffff);
+      border: none;
+      border-radius: calc(var(--pigeon-radius, 10px) - 3px);
+      background: transparent;
       cursor: pointer;
-      color: var(--pigeon-text-secondary, #64748b);
-      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      color: var(--pigeon-text-secondary, #5c606b);
+      transition: color 0.15s ease, background 0.15s ease;
       padding: 0;
-      box-shadow: var(--pigeon-shadow-sm);
     }
 
-    .action-btn:hover {
-      color: var(--pigeon-text, #1e293b);
-      border-color: var(--pigeon-text-secondary, #64748b);
-      background: var(--pigeon-surface, #f8fafc);
+    .action-btn:hover:not(:disabled) {
+      color: var(--pigeon-text, #17181c);
+      background: var(--pigeon-surface-hover, #f0f0f3);
     }
 
     .action-btn:focus-visible {
@@ -137,15 +146,19 @@ export class PigeonRow extends LitElement {
       z-index: 1;
     }
 
+    .action-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
     .action-btn.danger:hover {
       color: var(--pigeon-danger, #ef4444);
-      border-color: var(--pigeon-danger, #ef4444);
-      background: color-mix(in srgb, var(--pigeon-danger, #ef4444) 8%, transparent);
+      background: color-mix(in srgb, var(--pigeon-danger, #ef4444) 10%, transparent);
     }
 
     .action-btn svg {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
     }
 
     .row-label {
@@ -157,7 +170,7 @@ export class PigeonRow extends LitElement {
       color: var(--pigeon-primary-foreground, #ffffff);
       background: var(--pigeon-primary, #3b82f6);
       padding: 2px 6px;
-      border-radius: 3px 0 0 3px;
+      border-radius: 5px 0 0 5px;
       font-family: var(--pigeon-font);
       opacity: 0;
       transition: opacity 0.15s ease;
@@ -170,7 +183,8 @@ export class PigeonRow extends LitElement {
     }
 
     ${visibilityStyles}
-  `;
+  `,
+  ];
 
   render() {
     if (!this.row) return html``;
@@ -217,7 +231,7 @@ export class PigeonRow extends LitElement {
           })}
         </div>
 
-        ${this.readonly ? '' : html`<div class="actions">
+        ${this.readonly ? '' : html`<div class="actions"><div class="action-bar">
           ${locked ? '' : html`<button
             class="action-btn drag-handle"
             title="Drag to reorder"
@@ -225,7 +239,7 @@ export class PigeonRow extends LitElement {
             @dragstart=${this._onDragStart}
             @dragend=${this._onDragEnd}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg viewBox="0 0 24 24">
               <circle cx="9" cy="6" r="1"/>
               <circle cx="9" cy="12" r="1"/>
               <circle cx="9" cy="18" r="1"/>
@@ -240,7 +254,7 @@ export class PigeonRow extends LitElement {
             ?disabled=${this.index === 0}
             @click=${this._onMoveUp}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg viewBox="0 0 24 24">
               <polyline points="18 15 12 9 6 15"/>
             </svg>
           </button>
@@ -250,7 +264,7 @@ export class PigeonRow extends LitElement {
             ?disabled=${this.index === this.totalRows - 1}
             @click=${this._onMoveDown}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg viewBox="0 0 24 24">
               <polyline points="6 9 12 15 18 9"/>
             </svg>
           </button>`}
@@ -259,7 +273,7 @@ export class PigeonRow extends LitElement {
             title="Save to library"
             @click=${this._onSave}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg viewBox="0 0 24 24">
               <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
             </svg>
           </button>
@@ -268,7 +282,7 @@ export class PigeonRow extends LitElement {
             title="Duplicate"
             @click=${this._onDuplicate}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg viewBox="0 0 24 24">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
             </svg>
@@ -278,12 +292,12 @@ export class PigeonRow extends LitElement {
             title="Delete"
             @click=${this._onDelete}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg viewBox="0 0 24 24">
               <polyline points="3 6 5 6 21 6"/>
               <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
             </svg>
           </button>`}
-        </div>`}
+        </div></div>`}
       </div>
     `;
   }

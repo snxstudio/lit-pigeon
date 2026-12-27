@@ -20,3 +20,9 @@ export const blockIcons: Record<string, TemplateResult> = {
   table: html`<svg viewBox="0 0 24 24">${frame}<path d="M3 9.5h18M3 15h18M9.5 4v16"/></svg>`,
   carousel: html`<svg viewBox="0 0 24 24"><rect x="6.5" y="5" width="11" height="14" rx="2"/><path d="M2.5 8v8m19-8v8"/></svg>`,
 };
+
+export const deviceIcons = {
+  desktop: html`<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>`,
+  tablet: html`<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>`,
+  mobile: html`<svg viewBox="0 0 24 24"><rect x="6.5" y="2" width="11" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>`,
+};
