@@ -39,7 +39,6 @@ export class PigeonSpacerBlock extends LitElement {
       left: 50%;
       transform: translate(-50%, -50%);
       font-size: 11px;
-      color: var(--pigeon-text-secondary, #64748b);
       font-family: var(--pigeon-font);
       opacity: 0;
       transition: opacity 0.15s ease;
