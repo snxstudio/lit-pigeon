@@ -150,3 +150,11 @@ test('keeps email text readable in the dark theme', async ({ page }) => {
   await page.locator('#theme-select').selectOption('dark');
   await expect(page.getByRole('heading', { name: 'Welcome aboard!' })).toHaveCSS('color', 'rgb(0, 0, 0)');
 });
+
+test('New starts an empty email that undo reverses', async ({ page }) => {
+  const rows = page.locator('pigeon-canvas pigeon-row');
+  await page.getByRole('button', { name: 'New', exact: true }).click();
+  await expect(rows).toHaveCount(0);
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(rows).toHaveCount(5);
+});
