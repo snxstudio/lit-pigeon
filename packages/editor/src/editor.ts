@@ -63,7 +63,6 @@ import './components/canvas/pigeon-canvas.js';
 import './components/properties/pigeon-properties.js';
 import './components/preview/pigeon-preview.js';
 import './components/merge-tags/pigeon-merge-tag-picker.js';
-import type { PigeonTemplatePicker } from './components/templates/pigeon-template-picker.js';
 import type { DragData } from './dnd/drag-manager.js';
 
 /**
@@ -838,12 +837,6 @@ export class PigeonEditor extends LitElement {
       updatedAt: now,
     };
     await storage.save(template);
-    // Refresh the picker's list so the new template is visible the next time
-    // it opens.
-    const picker = this.renderRoot.querySelector(
-      'pigeon-template-picker',
-    ) as PigeonTemplatePicker | null;
-    if (picker) await picker.refresh();
     this._templatePickerOpen = false;
   }
 
